@@ -1,44 +1,71 @@
 import { useState } from 'react';
-import { BookOpen, Clock, History, Play, ShieldCheck, Trash2 } from 'lucide-react';
-import { EXAM_LIST, filterQuestions } from '../../data/exams';
+import { BookOpen, Clock, History, Play, ShieldCheck, Shuffle, Trash2 } from 'lucide-react';
+import { EXAM_LIST, filterQuestions, getExamLabel } from '../../data/exams';
 import { DOMAIN_LIST } from '../../engine/domains';
 import { formatTimeRemaining } from '../../engine/timer';
 import type {
+  BaseExamId,
   DomainNumber,
   ExamAttemptSummary,
-  ExamId,
   ExamMode,
   ExamSession,
+  MixedExamConfig,
   PracticeFilter,
 } from '../../types/exam';
 
 interface LauncherScreenProps {
   activeSession: ExamSession | null;
   history: ExamAttemptSummary[];
-  onStartExam: (examId: ExamId, mode: ExamMode, filter: PracticeFilter) => void;
+  onStartExam: (examId: BaseExamId, mode: ExamMode, filter: PracticeFilter) => void;
+  onStartMixedExam: (mode: ExamMode, mixConfig: MixedExamConfig) => void;
   onResumeSession: () => void;
   onDiscardSession: () => void;
   onClearHistory: () => void;
 }
 
+const QUESTION_COUNTS: Array<{ value: MixedExamConfig['questionCount']; label: string }> = [
+  { value: 90, label: '90 Qs (90m)' },
+  { value: 45, label: '45 Qs (45m)' },
+  { value: 25, label: '25 Qs (25m)' },
+  { value: 'all', label: 'All Pool' },
+];
+
 export function LauncherScreen({
   activeSession,
   history,
   onStartExam,
+  onStartMixedExam,
   onResumeSession,
   onDiscardSession,
   onClearHistory,
 }: LauncherScreenProps) {
-  const [selectedModes, setSelectedModes] = useState<Record<ExamId, ExamMode>>({
+  const [selectedModes, setSelectedModes] = useState<Record<BaseExamId, ExamMode>>({
     A: 'exam',
     B: 'exam',
     C: 'exam',
   });
-  const [practiceFilters, setPracticeFilters] = useState<Record<ExamId, PracticeFilter>>({
+  const [practiceFilters, setPracticeFilters] = useState<Record<BaseExamId, PracticeFilter>>({
     A: { domain: 'all' },
     B: { domain: 'all' },
     C: { domain: 'all' },
   });
+
+  const [mixSources, setMixSources] = useState<BaseExamId[]>(['A', 'B', 'C']);
+  const [mixCount, setMixCount] = useState<MixedExamConfig['questionCount']>(90);
+  const [mixMode, setMixMode] = useState<ExamMode>('exam');
+  const [mixIncludePbqs, setMixIncludePbqs] = useState(true);
+  const [mixDomainFilter, setMixDomainFilter] =
+    useState<MixedExamConfig['domainFilter']>('all');
+
+  function toggleMixSource(id: BaseExamId) {
+    setMixSources((prev) => {
+      if (prev.includes(id)) {
+        if (prev.length === 1) return prev;
+        return prev.filter((x) => x !== id);
+      }
+      return (['A', 'B', 'C'] as BaseExamId[]).filter((x) => x === id || prev.includes(x));
+    });
+  }
 
   return (
     <div className="min-h-dvh flex flex-col bg-[#F4F6F8]">
@@ -91,8 +118,10 @@ export function LauncherScreen({
           <section className="bg-[#FEF3C7]/70 border border-[#D97706] rounded-md p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
             <div>
               <div className="text-sm font-bold text-[#92400E]">
-                In-Progress Session Found: Practice Exam {activeSession.examId} (
-                {activeSession.mode === 'exam' ? 'Exam Mode' : 'Practice Mode'})
+                In-Progress Session Found:{' '}
+                {activeSession.examLabel ??
+                  getExamLabel(activeSession.examId, activeSession.mixConfig)}{' '}
+                ({activeSession.mode === 'exam' ? 'Exam Mode' : 'Practice Mode'})
               </div>
               <div className="text-xs text-[#78350F] mt-0.5">
                 Question {activeSession.currentIndex + 1} of {activeSession.questionIds.length} ·{' '}
@@ -122,6 +151,164 @@ export function LauncherScreen({
             </div>
           </section>
         )}
+
+        {/* Randomized Mixed Exam Generator */}
+        <section className="bg-white rounded-md border-2 border-[#005A9C] shadow-sm overflow-hidden">
+          <div className="bg-[#005A9C] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <Shuffle className="w-4 h-4" />
+              <h2 className="font-bold text-sm sm:text-base">
+                Create Randomized Mixed Exam (Unlimited New Exams)
+              </h2>
+            </div>
+            <span className="text-xs bg-[#003E6B] border border-[#3B82B6] px-2.5 py-0.5 rounded font-semibold">
+              Pool: {mixSources.length * 90} Questions ({mixSources.join(' + ')})
+            </span>
+          </div>
+
+          <div className="p-4 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            {/* Source Exams */}
+            <div className="lg:col-span-3 space-y-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#52606D]">
+                Source Exams
+              </div>
+              <div className="flex gap-2">
+                {(['A', 'B', 'C'] as BaseExamId[]).map((id) => {
+                  const checked = mixSources.includes(id);
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={checked}
+                      onClick={() => toggleMixSource(id)}
+                      className={`flex-1 py-2 px-2.5 rounded border text-xs font-bold transition-colors ${
+                        checked
+                          ? 'bg-[#EBF4FC] border-[#005A9C] text-[#003E6B]'
+                          : 'bg-white border-[#C5D1DC] text-[#64748B] hover:bg-[#F8FAFC]'
+                      }`}
+                    >
+                      Exam {id}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Length */}
+            <div className="lg:col-span-4 space-y-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#52606D]">
+                Exam Length
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                {QUESTION_COUNTS.map((opt) => (
+                  <button
+                    key={String(opt.value)}
+                    type="button"
+                    onClick={() => setMixCount(opt.value)}
+                    className={`py-2 px-2 rounded border text-xs font-semibold transition-colors ${
+                      mixCount === opt.value
+                        ? 'bg-[#EBF4FC] border-[#005A9C] text-[#003E6B] ring-1 ring-[#005A9C]'
+                        : 'bg-white border-[#C5D1DC] text-[#52606D] hover:bg-[#F8FAFC]'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Mode & Domain Filter */}
+            <div className="lg:col-span-3 space-y-1.5">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#52606D]">
+                Mode &amp; Options
+              </div>
+              <div className="flex gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMixMode('exam');
+                    setMixDomainFilter('all');
+                  }}
+                  className={`flex-1 py-2 px-2 rounded border text-xs font-semibold transition-colors ${
+                    mixMode === 'exam'
+                      ? 'bg-[#EBF4FC] border-[#005A9C] text-[#003E6B]'
+                      : 'bg-white border-[#C5D1DC] text-[#52606D]'
+                  }`}
+                >
+                  Exam (Timed)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMixMode('practice')}
+                  className={`flex-1 py-2 px-2 rounded border text-xs font-semibold transition-colors ${
+                    mixMode === 'practice'
+                      ? 'bg-[#EBF4FC] border-[#005A9C] text-[#003E6B]'
+                      : 'bg-white border-[#C5D1DC] text-[#52606D]'
+                  }`}
+                >
+                  Practice
+                </button>
+              </div>
+            </div>
+
+            {/* Launch Button */}
+            <div className="lg:col-span-2">
+              <button
+                type="button"
+                onClick={() =>
+                  onStartMixedExam(mixMode, {
+                    sourceExams: mixSources,
+                    questionCount: mixCount,
+                    includePbqs: mixIncludePbqs,
+                    domainFilter: mixMode === 'practice' ? mixDomainFilter : 'all',
+                  })
+                }
+                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded font-bold text-xs sm:text-sm bg-[#005A9C] hover:bg-[#003E6B] text-white shadow-sm transition-colors"
+              >
+                <Shuffle className="w-4 h-4" />
+                <span>Generate &amp; Start</span>
+              </button>
+            </div>
+
+            {/* Secondary Mix Options Row */}
+            <div className="lg:col-span-12 pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#52606D]">
+              <label className="inline-flex items-center gap-2 font-medium text-[#1A1F24] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={mixIncludePbqs}
+                  onChange={(e) => setMixIncludePbqs(e.target.checked)}
+                  className="rounded border-[#94A3B8] text-[#005A9C]"
+                />
+                <span>Include PBQs at the start (authentic SY0-701 format)</span>
+              </label>
+
+              {mixMode === 'practice' && (
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold text-[#52606D]">Topic filter:</span>
+                  <select
+                    aria-label="Mixed exam topic filter"
+                    value={String(mixDomainFilter)}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setMixDomainFilter(
+                        val === 'all' || val === 'pbq' ? val : (Number(val) as DomainNumber)
+                      );
+                    }}
+                    className="rounded border border-[#C5D1DC] bg-white px-2.5 py-1 text-xs font-medium text-[#1A1F24]"
+                  >
+                    <option value="all">All Domains (SY0-701 Weighted)</option>
+                    <option value="pbq">PBQs Only</option>
+                    {DOMAIN_LIST.map((d) => (
+                      <option key={d.domain} value={d.domain}>
+                        Domain {d.code}: {d.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
 
         {/* Exam Cards (A, B, C) */}
         <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -294,7 +481,9 @@ export function LauncherScreen({
                       <td className="px-4 py-2.5 text-[#52606D]">
                         {new Date(h.completedAt).toLocaleString()}
                       </td>
-                      <td className="px-4 py-2.5 font-bold text-[#003E6B]">Exam {h.examId}</td>
+                      <td className="px-4 py-2.5 font-bold text-[#003E6B]">
+                        {h.examLabel ?? `Exam ${h.examId}`}
+                      </td>
                       <td className="px-4 py-2.5 capitalize">{h.mode}</td>
                       <td className="px-4 py-2.5 font-semibold">
                         {h.strictCorrect}/{h.totalQuestions} ({h.percentage}%)

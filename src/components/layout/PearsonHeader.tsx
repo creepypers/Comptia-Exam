@@ -4,6 +4,7 @@ import type { ExamId, ExamMode } from '../../types/exam';
 
 interface PearsonHeaderProps {
   examId: ExamId;
+  examLabel?: string;
   mode: ExamMode;
   currentNumber: number;
   totalQuestions: number;
@@ -14,6 +15,7 @@ interface PearsonHeaderProps {
 
 export function PearsonHeader({
   examId,
+  examLabel,
   mode,
   currentNumber,
   totalQuestions,
@@ -38,7 +40,7 @@ export function PearsonHeader({
           </div>
           <div className="truncate">
             <span className="font-semibold text-xs sm:text-sm tracking-tight">
-              Security+ (SY0-701) — Practice Exam {examId}
+              Security+ (SY0-701) — {examLabel ?? `Practice Exam ${examId}`}
             </span>
             {mode === 'practice' && (
               <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#E8EEF3] text-[#003E6B] uppercase tracking-wider">

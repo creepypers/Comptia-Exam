@@ -9,7 +9,13 @@ import { PearsonFooter } from './components/layout/PearsonFooter';
 import { PearsonHeader } from './components/layout/PearsonHeader';
 import { PearsonToolbar } from './components/layout/PearsonToolbar';
 import { QuestionRenderer } from './components/questions/QuestionRenderer';
-import { EXAMS, filterQuestions } from './data/exams';
+import {
+  ALL_QUESTIONS_BY_ID,
+  EXAMS,
+  filterQuestions,
+  getExamLabel,
+} from './data/exams';
+import { computeExamDurationSeconds, generateMixedExamQuestions } from './engine/mixer';
 import { gradeExam, isQuestionAnswered } from './engine/scoring';
 import {
   clearActiveSession,
@@ -21,17 +27,18 @@ import {
 } from './engine/storage';
 import { computeRemainingSeconds, EXAM_DURATION_SECONDS } from './engine/timer';
 import type {
+  BaseExamId,
   ExamAttemptSummary,
-  ExamId,
   ExamMode,
   ExamSession,
+  MixedExamConfig,
   PracticeFilter,
   Question,
   UserAnswer,
 } from './types/exam';
 
 function createNewSession(
-  examId: ExamId,
+  examId: BaseExamId,
   mode: ExamMode,
   practiceFilter: PracticeFilter
 ): ExamSession {
@@ -41,6 +48,7 @@ function createNewSession(
   return {
     sessionId: `sess-${now}-${Math.random().toString(36).slice(2, 8)}`,
     examId,
+    examLabel: getExamLabel(examId),
     mode,
     questionIds: questions.map((q) => q.id),
     currentIndex: 0,
@@ -51,9 +59,36 @@ function createNewSession(
     whiteboardNotes: '',
     startedAt: now,
     remainingSeconds: EXAM_DURATION_SECONDS,
+    totalDurationSeconds: EXAM_DURATION_SECONDS,
     lastTickAt: now,
     status: mode === 'exam' ? 'briefing' : 'in_progress',
     practiceFilter,
+  };
+}
+
+function createMixedSession(mode: ExamMode, mixConfig: MixedExamConfig): ExamSession {
+  const questions = generateMixedExamQuestions(mixConfig);
+  const durationSeconds = computeExamDurationSeconds(questions.length);
+  const now = Date.now();
+  return {
+    sessionId: `sess-${now}-${Math.random().toString(36).slice(2, 8)}`,
+    examId: 'MIX',
+    examLabel: getExamLabel('MIX', mixConfig),
+    mode,
+    questionIds: questions.map((q) => q.id),
+    currentIndex: 0,
+    answers: {},
+    flaggedIds: [],
+    struckOptions: {},
+    checkedIds: [],
+    whiteboardNotes: '',
+    startedAt: now,
+    remainingSeconds: durationSeconds,
+    totalDurationSeconds: durationSeconds,
+    lastTickAt: now,
+    status: mode === 'exam' ? 'briefing' : 'in_progress',
+    practiceFilter: { domain: mixConfig.domainFilter },
+    mixConfig,
   };
 }
 
@@ -81,9 +116,8 @@ export function App() {
 
   const sessionQuestions: Question[] = useMemo(() => {
     if (!activeSession) return [];
-    const byId = new Map(EXAMS[activeSession.examId].questions.map((q) => [q.id, q]));
     return activeSession.questionIds
-      .map((id) => byId.get(id))
+      .map((id) => ALL_QUESTIONS_BY_ID.get(id))
       .filter((q): q is Question => Boolean(q));
   }, [activeSession]);
 
@@ -100,20 +134,23 @@ export function App() {
   }, [activeSession]);
 
   const finishExam = useCallback((sessionToGrade: ExamSession) => {
-    const byId = new Map(EXAMS[sessionToGrade.examId].questions.map((q) => [q.id, q]));
     const questions = sessionToGrade.questionIds
-      .map((id) => byId.get(id))
+      .map((id) => ALL_QUESTIONS_BY_ID.get(id))
       .filter((q): q is Question => Boolean(q));
 
+    const totalLimit = sessionToGrade.totalDurationSeconds ?? EXAM_DURATION_SECONDS;
     const report = gradeExam(questions, sessionToGrade.answers);
     const durationUsedSeconds =
       sessionToGrade.mode === 'exam'
-        ? Math.max(0, EXAM_DURATION_SECONDS - sessionToGrade.remainingSeconds)
+        ? Math.max(0, totalLimit - sessionToGrade.remainingSeconds)
         : Math.max(0, Math.floor((Date.now() - sessionToGrade.startedAt) / 1000));
 
     const attempt: ExamAttemptSummary = {
       attemptId: `att-${Date.now()}`,
       examId: sessionToGrade.examId,
+      examLabel:
+        sessionToGrade.examLabel ??
+        getExamLabel(sessionToGrade.examId, sessionToGrade.mixConfig),
       mode: sessionToGrade.mode,
       completedAt: Date.now(),
       durationUsedSeconds,
@@ -232,6 +269,11 @@ export function App() {
           setActiveSession(next);
           setInView(true);
         }}
+        onStartMixedExam={(mode, mixConfig) => {
+          const next = createMixedSession(mode, mixConfig);
+          setActiveSession(next);
+          setInView(true);
+        }}
         onResumeSession={() => {
           if (activeSession) setInView(true);
         }}
@@ -247,12 +289,22 @@ export function App() {
     );
   }
 
+  const displayLabel =
+    activeSession.examLabel ?? getExamLabel(activeSession.examId, activeSession.mixConfig);
+  const totalLimitSeconds = activeSession.totalDurationSeconds ?? EXAM_DURATION_SECONDS;
+
   // 2. Briefing Screen
   if (activeSession.status === 'briefing') {
+    const pbqCount = sessionQuestions.filter((q) => q.kind !== 'mcq').length;
+    const mcqCount = sessionQuestions.length - pbqCount;
     return (
       <BriefingScreen
         examId={activeSession.examId}
+        examLabel={displayLabel}
         totalQuestions={sessionQuestions.length}
+        pbqCount={pbqCount}
+        mcqCount={mcqCount}
+        durationMinutes={Math.round(totalLimitSeconds / 60)}
         onBeginExam={() =>
           setActiveSession((prev) =>
             prev
@@ -279,25 +331,38 @@ export function App() {
     const report = gradeExam(sessionQuestions, activeSession.answers);
     const durationUsedSeconds =
       activeSession.mode === 'exam'
-        ? Math.max(0, EXAM_DURATION_SECONDS - activeSession.remainingSeconds)
+        ? Math.max(0, totalLimitSeconds - activeSession.remainingSeconds)
         : Math.max(0, Math.floor((Date.now() - activeSession.startedAt) / 1000));
 
     return (
       <ScoreReportScreen
         examId={activeSession.examId}
+        examLabel={displayLabel}
         mode={activeSession.mode}
         questions={sessionQuestions}
         answers={activeSession.answers}
         flaggedIds={activeSession.flaggedIds}
         durationUsedSeconds={durationUsedSeconds}
+        totalDurationSeconds={totalLimitSeconds}
         report={report}
         onRetake={() => {
-          const fresh = createNewSession(
-            activeSession.examId,
-            activeSession.mode,
-            activeSession.practiceFilter
-          );
-          setActiveSession(fresh);
+          if (activeSession.examId === 'MIX') {
+            const mixCfg: MixedExamConfig = activeSession.mixConfig ?? {
+              sourceExams: ['A', 'B', 'C'],
+              questionCount: 90,
+              includePbqs: true,
+              domainFilter: activeSession.practiceFilter.domain,
+            };
+            setActiveSession(createMixedSession(activeSession.mode, mixCfg));
+          } else {
+            setActiveSession(
+              createNewSession(
+                activeSession.examId,
+                activeSession.mode,
+                activeSession.practiceFilter
+              )
+            );
+          }
         }}
         onBackHome={() => {
           setActiveSession(null);
@@ -312,6 +377,7 @@ export function App() {
     return (
       <ItemReviewScreen
         examId={activeSession.examId}
+        examLabel={displayLabel}
         mode={activeSession.mode}
         questions={sessionQuestions}
         answers={activeSession.answers}
@@ -346,6 +412,7 @@ export function App() {
     <div className="h-dvh flex flex-col bg-white overflow-hidden">
       <PearsonHeader
         examId={activeSession.examId}
+        examLabel={displayLabel}
         mode={activeSession.mode}
         currentNumber={activeSession.currentIndex + 1}
         totalQuestions={sessionQuestions.length}

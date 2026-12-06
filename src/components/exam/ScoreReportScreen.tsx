@@ -14,11 +14,13 @@ import { QuestionReviewCard } from './QuestionReviewCard';
 
 interface ScoreReportScreenProps {
   examId: ExamId;
+  examLabel?: string;
   mode: ExamMode;
   questions: Question[];
   answers: Record<string, UserAnswer>;
   flaggedIds: string[];
   durationUsedSeconds: number;
+  totalDurationSeconds?: number;
   report: ExamGradeReport;
   onRetake: () => void;
   onBackHome: () => void;
@@ -54,11 +56,13 @@ const TIER_INFO: Record<
 
 export function ScoreReportScreen({
   examId,
+  examLabel,
   mode,
   questions,
   answers,
   flaggedIds,
   durationUsedSeconds,
+  totalDurationSeconds,
   report,
   onRetake,
   onBackHome,
@@ -67,6 +71,8 @@ export function ScoreReportScreen({
   const [domainFilter, setDomainFilter] = useState<DomainNumber | 'all'>('all');
   const flaggedSet = new Set(flaggedIds);
   const tier = TIER_INFO[report.readinessTier];
+  const displayLabel = examLabel ?? `Exam ${examId}`;
+  const limitLabel = formatTimeRemaining(totalDurationSeconds ?? 90 * 60);
 
   const filteredQuestions = questions
     .map((q, idx) => ({ question: q, index: idx }))
@@ -89,7 +95,7 @@ export function ScoreReportScreen({
               CompTIA
             </span>
             <h1 className="font-semibold text-sm sm:text-base">
-              Score Report — CompTIA Security+ (SY0-701) Exam {examId} ({mode === 'exam' ? 'Exam Mode' : 'Practice Mode'})
+              Score Report — CompTIA Security+ (SY0-701) {displayLabel} ({mode === 'exam' ? 'Exam Mode' : 'Practice Mode'})
             </h1>
           </div>
 
@@ -100,7 +106,7 @@ export function ScoreReportScreen({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-[#003E6B] hover:bg-[#002D4F] border border-[#3B82B6]"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retake Exam</span>
+              <span>{examId === 'MIX' ? 'New Random Mix' : 'Retake Exam'}</span>
             </button>
             <button
               type="button"
@@ -169,7 +175,7 @@ export function ScoreReportScreen({
                 {formatTimeRemaining(durationUsedSeconds)}
               </div>
               <div className="text-xs text-[#52606D] mt-0.5">
-                {mode === 'exam' ? 'of 90:00 limit' : 'Practice Mode'}
+                {mode === 'exam' ? `of ${limitLabel} limit` : 'Practice Mode'}
               </div>
             </div>
           </div>

@@ -3,17 +3,26 @@ import type { ExamId } from '../../types/exam';
 
 interface BriefingScreenProps {
   examId: ExamId;
+  examLabel?: string;
   totalQuestions: number;
+  pbqCount: number;
+  mcqCount: number;
+  durationMinutes: number;
   onBeginExam: () => void;
   onCancel: () => void;
 }
 
 export function BriefingScreen({
   examId,
+  examLabel,
   totalQuestions,
+  pbqCount,
+  mcqCount,
+  durationMinutes,
   onBeginExam,
   onCancel,
 }: BriefingScreenProps) {
+  const displayLabel = examLabel ?? `Practice Exam ${examId}`;
   return (
     <div className="min-h-dvh flex flex-col bg-[#F4F6F8]">
       <header className="bg-[#005A9C] text-white border-b border-[#003E6B] px-4 sm:px-6 py-3 flex items-center justify-between">
@@ -26,7 +35,7 @@ export function BriefingScreen({
           </span>
         </div>
         <span className="text-xs bg-[#003E6B] border border-[#3B82B6] px-2.5 py-1 rounded">
-          Practice Exam {examId}
+          {displayLabel}
         </span>
       </header>
 
@@ -35,7 +44,7 @@ export function BriefingScreen({
           <div className="bg-[#E8EEF3] border-b border-[#C5D1DC] px-5 py-3.5 flex items-center gap-2">
             <FileCheck2 className="w-5 h-5 text-[#005A9C]" />
             <h1 className="font-bold text-base sm:text-lg text-[#003E6B]">
-              Exam Mode Briefing — Practice Exam {examId}
+              Exam Mode Briefing — {displayLabel}
             </h1>
           </div>
 
@@ -47,22 +56,27 @@ export function BriefingScreen({
               </div>
               <div className="rounded border border-[#C5D1DC] bg-[#F8FAFC] p-3">
                 <div className="text-xs text-[#52606D] uppercase font-semibold">Questions</div>
-                <div className="font-bold text-[#003E6B] mt-0.5">{totalQuestions} (5 PBQs + 85 MCQs)</div>
+                <div className="font-bold text-[#003E6B] mt-0.5">
+                  {totalQuestions} ({pbqCount} PBQs + {mcqCount} MCQs)
+                </div>
               </div>
               <div className="rounded border border-[#C5D1DC] bg-[#F8FAFC] p-3">
                 <div className="text-xs text-[#52606D] uppercase font-semibold">Time Limit</div>
                 <div className="font-bold text-[#003E6B] mt-0.5 flex items-center gap-1">
-                  <Clock className="w-4 h-4" /> 90:00 Minutes
+                  <Clock className="w-4 h-4" /> {durationMinutes}:00 Minutes
                 </div>
               </div>
             </div>
 
             <ul className="space-y-2 list-disc pl-5 text-[#334155]">
-              <li>
-                The first 5 questions are <strong>Performance-Based Questions (PBQs)</strong>. As on
-                the real CompTIA exam, you may flag PBQs and return to them via{' '}
-                <strong>Item Review</strong>.
-              </li>
+              {pbqCount > 0 && (
+                <li>
+                  The first {pbqCount} question{pbqCount > 1 ? 's are' : ' is a'}{' '}
+                  <strong>Performance-Based Question{pbqCount > 1 ? 's' : ''} (PBQs)</strong>. As
+                  on the real CompTIA exam, you may flag PBQs and return to them via{' '}
+                  <strong>Item Review</strong>.
+                </li>
+              )}
               <li>
                 Right-click any multiple-choice option (or click the Strike icon) to{' '}
                 <strong>cross out eliminated choices</strong>.

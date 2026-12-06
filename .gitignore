@@ -5,3 +5,6 @@ dist/
 .DS_Store
 *.local
 coverage/
+__pycache__/
+*.pyc
+*.tsbuildinfo

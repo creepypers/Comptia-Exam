@@ -6,6 +6,7 @@ import type { ExamId, ExamMode, Question, UserAnswer } from '../../types/exam';
 
 interface ItemReviewScreenProps {
   examId: ExamId;
+  examLabel?: string;
   mode: ExamMode;
   questions: Question[];
   answers: Record<string, UserAnswer>;
@@ -20,6 +21,7 @@ type ReviewFilter = 'all' | 'incomplete' | 'flagged';
 
 export function ItemReviewScreen({
   examId,
+  examLabel,
   mode,
   questions,
   answers,
@@ -58,7 +60,7 @@ export function ItemReviewScreen({
             CompTIA
           </span>
           <span className="font-semibold text-sm sm:text-base">
-            Item Review — Security+ (SY0-701) Exam {examId}
+            Item Review — Security+ (SY0-701) {examLabel ?? `Exam ${examId}`}
           </span>
         </div>
 

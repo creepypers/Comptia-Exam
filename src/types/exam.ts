@@ -1,10 +1,18 @@
-export type ExamId = 'A' | 'B' | 'C';
+export type BaseExamId = 'A' | 'B' | 'C';
+export type ExamId = BaseExamId | 'MIX';
 export type ExamMode = 'exam' | 'practice';
 export type DomainNumber = 1 | 2 | 3 | 4 | 5;
 
+export interface MixedExamConfig {
+  sourceExams: BaseExamId[];
+  questionCount: 25 | 45 | 90 | 'all';
+  includePbqs: boolean;
+  domainFilter: DomainNumber | 'all' | 'pbq';
+}
+
 export interface BaseQuestion {
   id: string;
-  examId: ExamId;
+  examId: BaseExamId;
   number: number;
   domain: DomainNumber;
   objective: string;
@@ -130,7 +138,7 @@ export type Question =
   | PbqFirewallFlowQuestion;
 
 export interface ExamData {
-  examId: ExamId;
+  examId: BaseExamId;
   title: string;
   durationMinutes: number;
   totalQuestions: number;
@@ -185,6 +193,7 @@ export interface PracticeFilter {
 export interface ExamSession {
   sessionId: string;
   examId: ExamId;
+  examLabel?: string;
   mode: ExamMode;
   questionIds: string[];
   currentIndex: number;
@@ -195,14 +204,17 @@ export interface ExamSession {
   whiteboardNotes: string;
   startedAt: number;
   remainingSeconds: number;
+  totalDurationSeconds?: number;
   lastTickAt: number;
   status: SessionStatus;
   practiceFilter: PracticeFilter;
+  mixConfig?: MixedExamConfig;
 }
 
 export interface ExamAttemptSummary {
   attemptId: string;
   examId: ExamId;
+  examLabel?: string;
   mode: ExamMode;
   completedAt: number;
   durationUsedSeconds: number;

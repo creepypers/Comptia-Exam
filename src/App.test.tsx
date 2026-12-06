@@ -63,4 +63,22 @@ describe('CompTIA Security+ Simulator UI', () => {
       'https://professormesser.link/701050502'
     );
   });
+
+  it('generates and launches a randomized mixed exam across A, B, and C', () => {
+    render(<App />);
+    expect(
+      screen.getByText(/Create Randomized Mixed Exam \(Unlimited New Exams\)/i)
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /45 Qs \(45m\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Generate & Start/i }));
+
+    expect(screen.getByText(/Exam Mode Briefing — Mixed Exam \(A\+B\+C\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/45 \(3 PBQs \+ 42 MCQs\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/45:00 Minutes/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Begin Exam/i }));
+    expect(screen.getByText('Question 1 of 45')).toBeInTheDocument();
+    expect(screen.getByText(/Security\+ \(SY0-701\) — Mixed Exam \(A\+B\+C\)/i)).toBeInTheDocument();
+  });
 });
