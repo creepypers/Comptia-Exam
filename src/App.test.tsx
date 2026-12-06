@@ -17,27 +17,46 @@ describe('CompTIA Security+ Simulator UI', () => {
     expect(screen.getByText('Practice Exam C')).toBeInTheDocument();
   });
 
-  it('launches Exam A in Exam Mode through Briefing into PBQ A1 and navigates to MCQ A6', () => {
+  it('launches Exam A in Exam Mode through NDA Agreement into PBQ A1, saves Comment, and navigates via Item Review', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /Start Exam A \(Timed\)/i }));
     expect(screen.getByText(/Exam Mode Briefing — Practice Exam A/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Begin Exam/i }));
+    const beginBtn = screen.getByRole('button', { name: /Begin Exam/i });
+    expect(beginBtn).toBeDisabled();
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: /Yes, I accept the terms of the CompTIA Candidate Agreement/i,
+      })
+    );
+    expect(beginBtn).toBeEnabled();
+    fireEvent.click(beginBtn);
+
     expect(screen.getByText('Question 1 of 90')).toBeInTheDocument();
     expect(screen.getByText(/Match the description with the most accurate attack type/i)).toBeInTheDocument();
 
-    // Flag Q1 and jump to Item Review
+    // Flag Q1 and save a comment
     fireEvent.click(screen.getByRole('button', { name: /Flag for Review/i }));
-    expect(screen.getByRole('button', { name: /^Flagged$/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Flagged$/i })).toBeInTheDocument();
 
-    const reviewButtons = screen.getAllByRole('button', { name: /Item Review/i });
-    fireEvent.click(reviewButtons[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Comment/i }));
+    fireEvent.change(screen.getByPlaceholderText(/Enter your comment on this question/i), {
+      target: { value: 'Check vishing vs phishing' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Save Comment/i }));
+    expect(screen.getByLabelText('Comment saved')).toBeInTheDocument();
+
+    // Open Navigator / Item Review
+    fireEvent.click(screen.getByRole('button', { name: /Navigator/i }));
     expect(screen.getByText(/Flagged: 1/i)).toBeInTheDocument();
 
-    // Jump to Q6 (first MCQ)
-    fireEvent.click(screen.getByRole('button', { name: /\bA6\b/i }));
+    // Jump to Q6 (first MCQ) and toggle Highlight mode
+    fireEvent.click(screen.getByRole('button', { name: /Question 6 \(A6\)/i }));
     expect(screen.getByText('Question 6 of 90')).toBeInTheDocument();
     expect(screen.getByText(/Passive reconnaissance/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /^Highlight$/i }));
+    expect(screen.getByText(/Highlight Mode ON/i)).toBeInTheDocument();
   });
 
   it('supports Practice Mode instant Check Answer with Professor Messer explanation', () => {
@@ -46,9 +65,7 @@ describe('CompTIA Security+ Simulator UI', () => {
     fireEvent.click(practiceButtons[0]);
     fireEvent.click(screen.getByRole('button', { name: /Start Exam A \(Practice\)/i }));
 
-    // Filter defaults to All; navigate to Q6 or test PBQ A1 directly
     expect(screen.getByText('Question 1 of 90')).toBeInTheDocument();
-    // Advance to Q6
     for (let i = 0; i < 5; i++) {
       fireEvent.click(screen.getByRole('button', { name: /^Next$/i }));
     }
@@ -77,8 +94,13 @@ describe('CompTIA Security+ Simulator UI', () => {
     expect(screen.getByText(/45 \(3 PBQs \+ 42 MCQs\)/i)).toBeInTheDocument();
     expect(screen.getByText(/45:00 Minutes/i)).toBeInTheDocument();
 
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: /Yes, I accept the terms of the CompTIA Candidate Agreement/i,
+      })
+    );
     fireEvent.click(screen.getByRole('button', { name: /Begin Exam/i }));
     expect(screen.getByText('Question 1 of 45')).toBeInTheDocument();
-    expect(screen.getByText(/Security\+ \(SY0-701\) — Mixed Exam \(A\+B\+C\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/CompTIA Security\+ \(SY0-701\) — Mixed Exam \(A\+B\+C\)/i)).toBeInTheDocument();
   });
 });

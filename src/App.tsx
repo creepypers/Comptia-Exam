@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { BriefingScreen } from './components/exam/BriefingScreen';
 import { CalculatorModal } from './components/exam/CalculatorModal';
+import { CommentModal } from './components/exam/CommentModal';
 import { ItemReviewScreen } from './components/exam/ItemReviewScreen';
 import { ScoreReportScreen } from './components/exam/ScoreReportScreen';
 import { WhiteboardModal } from './components/exam/WhiteboardModal';
@@ -15,6 +16,7 @@ import {
   filterQuestions,
   getExamLabel,
 } from './data/exams';
+import { mergeHighlightRange, removeHighlightRange } from './engine/highlights';
 import { computeExamDurationSeconds, generateMixedExamQuestions } from './engine/mixer';
 import { gradeExam, isQuestionAnswered } from './engine/scoring';
 import {
@@ -34,6 +36,7 @@ import type {
   MixedExamConfig,
   PracticeFilter,
   Question,
+  TextRange,
   UserAnswer,
 } from './types/exam';
 
@@ -56,6 +59,8 @@ function createNewSession(
     flaggedIds: [],
     struckOptions: {},
     checkedIds: [],
+    comments: {},
+    highlights: {},
     whiteboardNotes: '',
     startedAt: now,
     remainingSeconds: EXAM_DURATION_SECONDS,
@@ -81,6 +86,8 @@ function createMixedSession(mode: ExamMode, mixConfig: MixedExamConfig): ExamSes
     flaggedIds: [],
     struckOptions: {},
     checkedIds: [],
+    comments: {},
+    highlights: {},
     whiteboardNotes: '',
     startedAt: now,
     remainingSeconds: durationSeconds,
@@ -112,6 +119,9 @@ export function App() {
   const [hideTimer, setHideTimer] = useState(false);
   const [whiteboardOpen, setWhiteboardOpen] = useState(false);
   const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [commentOpen, setCommentOpen] = useState(false);
+  const [highlightMode, setHighlightMode] = useState(false);
+  const [strikethroughMode, setStrikethroughMode] = useState(false);
   const [confirmEndOpen, setConfirmEndOpen] = useState(false);
 
   const sessionQuestions: Question[] = useMemo(() => {
@@ -165,6 +175,7 @@ export function App() {
     setHistory(loadHistory());
     setWhiteboardOpen(false);
     setCalculatorOpen(false);
+    setCommentOpen(false);
     setConfirmEndOpen(false);
     setActiveSession({ ...sessionToGrade, status: 'completed' });
   }, []);
@@ -232,6 +243,7 @@ export function App() {
       if (e.key === 'Escape') {
         setWhiteboardOpen(false);
         setCalculatorOpen(false);
+        setCommentOpen(false);
         setConfirmEndOpen(false);
         return;
       }
@@ -342,6 +354,7 @@ export function App() {
         questions={sessionQuestions}
         answers={activeSession.answers}
         flaggedIds={activeSession.flaggedIds}
+        comments={activeSession.comments}
         durationUsedSeconds={durationUsedSeconds}
         totalDurationSeconds={totalLimitSeconds}
         report={report}
@@ -407,6 +420,8 @@ export function App() {
   ).length;
   const incompleteCount = sessionQuestions.length - answeredCount;
   const isFlagged = activeSession.flaggedIds.includes(currentQuestion.id);
+  const currentHighlights = activeSession.highlights?.[currentQuestion.id] ?? [];
+  const currentComment = activeSession.comments?.[currentQuestion.id] ?? '';
 
   return (
     <div className="h-dvh flex flex-col bg-white overflow-hidden">
@@ -425,12 +440,34 @@ export function App() {
         mode={activeSession.mode}
         domain={currentQuestion.domain}
         isFlagged={isFlagged}
+        isMcq={currentQuestion.kind === 'mcq'}
+        highlightMode={highlightMode}
+        hasHighlights={currentHighlights.length > 0}
+        strikethroughMode={strikethroughMode}
+        hasComment={Boolean(currentComment)}
         answeredCount={answeredCount}
         flaggedCount={activeSession.flaggedIds.length}
         totalQuestions={sessionQuestions.length}
         whiteboardOpen={whiteboardOpen}
         calculatorOpen={calculatorOpen}
         onToggleFlag={toggleFlagCurrent}
+        onToggleHighlightMode={() => {
+          setHighlightMode((v) => !v);
+          setStrikethroughMode(false);
+        }}
+        onClearHighlights={() => {
+          setActiveSession((prev) => {
+            if (!prev) return prev;
+            const nextHighlights = { ...(prev.highlights ?? {}) };
+            delete nextHighlights[currentQuestion.id];
+            return { ...prev, highlights: nextHighlights };
+          });
+        }}
+        onToggleStrikethroughMode={() => {
+          setStrikethroughMode((v) => !v);
+          setHighlightMode(false);
+        }}
+        onOpenComment={() => setCommentOpen(true)}
         onToggleWhiteboard={() => setWhiteboardOpen((v) => !v)}
         onToggleCalculator={() => setCalculatorOpen((v) => !v)}
         onOpenReview={() =>
@@ -446,6 +483,9 @@ export function App() {
           mode={activeSession.mode}
           answer={activeSession.answers[currentQuestion.id]}
           struckLetters={activeSession.struckOptions[currentQuestion.id] ?? []}
+          highlights={currentHighlights}
+          highlightMode={highlightMode}
+          strikethroughMode={strikethroughMode}
           isChecked={activeSession.checkedIds.includes(currentQuestion.id)}
           onChangeAnswer={(ans: UserAnswer) => {
             setActiveSession((prev) =>
@@ -467,6 +507,28 @@ export function App() {
               return {
                 ...prev,
                 struckOptions: { ...prev.struckOptions, [currentQuestion.id]: next },
+              };
+            });
+          }}
+          onAddHighlight={(range: TextRange) => {
+            setActiveSession((prev) => {
+              if (!prev) return prev;
+              const prevList = prev.highlights?.[currentQuestion.id] ?? [];
+              const merged = mergeHighlightRange(prevList, range);
+              return {
+                ...prev,
+                highlights: { ...(prev.highlights ?? {}), [currentQuestion.id]: merged },
+              };
+            });
+          }}
+          onRemoveHighlight={(rangeIndex: number) => {
+            setActiveSession((prev) => {
+              if (!prev) return prev;
+              const prevList = prev.highlights?.[currentQuestion.id] ?? [];
+              const nextList = removeHighlightRange(prevList, rangeIndex);
+              return {
+                ...prev,
+                highlights: { ...(prev.highlights ?? {}), [currentQuestion.id]: nextList },
               };
             });
           }}
@@ -512,13 +574,33 @@ export function App() {
 
       {calculatorOpen && <CalculatorModal onClose={() => setCalculatorOpen(false)} />}
 
+      {commentOpen && (
+        <CommentModal
+          questionLabel={`Question ${activeSession.currentIndex + 1} (${currentQuestion.id})`}
+          initialComment={currentComment}
+          onSave={(comment) => {
+            setActiveSession((prev) => {
+              if (!prev) return prev;
+              const nextComments = { ...(prev.comments ?? {}) };
+              if (comment) {
+                nextComments[currentQuestion.id] = comment;
+              } else {
+                delete nextComments[currentQuestion.id];
+              }
+              return { ...prev, comments: nextComments };
+            });
+          }}
+          onClose={() => setCommentOpen(false)}
+        />
+      )}
+
       {confirmEndOpen && (
         <div
           className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
           onClick={() => setConfirmEndOpen(false)}
         >
           <div
-            className="bg-white rounded-md border border-[#005A9C] max-w-md w-full shadow-xl overflow-hidden"
+            className="bg-white rounded-[2px] border border-[#005A9C] max-w-md w-full shadow-xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#005A9C] text-white px-4 py-2.5 font-bold text-sm">
@@ -526,7 +608,7 @@ export function App() {
             </div>
             <div className="p-5 text-sm text-[#1A1F24] space-y-2">
               <p>Are you sure you want to end and score this exam now?</p>
-              <div className="rounded bg-[#F8FAFC] border border-[#C5D1DC] p-3 text-xs space-y-1">
+              <div className="rounded-[2px] bg-[#F8FAFC] border border-[#C5D1DC] p-3 text-xs space-y-1">
                 <div>
                   <strong>Answered:</strong> {answeredCount} / {sessionQuestions.length}
                 </div>
@@ -538,18 +620,18 @@ export function App() {
                 </div>
               </div>
             </div>
-            <div className="bg-[#E8EEF3] border-t border-[#C5D1DC] px-4 py-3 flex items-center justify-end gap-2">
+            <div className="bg-[#D8E5F0] border-t border-[#9CB8D0] px-4 py-3 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setConfirmEndOpen(false)}
-                className="px-3.5 py-1.5 rounded text-xs font-semibold border border-[#94A3B8] bg-white hover:bg-[#F8FAFC]"
+                className="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold border border-[#94A3B8] bg-white hover:bg-[#F8FAFC]"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => finishExam(activeSession)}
-                className="px-4 py-1.5 rounded text-xs font-bold bg-[#B91C1C] hover:bg-[#991B1B] text-white"
+                className="px-4 py-1.5 rounded-[2px] text-xs font-bold bg-[#B91C1C] hover:bg-[#991B1B] text-white"
               >
                 Yes, End &amp; Score Exam
               </button>

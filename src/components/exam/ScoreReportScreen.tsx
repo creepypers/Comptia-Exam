@@ -19,6 +19,7 @@ interface ScoreReportScreenProps {
   questions: Question[];
   answers: Record<string, UserAnswer>;
   flaggedIds: string[];
+  comments?: Record<string, string>;
   durationUsedSeconds: number;
   totalDurationSeconds?: number;
   report: ExamGradeReport;
@@ -61,6 +62,7 @@ export function ScoreReportScreen({
   questions,
   answers,
   flaggedIds,
+  comments,
   durationUsedSeconds,
   totalDurationSeconds,
   report,
@@ -286,6 +288,7 @@ export function ScoreReportScreen({
                 answer={answers[question.id]}
                 grade={report.questionResults[question.id]}
                 isFlagged={flaggedSet.has(question.id)}
+                comment={comments?.[question.id]}
               />
             ))}
           </div>

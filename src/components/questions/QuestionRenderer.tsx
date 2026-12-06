@@ -1,4 +1,4 @@
-import type { ExamMode, Question, UserAnswer } from '../../types/exam';
+import type { ExamMode, Question, TextRange, UserAnswer } from '../../types/exam';
 import { McqView } from './McqView';
 import { PbqBucket } from './pbq/PbqBucket';
 import { PbqFirewallConfig } from './pbq/PbqFirewallConfig';
@@ -11,9 +11,14 @@ interface QuestionRendererProps {
   mode: ExamMode;
   answer: UserAnswer | undefined;
   struckLetters: string[];
+  highlights: readonly TextRange[];
+  highlightMode: boolean;
+  strikethroughMode: boolean;
   isChecked: boolean;
   onChangeAnswer: (answer: UserAnswer) => void;
   onToggleStrike: (letter: string) => void;
+  onAddHighlight: (range: TextRange) => void;
+  onRemoveHighlight: (rangeIndex: number) => void;
   onCheckAnswer: () => void;
 }
 
@@ -22,9 +27,14 @@ export function QuestionRenderer({
   mode,
   answer,
   struckLetters,
+  highlights,
+  highlightMode,
+  strikethroughMode,
   isChecked,
   onChangeAnswer,
   onToggleStrike,
+  onAddHighlight,
+  onRemoveHighlight,
   onCheckAnswer,
 }: QuestionRendererProps) {
   switch (question.kind) {
@@ -35,9 +45,14 @@ export function QuestionRenderer({
           mode={mode}
           answer={answer?.kind === 'mcq' ? answer : undefined}
           struckLetters={struckLetters}
+          highlights={highlights}
+          highlightMode={highlightMode}
+          strikethroughMode={strikethroughMode}
           isChecked={isChecked}
           onChangeAnswer={(selected) => onChangeAnswer({ kind: 'mcq', selected })}
           onToggleStrike={onToggleStrike}
+          onAddHighlight={onAddHighlight}
+          onRemoveHighlight={onRemoveHighlight}
           onCheckAnswer={onCheckAnswer}
         />
       );

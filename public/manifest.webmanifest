@@ -1,0 +1,17 @@
+{
+  "name": "CompTIA Security+ (SY0-701) Exam Simulator",
+  "short_name": "SY0-701 Exam",
+  "description": "Personal CompTIA Security+ (SY0-701) Pearson VUE practice exam simulator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#005A9C",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

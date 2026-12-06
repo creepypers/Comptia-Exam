@@ -11,6 +11,7 @@ interface QuestionReviewCardProps {
   answer: UserAnswer | undefined;
   grade: QuestionGradeResult;
   isFlagged: boolean;
+  comment?: string;
 }
 
 function summarizeUserAnswer(question: Question, answer: UserAnswer | undefined): string {
@@ -54,6 +55,7 @@ export function QuestionReviewCard({
   answer,
   grade,
   isFlagged,
+  comment,
 }: QuestionReviewCardProps) {
   const [expanded, setExpanded] = useState(!grade.isCorrect);
   const domainInfo = SY0_701_DOMAINS[question.domain];
@@ -117,6 +119,12 @@ export function QuestionReviewCard({
           <div className="text-xs text-[#52606D] bg-white border border-[#E2E8F0] rounded p-2.5 mb-2">
             <strong>Your Response:</strong> {summarizeUserAnswer(question, answer)}
           </div>
+
+          {comment && (
+            <div className="text-xs text-[#003E6B] bg-[#EBF4FC] border border-[#9CB8D0] rounded p-2.5 mb-2">
+              <strong>Your Comment:</strong> {comment}
+            </div>
+          )}
 
           {question.kind === 'mcq' && (
             <McqExplanationPanel

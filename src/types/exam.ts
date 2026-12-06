@@ -190,6 +190,11 @@ export interface PracticeFilter {
   domain: DomainNumber | 'all' | 'pbq';
 }
 
+export interface TextRange {
+  start: number;
+  end: number;
+}
+
 export interface ExamSession {
   sessionId: string;
   examId: ExamId;
@@ -201,6 +206,8 @@ export interface ExamSession {
   flaggedIds: string[];
   struckOptions: Record<string, string[]>;
   checkedIds: string[];
+  comments?: Record<string, string>;
+  highlights?: Record<string, TextRange[]>;
   whiteboardNotes: string;
   startedAt: number;
   remainingSeconds: number;

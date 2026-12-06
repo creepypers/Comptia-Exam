@@ -1,55 +1,29 @@
 import { Check, Strikethrough } from 'lucide-react';
 import { gradeQuestion } from '../../engine/scoring';
-import type { ExamMode, McqQuestion, UserAnswer } from '../../types/exam';
+import type { ExamMode, McqQuestion, TextRange, UserAnswer } from '../../types/exam';
 import { McqExplanationPanel } from './ExplanationPanel';
+import { HighlightableText } from './HighlightableText';
 
 interface McqViewProps {
   question: McqQuestion;
   mode: ExamMode;
   answer: Extract<UserAnswer, { kind: 'mcq' }> | undefined;
   struckLetters: string[];
+  highlights: readonly TextRange[];
+  highlightMode: boolean;
+  strikethroughMode: boolean;
   isChecked: boolean;
   onChangeAnswer: (selected: string[]) => void;
   onToggleStrike: (letter: string) => void;
+  onAddHighlight: (range: TextRange) => void;
+  onRemoveHighlight: (rangeIndex: number) => void;
   onCheckAnswer: () => void;
 }
 
-function FormattedPrompt({ prompt }: { prompt: string }) {
-  // Format prompts that contain inline " • " bullet lists (like A14) into readable bullets
-  if (!prompt.includes(' • ')) {
-    return <p className="text-sm sm:text-base text-[#1A1F24] leading-relaxed whitespace-pre-line">{prompt}</p>;
-  }
-
-  const segments = prompt.split(' • ');
-  const intro = segments[0].trim();
-  const rest = segments.slice(1);
-  // Last bullet might contain the trailing question sentence after the last item
-  const formattedBullets: string[] = [];
-  let outro = '';
-
-  rest.forEach((item, idx) => {
-    if (idx === rest.length - 1) {
-      const qMatch = item.match(/^(.*?)\s+((?:Which|What|How)\s+of\s+the\s+following.+)$/i);
-      if (qMatch) {
-        formattedBullets.push(qMatch[1].trim());
-        outro = qMatch[2].trim();
-        return;
-      }
-    }
-    formattedBullets.push(item.trim());
-  });
-
-  return (
-    <div className="space-y-3 text-sm sm:text-base text-[#1A1F24] leading-relaxed">
-      {intro && <p>{intro}</p>}
-      <ul className="list-disc pl-6 space-y-1 text-[#1A1F24]">
-        {formattedBullets.map((b, i) => (
-          <li key={i}>{b}</li>
-        ))}
-      </ul>
-      {outro && <p className="font-medium">{outro}</p>}
-    </div>
-  );
+function formatBulletPrompt(prompt: string): string {
+  if (!prompt.includes(' • ')) return prompt;
+  // Format inline bullets onto separate lines while preserving exact offset stability
+  return prompt.replace(/ • /g, '\n• ');
 }
 
 export function McqView({
@@ -57,18 +31,28 @@ export function McqView({
   mode,
   answer,
   struckLetters,
+  highlights,
+  highlightMode,
+  strikethroughMode,
   isChecked,
   onChangeAnswer,
   onToggleStrike,
+  onAddHighlight,
+  onRemoveHighlight,
   onCheckAnswer,
 }: McqViewProps) {
   const selected = answer?.selected ?? [];
   const isMulti = question.selectCount > 1;
   const showFeedback = mode === 'practice' && isChecked;
   const grade = showFeedback ? gradeQuestion(question, answer) : null;
+  const formattedPrompt = formatBulletPrompt(question.prompt);
 
   function handleSelect(letter: string) {
     if (showFeedback) return;
+    if (strikethroughMode) {
+      onToggleStrike(letter);
+      return;
+    }
     if (!isMulti) {
       onChangeAnswer([letter]);
       return;
@@ -78,7 +62,6 @@ export function McqView({
       return;
     }
     if (selected.length >= question.selectCount) {
-      // Replace the oldest selection if already at max count
       onChangeAnswer([...selected.slice(1), letter]);
       return;
     }
@@ -88,25 +71,36 @@ export function McqView({
   return (
     <div className="max-w-4xl mx-auto">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-[#E8EEF3] text-[#003E6B] border border-[#C5D1DC]">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-[2px] text-xs font-semibold bg-[#D8E5F0] text-[#003E6B] border border-[#9CB8D0]">
           {isMulti
             ? `Select ${question.selectCount} (${selected.length}/${question.selectCount} selected)`
             : 'Multiple Choice — Choose one'}
         </span>
         <span className="text-[11px] text-[#52606D]">
-          Tip: Right-click or use Strike icon to cross out options
+          {highlightMode
+            ? 'Highlight Mode ON: Select text in prompt to highlight (click highlight to remove)'
+            : strikethroughMode
+              ? 'Strikethrough Mode ON: Click any option to cross it out'
+              : 'Tip: Right-click or enable Strikethrough to cross out options'}
         </span>
       </div>
 
-      <FormattedPrompt prompt={question.prompt} />
+      <HighlightableText
+        text={formattedPrompt}
+        ranges={highlights}
+        highlightMode={highlightMode}
+        readOnly={showFeedback}
+        onAddHighlight={onAddHighlight}
+        onRemoveHighlight={onRemoveHighlight}
+      />
 
       {question.exhibit && (
-        <pre className="my-4 p-3.5 sm:p-4 rounded border border-[#C5D1DC] bg-[#F8FAFC] text-[#0F172A] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
+        <pre className="my-4 p-3.5 sm:p-4 rounded-[2px] border border-[#9CB8D0] bg-[#F8FAFC] text-[#0F172A] font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
           {question.exhibit}
         </pre>
       )}
 
-      <div className="mt-5 space-y-2.5" role={isMulti ? 'group' : 'radiogroup'}>
+      <div className="mt-5 space-y-2" role={isMulti ? 'group' : 'radiogroup'}>
         {question.options.map((opt) => {
           const isSelected = selected.includes(opt.letter);
           const isStruck = struckLetters.includes(opt.letter);
@@ -132,25 +126,25 @@ export function McqView({
                 e.preventDefault();
                 onToggleStrike(opt.letter);
               }}
-              className={`flex items-stretch rounded border transition-colors ${cardClass}`}
+              className={`flex items-stretch rounded-[2px] border transition-colors ${cardClass}`}
             >
               <button
                 type="button"
                 role={isMulti ? 'checkbox' : 'radio'}
                 aria-checked={isSelected}
                 onClick={() => handleSelect(opt.letter)}
-                className="flex-1 text-left px-3.5 py-3 flex items-start gap-3 min-w-0"
+                className="flex-1 text-left px-3.5 py-2.5 flex items-start gap-3 min-w-0"
               >
                 <span
-                  className={`mt-0.5 w-5 h-5 shrink-0 flex items-center justify-center border text-xs font-bold ${
-                    isMulti ? 'rounded-sm' : 'rounded-full'
+                  className={`mt-0.5 w-4 h-4 shrink-0 flex items-center justify-center border text-[11px] font-bold ${
+                    isMulti ? 'rounded-[2px]' : 'rounded-full'
                   } ${
                     isSelected
                       ? 'bg-[#005A9C] border-[#005A9C] text-white'
                       : 'bg-white border-[#64748B] text-[#52606D]'
                   }`}
                 >
-                  {isSelected ? <Check className="w-3.5 h-3.5" /> : null}
+                  {isSelected ? <Check className="w-3 h-3" /> : null}
                 </span>
 
                 <span
@@ -189,7 +183,7 @@ export function McqView({
             type="button"
             onClick={onCheckAnswer}
             disabled={selected.length === 0}
-            className="px-4 py-2 rounded font-semibold text-sm bg-[#005A9C] hover:bg-[#003E6B] disabled:opacity-45 text-white transition-colors"
+            className="px-4 py-2 rounded-[2px] font-semibold text-sm bg-[#005A9C] hover:bg-[#003E6B] disabled:opacity-45 text-white transition-colors"
           >
             Check Answer
           </button>
