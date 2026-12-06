@@ -1,0 +1,3593 @@
+{
+  "examId": "A",
+  "title": "Practice Exam A",
+  "durationMinutes": 90,
+  "totalQuestions": 90,
+  "questions": [
+    {
+      "id": "A1",
+      "examId": "A",
+      "number": 1,
+      "kind": "pbq-matching",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 / 2.3 / 2.4 - Social Engineering, Injection, On-path, DDoS, Malware",
+      "videoUrl": "https://professormesser.link/701020202",
+      "prompt": "Match the description with the most accurate attack type. Not all attack types will be used.",
+      "options": [
+        "On-path",
+        "RFID cloning",
+        "Keylogger",
+        "Vishing",
+        "Rootkit",
+        "DDoS",
+        "Injection",
+        "Supply chain"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "A1-1",
+          "prompt": "Attacker obtains bank account number and birth date by calling the victim",
+          "correctOption": "Vishing",
+          "explanation": "Social engineering over the telephone continues to be an effective attack vector, and obtaining personal information such as a bank account or birth date would be considered phishing over voice, or vishing.",
+          "objective": "SY0-701, Objective 2.2 - Phishing",
+          "videoUrl": "https://professormesser.link/701020202"
+        },
+        {
+          "id": "A1-2",
+          "prompt": "Attacker accesses a database directly from a web browser",
+          "correctOption": "Injection",
+          "explanation": "A SQL (Structured Query Language) injection attack sends SQL commands directly to a database using a vulnerable web application.",
+          "objective": "SY0-701, Objective 2.3 - SQL Injection",
+          "videoUrl": "https://professormesser.link/701020306"
+        },
+        {
+          "id": "A1-3",
+          "prompt": "Attacker intercepts all communication between a client and a web server",
+          "correctOption": "On-path",
+          "explanation": "On-path attacks are quite effective because the attacker can often sit invisibly between two devices and gather useful information or modify the data streams in real-time.",
+          "objective": "SY0-701, Objective 2.4 - On-path Attacks",
+          "videoUrl": "https://professormesser.link/701020409"
+        },
+        {
+          "id": "A1-4",
+          "prompt": "Multiple attackers overwhelm a web server",
+          "correctOption": "DDoS",
+          "explanation": "A DoS (Denial of Service) occurs when a service is unavailable due to the actions of a third-party. A DDoS (Distributed Denial of Service) occurs when multiple third-parties work together to create a service outage.",
+          "objective": "SY0-701, Objective 2.4 - Denial of Service",
+          "videoUrl": "https://professormesser.link/701020406"
+        },
+        {
+          "id": "A1-5",
+          "prompt": "Attacker obtains a list of all login credentials used over the last 24 hours",
+          "correctOption": "Keylogger",
+          "explanation": "Attackers can install hardware or software keyloggers to capture all information typed into a keyboard. Keylogger software can also capture screenshots and other media and covertly send all of this information to the attacker using an existing Internet connection.",
+          "objective": "SY0-701, Objective 2.4 - Other Malware Types",
+          "videoUrl": "https://professormesser.link/701020404"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "examId": "A",
+      "number": 2,
+      "kind": "pbq-bucket",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Physical Security",
+      "videoUrl": "https://professormesser.link/701010206",
+      "prompt": "The security team at a manufacturing company is creating a set of security standards for employees and visitors. Select the BEST security control for each location. All of the available security controls will be used once.",
+      "items": [
+        "Fencing",
+        "Authentication token",
+        "Access control vestibule",
+        "Biometrics",
+        "Access badge",
+        "Security guard",
+        "Lighting"
+      ],
+      "allItemsUsed": true,
+      "buckets": [
+        {
+          "id": "A2-outside",
+          "title": "Outside Building",
+          "subtitle": "Parking and Visitor drop-off",
+          "expectedCount": 2,
+          "correctItems": [
+            "Fencing",
+            "Lighting"
+          ],
+          "explanation": "Security outside of the building is focused on the safety of employees and visitors as they park their vehicles or are dropped off at the entrance. The parking lot and exterior building areas should be surrounded by fencing to control access and the parking lot should be well-lit at all times."
+        },
+        {
+          "id": "A2-reception",
+          "title": "Reception",
+          "subtitle": "Building lobby",
+          "expectedCount": 2,
+          "correctItems": [
+            "Security guard",
+            "Access control vestibule"
+          ],
+          "explanation": "The reception area is the first interaction with employees or visitors. Security guards should be available to check the authorization of anyone entering the building, and the use of an access control vestibule can help manage the flow of individuals through this checkpoint."
+        },
+        {
+          "id": "A2-datacenter",
+          "title": "Data Center Door",
+          "subtitle": "Entrance from inside building",
+          "expectedCount": 2,
+          "correctItems": [
+            "Access badge",
+            "Biometrics"
+          ],
+          "explanation": "Once inside, many areas of the building are readily available to employees and visitors. However, some areas of the building containing sensitive information may require additional authorization. To gain access to the data center from inside of the building, an individual would need to provide a valid access badge and perform a biometric check of their fingerprint, handprint, or a similar type of authentication factor."
+        },
+        {
+          "id": "A2-server",
+          "title": "Server Administration",
+          "subtitle": "Authentication to server console in the data center",
+          "expectedCount": 1,
+          "correctItems": [
+            "Authentication token"
+          ],
+          "explanation": "Gaining access through the door of the data center doesn't provide any access to the server data. If a technician needs console access to a server, they'll need to provide the proper username, password, and authentication token. This multi-factor authentication ensures only authorized users are able to gain access to the information contained on the server."
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "examId": "A",
+      "number": 3,
+      "kind": "pbq-matching",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.1 - Security Controls",
+      "videoUrl": "https://professormesser.link/701010101",
+      "prompt": "Select the most appropriate security category. Some categories may be used more than once.",
+      "options": [
+        "Technical",
+        "Managerial",
+        "Operational",
+        "Physical"
+      ],
+      "allowReuse": true,
+      "rows": [
+        {
+          "id": "A3-1",
+          "prompt": "A guard checks the identification of all visitors",
+          "correctOption": "Operational",
+          "explanation": "Operational controls are often implemented by people instead of systems. Security guards and awareness programs are examples of an operational control."
+        },
+        {
+          "id": "A3-2",
+          "prompt": "All returns must be approved by a Vice President",
+          "correctOption": "Managerial",
+          "explanation": "Managerial controls are administrative controls associated with security design and implementation. A set of policies and procedures would be an example of a managerial control."
+        },
+        {
+          "id": "A3-3",
+          "prompt": "A generator is used during a power outage",
+          "correctOption": "Physical",
+          "explanation": "Physical controls are used to limit physical access or protect physical infrastructure, such as backup power generators, badge readers, fences, and guard shacks."
+        },
+        {
+          "id": "A3-4",
+          "prompt": "Building doors can be unlocked with an access card",
+          "correctOption": "Physical",
+          "explanation": "Physical controls are used to limit physical access. Badge readers, fences, and guard shacks are categorized as physical controls."
+        },
+        {
+          "id": "A3-5",
+          "prompt": "System logs are transferred automatically to a SIEM",
+          "correctOption": "Technical",
+          "explanation": "Technical controls are implemented using systems. Operating system controls, firewalls, and automated processes are considered technical controls."
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "examId": "A",
+      "number": 4,
+      "kind": "pbq-matching",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Multi-factor Authentication",
+      "videoUrl": "https://professormesser.link/701040603",
+      "prompt": "Match the appropriate authentication factor to each description. Each authentication factor will be used once.",
+      "options": [
+        "Something you know",
+        "Something you have",
+        "Something you are",
+        "Somewhere you are"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "A4-1",
+          "prompt": "During the login process, your phone receives a text message with a one-time passcode",
+          "correctOption": "Something you have",
+          "explanation": "Receiving a one-time passcode on a mobile phone proves possession of that registered physical device (Something you have)."
+        },
+        {
+          "id": "A4-2",
+          "prompt": "You enter your PIN to make a deposit into an ATM",
+          "correctOption": "Something you know",
+          "explanation": "A Personal Identification Number (PIN) or password is memorized knowledge (Something you know)."
+        },
+        {
+          "id": "A4-3",
+          "prompt": "You can use your fingerprint to unlock the door to the data center",
+          "correctOption": "Something you are",
+          "explanation": "Biometrics such as a fingerprint, handprint, or retinal scan verify inherent physical traits (Something you are)."
+        },
+        {
+          "id": "A4-4",
+          "prompt": "Your login will not work unless you are connected to the VPN",
+          "correctOption": "Somewhere you are",
+          "explanation": "Requiring a VPN or specific network/geographic location checks where the user is authenticating from (Somewhere you are)."
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "examId": "A",
+      "number": 5,
+      "kind": "pbq-firewall-config",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Firewalls",
+      "videoUrl": "https://professormesser.link/701040501",
+      "prompt": "Configure the following stateful firewall rules:",
+      "requirements": [
+        "Block HTTP sessions between the Web Server and the Database Server",
+        "Allow the Storage Server to transfer files to the Video Server over HTTPS",
+        "Allow the Management Server to use a secure terminal on the File Server"
+      ],
+      "topology": {
+        "dmzNodes": [
+          {
+            "name": "File Server",
+            "ip": "10.1.1.3"
+          },
+          {
+            "name": "Video Server",
+            "ip": "10.1.1.7"
+          },
+          {
+            "name": "Web Server",
+            "ip": "10.1.1.2"
+          }
+        ],
+        "internalNodes": [
+          {
+            "name": "Storage Server",
+            "ip": "10.2.1.33"
+          },
+          {
+            "name": "Management Server",
+            "ip": "10.2.1.47"
+          },
+          {
+            "name": "Database Server",
+            "ip": "10.2.1.20"
+          }
+        ]
+      },
+      "ipChoices": [
+        "Any",
+        "10.1.1.2",
+        "10.1.1.3",
+        "10.1.1.7",
+        "10.2.1.20",
+        "10.2.1.33",
+        "10.2.1.47"
+      ],
+      "protocolChoices": [
+        "TCP",
+        "UDP"
+      ],
+      "portChoices": [
+        "22",
+        "23",
+        "53",
+        "80",
+        "123",
+        "143",
+        "389",
+        "443",
+        "3389"
+      ],
+      "actionChoices": [
+        "Allow",
+        "Block"
+      ],
+      "correctRules": [
+        {
+          "sourceIp": "10.1.1.2",
+          "destIp": "10.2.1.20",
+          "protocol": "TCP",
+          "port": "80",
+          "action": "Block",
+          "explanation": "The source Web Server IP address is 10.1.1.2 and the destination Database Server is 10.2.1.20. HTTP uses TCP/80, and the disposition is set to Block. Since this firewall is stateful, return traffic does not require a separate rule."
+        },
+        {
+          "sourceIp": "10.2.1.33",
+          "destIp": "10.1.1.7",
+          "protocol": "TCP",
+          "port": "443",
+          "action": "Allow",
+          "explanation": "The Storage Server is 10.2.1.33 and the Video Server is 10.1.1.7. HTTPS uses TCP/443, and the rule should Allow this traffic flow."
+        },
+        {
+          "sourceIp": "10.2.1.47",
+          "destIp": "10.1.1.3",
+          "protocol": "TCP",
+          "port": "22",
+          "action": "Allow",
+          "explanation": "The Management Server IP address is 10.2.1.47 and the File Server is 10.1.1.3. A secure terminal uses SSH over TCP/22, and the firewall should Allow this traffic."
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "examId": "A",
+      "number": 6,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.5 - Penetration Tests",
+      "videoUrl": "https://professormesser.link/701050502",
+      "prompt": "A company has hired a third-party to gather information about the company’s servers and data. This third-party will not have direct access to the company's internal network, but they can gather information from any other source. Which of the following would BEST describe this approach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Vulnerability scanning"
+        },
+        {
+          "letter": "B",
+          "text": "Passive reconnaissance"
+        },
+        {
+          "letter": "C",
+          "text": "Supply chain analysis"
+        },
+        {
+          "letter": "D",
+          "text": "Regulatory audit"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Passive reconnaissance focuses on gathering as much information from open sources such as social media, corporate websites, and business organizations.",
+      "incorrectExplanations": {
+        "A": "Some active reconnaissance tests will query systems directly to see if a vulnerability currently exists.",
+        "C": "A supply chain analysis will examine the security associated with a supplier, and the analysis will not provide any information regarding a company's own servers and data.",
+        "D": "A regulatory audit is a detailed security analysis based on existing laws or private guidelines. A regulatory audit commonly requires access to internal systems and data."
+      }
+    },
+    {
+      "id": "A7",
+      "examId": "A",
+      "number": 7,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Email Security",
+      "videoUrl": "https://professormesser.link/701040505",
+      "prompt": "A company's email server has received an email from a third-party, but the origination server does not match the list of authorized devices. Which of the following would determine the disposition of this message?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SPF"
+        },
+        {
+          "letter": "B",
+          "text": "NAC"
+        },
+        {
+          "letter": "C",
+          "text": "DMARC"
+        },
+        {
+          "letter": "D",
+          "text": "DKIM"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "DMARC (Domain-based Message Authentication Reporting and Conformance) specifies the disposition of spam emails. The legitimate owner of the originating email domain can choose to have these messages accepted, sent to a spam folder, or rejected.",
+      "incorrectExplanations": {
+        "A": "SPF (Sender Policy Framework) is a list of all authorized mail servers for a specific domain. All legitimate emails would be sent from one of the servers listed in the SPF configuration.",
+        "B": "NAC (Network Access Control) is a way to limit network access to only authorized users. NAC is not commonly used to manage the transfer of email messages.",
+        "D": "DKIM (Domain Keys Identified Mail) provides a way to validate all digitally signed messages from a specific email server. DKIM does not determine how the receiving server categorizes these digitally signed messages."
+      }
+    },
+    {
+      "id": "A8",
+      "examId": "A",
+      "number": 8,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.1 - Threat Actors",
+      "videoUrl": "https://professormesser.link/701020101",
+      "prompt": "Which of these threat actors would be MOST likely to attack systems for direct financial gain?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Organized crime"
+        },
+        {
+          "letter": "B",
+          "text": "Hacktivist"
+        },
+        {
+          "letter": "C",
+          "text": "Nation state"
+        },
+        {
+          "letter": "D",
+          "text": "Shadow IT"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "An organized crime actor is motivated by money, and their hacking objectives are usually based around objectives that can be easily exchanged for financial capital.",
+      "incorrectExplanations": {
+        "B": "A hacktivist is focused on a political agenda and not commonly on a financial gain.",
+        "C": "Nation states are already well funded, and their primary objective is not usually based on revenue or income.",
+        "D": "Shadow IT describes part of the organization that works around the existing IT department to build their own applications and infrastructure."
+      }
+    },
+    {
+      "id": "A9",
+      "examId": "A",
+      "number": 9,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Planning",
+      "videoUrl": "https://professormesser.link/701040802",
+      "prompt": "A security administrator has examined a server recently compromised by an attacker, and has determined the system was exploited due to a known operating system vulnerability. Which of the following would BEST describe this finding?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Root cause analysis"
+        },
+        {
+          "letter": "B",
+          "text": "E-discovery"
+        },
+        {
+          "letter": "C",
+          "text": "Risk appetite"
+        },
+        {
+          "letter": "D",
+          "text": "Data subject"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The goal of a root cause analysis is to explain the ultimate cause of an incident. Once the cause is known, it becomes easier to protect against similar attacks in the future.",
+      "incorrectExplanations": {
+        "B": "E-discovery relates to the collection, preparation, review, interpretation, and production of electronic documents. E-discovery itself is not involved with the research and determination of an attack's root cause.",
+        "C": "A risk appetite describes the amount of risk an organization is willing to take before taking any action to reduce that risk. Risk appetite is not part of a root cause analysis.",
+        "D": "A data subject describes any information relating to an identified or identifiable natural person, especially when describing or managing private information about the subject."
+      }
+    },
+    {
+      "id": "A10",
+      "examId": "A",
+      "number": 10,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Infrastructure Considerations",
+      "videoUrl": "https://professormesser.link/701030104",
+      "prompt": "A city is building an ambulance service network for emergency medical dispatching. Which of the following should have the highest priority?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Integration costs"
+        },
+        {
+          "letter": "B",
+          "text": "Patch availability"
+        },
+        {
+          "letter": "C",
+          "text": "System availability"
+        },
+        {
+          "letter": "D",
+          "text": "Power usage"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Requests to emergency services are often critical in nature, and it's important for a dispatching system to always be available when a call is made.",
+      "incorrectExplanations": {
+        "A": "When lives are on the line, the cost is not commonly the most important aspect of a system integration.",
+        "B": "Although it's important to always keep systems patched, it's more important that a life saving service be available to those who might need it.",
+        "D": "Power usage is not usually the most important consideration when building a critical healthcare and emergency service infrastructure."
+      }
+    },
+    {
+      "id": "A11",
+      "examId": "A",
+      "number": 11,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.4 - Compliance",
+      "videoUrl": "https://professormesser.link/701050401",
+      "prompt": "A system administrator receives a text alert when access rights are changed on a database containing private customer information. Which of the following would describe this alert?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Maintenance window"
+        },
+        {
+          "letter": "B",
+          "text": "Attestation and acknowledgment"
+        },
+        {
+          "letter": "C",
+          "text": "Automation"
+        },
+        {
+          "letter": "D",
+          "text": "External audit"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Automation ensures that compliance checks can be performed on a regular basis without the need for human intervention. This can be especially useful to provide alerts when a configuration change causes an organization to be out of compliance.",
+      "incorrectExplanations": {
+        "A": "A maintenance window describes the scheduling associated with the change control process. Systems and services generally have limited availability during a maintenance window.",
+        "B": "With compliance, the process of attestation and acknowledgment is the final verification of the formal compliance documentation. An alert from an automated process would not qualify as attestation.",
+        "D": "An external audit can be a valuable tool for verifying the compliance process, but an automated alert from a monitoring system would not be part of an external audit."
+      }
+    },
+    {
+      "id": "A12",
+      "examId": "A",
+      "number": 12,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Common Threat Vectors",
+      "videoUrl": "https://professormesser.link/701020201",
+      "prompt": "A security administrator is concerned about the potential for data exfiltration using external storage drives. Which of the following would be the BEST way to prevent this method of data exfiltration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create an operating system security policy to block the use of removable media"
+        },
+        {
+          "letter": "B",
+          "text": "Monitor removable media usage in host-based firewall logs"
+        },
+        {
+          "letter": "C",
+          "text": "Only allow applications that do not use removable media"
+        },
+        {
+          "letter": "D",
+          "text": "Define a removable media block rule in the UTM"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Removable media uses hot-pluggable interfaces such as USB to connect storage drives. A security policy in the operating system can prevent any files from being written to a removable drive.",
+      "incorrectExplanations": {
+        "B": "A host-based firewall monitors traffic flows and does not commonly log hardware or USB drive access.",
+        "C": "File storage access options are not associated with applications, so it’s not possible to allow based on external storage drive usage.",
+        "D": "A UTM (Unified Threat Manager) watches traffic flows across the network and does not commonly manage the storage options on individual computers."
+      }
+    },
+    {
+      "id": "A13",
+      "examId": "A",
+      "number": 13,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Data Types and Classifications",
+      "videoUrl": "https://professormesser.link/701030301",
+      "prompt": "A company creates a standard set of government reports each calendar quarter. Which of the following would describe this type of data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Data in use"
+        },
+        {
+          "letter": "B",
+          "text": "Obfuscated"
+        },
+        {
+          "letter": "C",
+          "text": "Trade secrets"
+        },
+        {
+          "letter": "D",
+          "text": "Regulated"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Reports and information created for governmental use are regulated by laws regarding the disclosure of certain types of data.",
+      "incorrectExplanations": {
+        "A": "Data in use describes information actively processing in the memory of a system, such as system RAM, CPU registers, or CPU cache. Government reports are static documents and are not actively being processed.",
+        "B": "Obfuscation describes the modification of data to make something understandable into something very difficult to understand. Information contained in a government report is relatively easy to understand and would not be considered obfuscated data.",
+        "C": "Trade secrets are the private details a company uses as part of their normal business processes, and these trade secrets are not shared with any other organization or business."
+      }
+    },
+    {
+      "id": "A14",
+      "examId": "A",
+      "number": 14,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Access Controls",
+      "videoUrl": "https://professormesser.link/701040602",
+      "prompt": "An insurance company has created a set of policies to handle data breaches. The security team has been given this set of requirements based on these policies: • Access records from all devices must be saved and archived • Any data access outside of normal working hours must be immediately reported • Data access must only occur inside of the country • Access logs and audit reports must be created from a single database Which of the following should be implemented by the security team to meet these requirements? (Select THREE)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Restrict login access by IP address and GPS location"
+        },
+        {
+          "letter": "B",
+          "text": "Require government-issued identification during the onboarding process"
+        },
+        {
+          "letter": "C",
+          "text": "Add additional password complexity for accounts that access data"
+        },
+        {
+          "letter": "D",
+          "text": "Conduct monthly permission auditing"
+        },
+        {
+          "letter": "E",
+          "text": "Consolidate all logs on a SIEM"
+        },
+        {
+          "letter": "F",
+          "text": "Archive the encryption keys of all disabled accounts"
+        },
+        {
+          "letter": "G",
+          "text": "Enable time-of-day restrictions on the authentication server"
+        }
+      ],
+      "selectCount": 3,
+      "correctAnswers": [
+        "A",
+        "E",
+        "G"
+      ],
+      "correctExplanation": "the authentication server\n\nAdding location-based policies will prevent direct data access from outside of the country. Saving log information from all devices and creating audit reports from a single database can be implemented through the use of a SIEM (Security Information and Event Manager). Adding a check for the time-of-day will report any access that occurs during non-working hours.",
+      "incorrectExplanations": {
+        "B": "onboarding process\n\nRequiring proper identification is always a good idea, but it’s not one of the listed requirements.",
+        "C": "Additional password complexity is another good best practice, but it’s not part of the provided requirements.",
+        "D": "No requirements for ongoing auditing were included in the requirements, but ongoing auditing is always an important consideration.",
+        "F": "If an account is disabled, there may still be encrypted data that needs to be recovered later. Archiving the encryption keys will allow access to that data after the account is no longer in use."
+      }
+    },
+    {
+      "id": "A15",
+      "examId": "A",
+      "number": 15,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.9 - Log Files",
+      "videoUrl": "https://professormesser.link/701040901",
+      "prompt": "A security engineer, is viewing this record from the firewall logs: UTC 04/05/2023 03:09:15809   AV Gateway Alert 136.127.92.171 80 -> 10.16.10.14 60818 Gateway Anti-Virus Alert: XPACK.A_7854 (Trojan) blocked. Which of the following can be observed from this log information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The victim's IP address is 136.127.92.171"
+        },
+        {
+          "letter": "B",
+          "text": "A download was blocked from a web server"
+        },
+        {
+          "letter": "C",
+          "text": "A botnet DDoS attack was blocked"
+        },
+        {
+          "letter": "D",
+          "text": "The Trojan was blocked, but the file was not"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A traffic flow from a web server port number (80) to a device port (60818) indicates that this traffic flow originated on port 80 of the web server. A file download is one of the most common ways to deliver a Trojan, and this log entry shows that the file containing the XPACK.A_7854 Trojan was blocked.",
+      "incorrectExplanations": {
+        "A": "The format for this log entry uses an arrow to differentiate between the attacker and the victim. The attacker IP address is 136.127.92.171, and the victim’s IP address is 10.16.10.14.",
+        "C": "A botnet attack would not commonly include a Trojan horse as part of a distributed denial of service (DDoS) attack.",
+        "D": "A Trojan horse attack involves malware that is disguised as legitimate software. The Trojan malware and the file are the same entity, so there isn’t a way to decouple the malware from the file."
+      }
+    },
+    {
+      "id": "A16",
+      "examId": "A",
+      "number": 16,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - On-Path Attacks",
+      "videoUrl": "https://professormesser.link/701020409",
+      "prompt": "A user connects to a third-party website and receives this message:\n\nYour connection is not private. NET::ERR_CERT_INVALID\n\nWhich of the following attacks would be the MOST likely reason for this message?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brute force"
+        },
+        {
+          "letter": "B",
+          "text": "DoS"
+        },
+        {
+          "letter": "C",
+          "text": "On-path"
+        },
+        {
+          "letter": "D",
+          "text": "Deauthentication"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "An on-path attack is often associated with a third-party who is actively intercepting network traffic. This entity in the middle would not be able to provide a valid SSL certificate for a third-party website, and this error would appear in the browser as a warning.",
+      "incorrectExplanations": {
+        "A": "A brute force attack is commonly associated with password hacks. Brute force attacks would not cause the certificate on a website to be invalid.",
+        "B": "A DoS (Denial of Service) attack would prevent communication to a server and most likely provide a timeout error. This error is not related to a service availability issue.",
+        "D": "Deauthentication attacks are commonly associated with wireless networks, and they usually cause disconnects and lack of connectivity. The error message in this example does not appear to be associated with a network outage or disconnection."
+      }
+    },
+    {
+      "id": "A17",
+      "examId": "A",
+      "number": 17,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Identity and Access Management",
+      "videoUrl": "https://professormesser.link/701040601",
+      "prompt": "Which of the following would be the BEST way to provide a website login using existing credentials from a third-party site?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Federation"
+        },
+        {
+          "letter": "B",
+          "text": "802.1X"
+        },
+        {
+          "letter": "C",
+          "text": "EAP"
+        },
+        {
+          "letter": "D",
+          "text": "SSO"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Federation would allow members of one organization to authenticate using the credentials of another organization.",
+      "incorrectExplanations": {
+        "B": "802.1X is a useful authentication protocol, but it needs additional functionality to authenticate across multiple user databases.",
+        "C": "EAP (Extensible Authentication Protocol) is an authentication framework commonly associated with network access control. EAP by itself does not provide the federation needed to authenticate users to a third-party access database.",
+        "D": "SSO (Single Sign-On) describes the process of enabling a single authentication to grant access to many different network services. Obtaining login credentials from a third-party access database does not describe the process used by SSO."
+      }
+    },
+    {
+      "id": "A18",
+      "examId": "A",
+      "number": 18,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.2 - Business Impact Analysis",
+      "videoUrl": "https://professormesser.link/701050204",
+      "prompt": "A system administrator is working on a contract that will specify a minimum required uptime for a set of Internet-facing firewalls. The administrator needs to know how often the firewall hardware is expected to fail between repairs. Which of the following would BEST describe this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MTBF"
+        },
+        {
+          "letter": "B",
+          "text": "RTO"
+        },
+        {
+          "letter": "C",
+          "text": "MTTR"
+        },
+        {
+          "letter": "D",
+          "text": "RPO"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The MTBF (Mean Time Between Failures) is a prediction of how often a repairable system will fail.",
+      "incorrectExplanations": {
+        "B": "RTO (Recovery Time Objectives) define a timeframe needed to restore a particular service level.",
+        "C": "MTTR (Mean Time to Restore) is the amount of time it takes to repair a component.",
+        "D": "RPO (Recovery Point Objective) describes the minimum data or operational state required to categorize a system as recovered."
+      }
+    },
+    {
+      "id": "A19",
+      "examId": "A",
+      "number": 19,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Impersonation",
+      "videoUrl": "https://professormesser.link/701020203",
+      "prompt": "An attacker calls into a company’s help desk and pretends to be the director of the company’s manufacturing department. The attacker states that they have forgotten their password and they need to have the password reset quickly for an important meeting. What kind of attack would BEST describe this phone call?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Social engineering"
+        },
+        {
+          "letter": "B",
+          "text": "Supply chain"
+        },
+        {
+          "letter": "C",
+          "text": "Watering hole"
+        },
+        {
+          "letter": "D",
+          "text": "On-path"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "This social engineering attack uses impersonation to take advantage of authority and urgency principles in an effort to convince someone else to circumvent normal security controls.",
+      "incorrectExplanations": {
+        "B": "A supply chain attack focuses on the equipment or raw materials used to deliver products or services to an organization or user. A call to the help desk would not be categorized as part of the supply chain.",
+        "C": "A watering hole attack uses a third-party site to perform attacks outside of a user's local (and usually more secure) network.",
+        "D": "An on-path attack commonly occurs without any knowledge to the parties involved, and there’s usually no additional notification that an attack is underway. In this question, the attacker contacted the help desk engineer directly."
+      }
+    },
+    {
+      "id": "A20",
+      "examId": "A",
+      "number": 20,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.3 - Agreement Types",
+      "videoUrl": "https://professormesser.link/701050302",
+      "prompt": "Two companies have been working together for a number of months, and they would now like to qualify their partnership with a broad formal agreement between both organizations. Which of the following would describe this agreement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SLA"
+        },
+        {
+          "letter": "B",
+          "text": "SOW"
+        },
+        {
+          "letter": "C",
+          "text": "MOA"
+        },
+        {
+          "letter": "D",
+          "text": "NDA"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "An MOA (Memorandum of Agreement) is a formal document where both sides agree to a broad set of goals and objectives associated with the partnership.",
+      "incorrectExplanations": {
+        "A": "An SLA (Service Level Agreement) is commonly provided as a formal contract between two parties that documents the minimum terms for services provided. The SLA often provides very specific requirements and expectations between both parties.",
+        "B": "An SOW (Statement of Work) is a detailed list of items to be completed as part of overall project deliverables. For example, a list of expected job tasks associated with a firewall installation would be documented in an SOW.",
+        "D": "An NDA (Non-Disclosure Agreement) is a confidentiality agreement between parties. This question did not mention any requirement for privacy or confidentiality."
+      }
+    },
+    {
+      "id": "A21",
+      "examId": "A",
+      "number": 21,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - The CIA Triad",
+      "videoUrl": "https://professormesser.link/701010201",
+      "prompt": "Which of the following would explain why a company would automatically add a digital signature to each outgoing email message?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Confidentiality"
+        },
+        {
+          "letter": "B",
+          "text": "Integrity"
+        },
+        {
+          "letter": "C",
+          "text": "Authentication"
+        },
+        {
+          "letter": "D",
+          "text": "Availability"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Integrity refers to the trustworthiness of data. A digital signature allows the recipient to confirm that none of the data has been changed since the digital signature was created.",
+      "incorrectExplanations": {
+        "A": "Confidentiality describes the privacy of data. Encrypting traffic sent over a VPN or encrypting files stored on a flash drive would be an example of data confidentiality.",
+        "C": "Authentication refers to the process of verifying the identity of an individual or system. A username and password is a common method of authentication, but digital signatures are not commonly used as an authentication method.",
+        "D": "Availability describes the ability of an authorized user to access data. A digital signature does not provide any features associated with the availability of the data."
+      }
+    },
+    {
+      "id": "A22",
+      "examId": "A",
+      "number": 22,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - Race Conditions",
+      "videoUrl": "https://professormesser.link/701020303",
+      "prompt": "The embedded OS in a company’s time clock appliance is configured to reset the file system and reboot when a file system error occurs. On one of the time clocks, this file system error occurs during the startup process and causes the system to constantly reboot. Which of the following BEST describes this issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Memory injection"
+        },
+        {
+          "letter": "B",
+          "text": "Resource consumption"
+        },
+        {
+          "letter": "C",
+          "text": "Race condition"
+        },
+        {
+          "letter": "D",
+          "text": "Malicious update"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A race condition occurs when two processes occur at similar times, and usually with unexpected results. The file system problem can often be fixed before a reboot, but the reboot is occurring before the fix can be applied. This has created a race condition that results in constant reboots.",
+      "incorrectExplanations": {
+        "A": "A memory injection is commonly used by malicious software to add code to the memory of an existing process. The issue in this question was related to a file system error and was not part of a malicious data injection.",
+        "B": "If the time clock was running out of storage space or memory, it would most likely be unusable. In this example, the issue isn’t based on a lack of resources.",
+        "D": "A malicious update occurs when a software patch installs unwanted or unauthorized code. Many attackers will use software patches to install their own malicious code during a software update."
+      }
+    },
+    {
+      "id": "A23",
+      "examId": "A",
+      "number": 23,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Password Security",
+      "videoUrl": "https://professormesser.link/701040604",
+      "prompt": "A recent audit has found that existing password policies do not include any restrictions on password attempts, and users are not required to periodically change their passwords. Which of the following would correct these policy issues? (Select TWO)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Password complexity"
+        },
+        {
+          "letter": "B",
+          "text": "Password expiration"
+        },
+        {
+          "letter": "C",
+          "text": "Password reuse"
+        },
+        {
+          "letter": "D",
+          "text": "Account lockout"
+        },
+        {
+          "letter": "E",
+          "text": "Password managers"
+        }
+      ],
+      "selectCount": 2,
+      "correctAnswers": [
+        "B",
+        "D"
+      ],
+      "correctExplanation": "Password expiration would require a password change after the expiration date. An account lockout would disable an account after a predefined number of unsuccessful login attempts.",
+      "incorrectExplanations": {
+        "A": "A complex password would make the password more difficult to brute force, but it would not solve the issues listed in this question.",
+        "C": "Maintaining a password history would prevent the reuse of any previous passwords. Restricting password reuse would ensure that a different password is used each time a password change is processed.",
+        "E": "A password manager would provide a way to securely store and retrieve passwords, but it would not resolve any issues relating to password expirations or account lockouts."
+      }
+    },
+    {
+      "id": "A24",
+      "examId": "A",
+      "number": 24,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.1 - Security Controls",
+      "videoUrl": "https://professormesser.link/701010101",
+      "prompt": "What kind of security control is associated with a login banner?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Preventive"
+        },
+        {
+          "letter": "B",
+          "text": "Deterrent"
+        },
+        {
+          "letter": "C",
+          "text": "Corrective"
+        },
+        {
+          "letter": "D",
+          "text": "Detective"
+        },
+        {
+          "letter": "E",
+          "text": "Compensating"
+        },
+        {
+          "letter": "F",
+          "text": "Directive"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A deterrent control does not directly stop an attack, but it may discourage an action.",
+      "incorrectExplanations": {
+        "A": "A preventive control physically limits access to a device or area.",
+        "C": "A corrective control can actively work to mitigate any damage.",
+        "D": "A detective control may not prevent access, but it can identify and record any intrusion attempts.",
+        "E": "A compensating security control doesn’t prevent an attack, but it does restore from an attack using other means.",
+        "F": "A directive control is relatively weak control which relies on security compliance from the end users."
+      }
+    },
+    {
+      "id": "A25",
+      "examId": "A",
+      "number": 25,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.3 - Vulnerability Remediation",
+      "videoUrl": "https://professormesser.link/701040305",
+      "prompt": "An internal audit has discovered four servers that have not been updated in over a year, and it will take two weeks to test and deploy the latest patches. Which of the following would be the best way to quickly respond to this situation in the meantime?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Purchase cybersecurity insurance"
+        },
+        {
+          "letter": "B",
+          "text": "Implement an exception for all data center services"
+        },
+        {
+          "letter": "C",
+          "text": "Move the servers to a protected segment"
+        },
+        {
+          "letter": "D",
+          "text": "Hire a third-party to perform an extensive audit"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Segmenting the servers to their own protected network would allow for additional security controls while still maintaining the uptime and availability of the systems.",
+      "incorrectExplanations": {
+        "A": "Cybersecurity insurance can help plan for financial issues during a significant attack, but it wouldn't provide any assistance for mitigating potential vulnerabilities during this two week period.",
+        "B": "Security exceptions should be rare, and they should be very specific to a small number of systems. It would be risky to create a broad security exception for systems which are not in-scope for the identified vulnerability.",
+        "D": "Audits take time, and hiring a third-party to perform an audit takes even longer. By the time a third-party audit was underway, the problematic systems would have already been tested and patched."
+      }
+    },
+    {
+      "id": "A26",
+      "examId": "A",
+      "number": 26,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Resiliency",
+      "videoUrl": "https://professormesser.link/701030401",
+      "prompt": "A business manager is documenting a set of steps for processing orders if the primary Internet connection fails. Which of these would BEST describe these steps?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Platform diversity"
+        },
+        {
+          "letter": "B",
+          "text": "Continuity of operations"
+        },
+        {
+          "letter": "C",
+          "text": "Cold site recovery"
+        },
+        {
+          "letter": "D",
+          "text": "Tabletop exercise"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "It's always useful to have an alternative set of processes to handle any type of outage or issue. Continuity of operations planning ensures that the business will continue to operate when these issues occur.",
+      "incorrectExplanations": {
+        "A": "Using different operating systems and platforms can help mitigate issues associated with a single OS, but it wouldn't provide any mitigation if the primary Internet connection was no longer available.",
+        "C": "A cold site takes time to build, and the time and expense associated with a disaster recovery switchover would be extensive. By the time a cold site was enabled, the primary Internet connection may already be restored and many alternative recovery options could have potentially been deployed.",
+        "D": "A tabletop exercise usually consists of a meeting where members of a recovery team or disaster recovery talk through a disaster scenario."
+      }
+    },
+    {
+      "id": "A27",
+      "examId": "A",
+      "number": 27,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Physical Security",
+      "videoUrl": "https://professormesser.link/701010206",
+      "prompt": "A company would like to examine the credentials of each individual entering the data center building. Which of the following would BEST facilitate this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Access control vestibule"
+        },
+        {
+          "letter": "B",
+          "text": "Video surveillance"
+        },
+        {
+          "letter": "C",
+          "text": "Pressure sensors"
+        },
+        {
+          "letter": "D",
+          "text": "Bollards"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "An access control vestibule is a room designed to restrict the flow of individuals through an area. These are commonly used in high security areas where each person needs to be evaluated and approved before access can be provided.",
+      "incorrectExplanations": {
+        "B": "Although video surveillance can assist with monitoring access to a building or room, it doesn't provide a way to validate the credentials of each visitor.",
+        "C": "Pressure sensors are commonly used on doors or windows to detect movement in those devices. However, pressure sensors would not be used to check visitor credentials.",
+        "D": "Bollards and barricades are often used on the exterior of a facility to prevent access to motorized vehicles and channel people through a specific access location."
+      }
+    },
+    {
+      "id": "A28",
+      "examId": "A",
+      "number": 28,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Encrypting Data",
+      "videoUrl": "https://professormesser.link/701010402",
+      "prompt": "A company stores some employee information in encrypted form, but other public details are stored as plaintext. Which of the following would BEST describe this encryption strategy?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Full-disk"
+        },
+        {
+          "letter": "B",
+          "text": "Record"
+        },
+        {
+          "letter": "C",
+          "text": "Asymmetric"
+        },
+        {
+          "letter": "D",
+          "text": "Key escrow"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Record-level encryption is commonly used with databases to encrypt individual columns within the database. This would store some information in the database as plaintext and other information as encrypted data.",
+      "incorrectExplanations": {
+        "A": "Full-disk encryption ensures that all data on a storage drive is protected. Full-disk encryption protects all data on the drive, and none of the information would remain as the original plaintext.",
+        "C": "Asymmetric encryption uses a public and private key pair to encrypt data. Asymmetric encryption does not store some information as plaintext and other information as encrypted data.",
+        "D": "Key escrow describes the storage and management of decryption keys by a third-party. Key escrow does not determine which data is selected for encryption or the method of encryption."
+      }
+    },
+    {
+      "id": "A29",
+      "examId": "A",
+      "number": 29,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Backups",
+      "videoUrl": "https://professormesser.link/701030404",
+      "prompt": "A company would like to minimize database corruption if power is lost to a server. Which of the following would be the BEST strategy to follow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Encryption"
+        },
+        {
+          "letter": "B",
+          "text": "Off-site backups"
+        },
+        {
+          "letter": "C",
+          "text": "Journaling"
+        },
+        {
+          "letter": "D",
+          "text": "Replication"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Journaling writes data to a temporary journal before writing the information to the database. If power is lost, the system can recover the last transaction from the journal when power is restored.",
+      "incorrectExplanations": {
+        "A": "Encryption would provide confidentiality of the data, but it would not provide any additional integrity features if power was lost.",
+        "B": "Off-site backups can be used to recover a corrupted database, but this does not minimize or prevent database corruption from occurring.",
+        "D": "Replication is used to create a duplicate copy of data. Although this process does provide a backup, it doesn't add any additional integrity and could still potentially corrupt data if power is lost."
+      }
+    },
+    {
+      "id": "A30",
+      "examId": "A",
+      "number": 30,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Securing Wireless and Mobile",
+      "videoUrl": "https://professormesser.link/701040103",
+      "prompt": "A company is creating a security policy for corporate mobile devices: • All mobile devices must be automatically locked after a predefined time period. • The location of each device needs to be traceable. • All of the user’s information should be completely separate from company data. Which of the following would be the BEST way to establish these security policy rules?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Segmentation"
+        },
+        {
+          "letter": "B",
+          "text": "Biometrics"
+        },
+        {
+          "letter": "C",
+          "text": "COPE"
+        },
+        {
+          "letter": "D",
+          "text": "MDM"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "An MDM (Mobile Device Manager) provides a centralized management system for all mobile devices. From this central console, security administrators can set policies for many different types of mobile devices.",
+      "incorrectExplanations": {
+        "A": "Segmentation describes the separation of user data from company data, but the implementation all policies is managed by the MDM.",
+        "B": "Biometrics can be used as another layer of device security, but you need more than biometrics to implement the required security policies in this question.",
+        "C": "A device that is COPE (Corporately Owned and Personally Enabled) is commonly purchased by the corporation and allows the use of the mobile device for both business and personal use. The use of a COPE device does not provide any policy management of the device."
+      }
+    },
+    {
+      "id": "A31",
+      "examId": "A",
+      "number": 31,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.3 - Analyzing Vulnerabilities",
+      "videoUrl": "https://professormesser.link/701040304",
+      "prompt": "A security engineer runs a monthly vulnerability scan. The scan doesn’t list any vulnerabilities for Windows servers, but a significant vulnerability was announced last week and none of the servers are patched yet. Which of the following best describes this result?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Exploit"
+        },
+        {
+          "letter": "B",
+          "text": "Compensating controls"
+        },
+        {
+          "letter": "C",
+          "text": "Zero-day attack"
+        },
+        {
+          "letter": "D",
+          "text": "False negative"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A false negative is a result that fails to detect an issue when one actually exists.",
+      "incorrectExplanations": {
+        "A": "An exploit is an attack against a vulnerability. Vulnerability scans do not commonly attempt to exploit the vulnerabilities that they identify.",
+        "B": "Compensating controls are used to mitigate a vulnerability when an optimal security response may not be available. For example, if a company can't deploy a patch for a vulnerability, they can revoke or limit application access until a patch is provided.",
+        "C": "A zero-day attack focuses on previously unknown vulnerabilities. In this example, the vulnerability scan isn’t an attack, and the vulnerabilities are already known and patches are available."
+      }
+    },
+    {
+      "id": "A32",
+      "examId": "A",
+      "number": 32,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.7 - Scripting and Automation",
+      "videoUrl": "https://professormesser.link/701040701",
+      "prompt": "An IT help desk is using automation to improve the response time for security events. Which of the following use cases would apply to this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Escalation"
+        },
+        {
+          "letter": "B",
+          "text": "Guard rails"
+        },
+        {
+          "letter": "C",
+          "text": "Continuous integration"
+        },
+        {
+          "letter": "D",
+          "text": "Resource provisioning"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Automation can recognize security events and escalate a security-related ticket to the incident response team without any additional human interaction.",
+      "incorrectExplanations": {
+        "B": "Guard rails are used by application developers to provide a set of automated validations to user input and behavior. Guard rails are not used by the help desk team.",
+        "C": "Continuous integration and testing provides an automated method of constantly developing, testing, and deploying code. The continuous integration process is not used by the help desk.",
+        "D": "Resource provisioning can be automated during the on-boarding and off-boarding process to quickly create or remove rights and permissions. Resource provisioning is not commonly part of the automation associated with security event notification."
+      }
+    },
+    {
+      "id": "A33",
+      "examId": "A",
+      "number": 33,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Port Security",
+      "videoUrl": "https://professormesser.link/701030205",
+      "prompt": "A network administrator would like each user to authenticate with their corporate username and password when connecting to the company's wireless network. Which of the following should the network administrator configure on the wireless access points?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "WPA3"
+        },
+        {
+          "letter": "B",
+          "text": "802.1X"
+        },
+        {
+          "letter": "C",
+          "text": "PSK"
+        },
+        {
+          "letter": "D",
+          "text": "MFA"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "802.1X uses a centralized authentication server, and this allows all users to use their corporate credentials during the login process.",
+      "incorrectExplanations": {
+        "A": "WPA3 (Wi-Fi Protected Access 3) is an encryption protocol for 802.11 wireless networking. The WPA3 encryption itself does not include the centralized authentication process described in this question.",
+        "C": "PSK (Pre-Shared Key) is a wireless configuration option that allows everyone on the network to use the same access key or password when connecting to the wireless network. This question requires each person to use unique authentication credentials.",
+        "D": "MFA (Multifactor Authentication) describes the use of multiple types of authentication checks. A username and password is a single factor (something you know), and the use of MFA does not itself require unique username and password credentials for each user."
+      }
+    },
+    {
+      "id": "A34",
+      "examId": "A",
+      "number": 34,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Mitigation Techniques",
+      "videoUrl": "https://professormesser.link/701020502",
+      "prompt": "A company's VPN service performs a posture assessment during the login process. Which of the following mitigation techniques would this describe?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Encryption"
+        },
+        {
+          "letter": "B",
+          "text": "Decommissioning"
+        },
+        {
+          "letter": "C",
+          "text": "Least privilege"
+        },
+        {
+          "letter": "D",
+          "text": "Configuration enforcement"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A posture assessment evaluates the configuration of a system to ensure all configurations and applications are up to date and secure as possible. If a configuration does not meet these standards, the user is commonly provided with options for resolving the issue before proceeding.",
+      "incorrectExplanations": {
+        "A": "Encryption is an important part of a VPN (Virtual Private Network), but the encryption of network data is not related to the posture assessment process.",
+        "B": "It's important to properly manage data during any decommissioning process, but the decommissioning isn't part of the VPN login process.",
+        "C": "Least privilege describes the minimum rights and permissions that would allow an individual to perform their job function. Least privilege is not part of a posture assessment."
+      }
+    },
+    {
+      "id": "A35",
+      "examId": "A",
+      "number": 35,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Access Controls",
+      "videoUrl": "https://professormesser.link/701040602",
+      "prompt": "A user has assigned individual rights and permissions to a file on their network drive. The user adds three additional individuals to have read- only access to the file. Which of the following would describe this access control model?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Discretionary"
+        },
+        {
+          "letter": "B",
+          "text": "Mandatory"
+        },
+        {
+          "letter": "C",
+          "text": "Attribute-based"
+        },
+        {
+          "letter": "D",
+          "text": "Role-based"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Discretionary access control is used in many operating systems, and this model allows the owner of the resource to control who has access.",
+      "incorrectExplanations": {
+        "B": "Mandatory access control allows access based on the security level assigned to an object. Only users with the object’s assigned security level or higher may access the resource.",
+        "C": "Attribute-based access control combines many different parameters to determine if a user has access to a resource.",
+        "D": "Role-based access control assigns rights and permissions based on the role of a user. These roles are usually assigned by group."
+      }
+    },
+    {
+      "id": "A36",
+      "examId": "A",
+      "number": 36,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Phishing",
+      "videoUrl": "https://professormesser.link/701020202",
+      "prompt": "A remote user has received a text message with a link to login and confirm their upcoming work schedule. Which of the following would BEST describe this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Brute force"
+        },
+        {
+          "letter": "B",
+          "text": "Watering hole"
+        },
+        {
+          "letter": "C",
+          "text": "Typosquatting"
+        },
+        {
+          "letter": "D",
+          "text": "Smishing"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Smishing, or SMS (Short Message Service) phishing, is a social engineering attack that asks for sensitive information using SMS or text messages.",
+      "incorrectExplanations": {
+        "A": "A brute force attack tries multiple password combinations in an effort to identify the correct authentication details.",
+        "B": "A watering hole attack will infect a third-party site visited by the victim. Watering hole attacks are not commonly associated with received text messages.",
+        "C": "Typosquatting uses a misspelling of a domain name to convince victims they are visiting a legitimate website. The information provided in this question does not provide any specific domain names or links."
+      }
+    },
+    {
+      "id": "A37",
+      "examId": "A",
+      "number": 37,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Security Policies",
+      "videoUrl": "https://professormesser.link/701050101",
+      "prompt": "A company is formalizing the design and deployment process used by their application programmers. Which of the following policies would apply?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Business continuity"
+        },
+        {
+          "letter": "B",
+          "text": "Acceptable use policy"
+        },
+        {
+          "letter": "C",
+          "text": "Incident response"
+        },
+        {
+          "letter": "D",
+          "text": "Development lifecycle"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A formal software development lifecycle defines the specific policies associated with the design, development, testing, deployment, and maintenance of the application development process.",
+      "incorrectExplanations": {
+        "A": "Business continuity plans define the procedures used when the primary business systems are unavailable. The business continuity process is not commonly associated with the application development process.",
+        "B": "An acceptable use policy formally defines the proper use of company assets and technology devices.",
+        "C": "Incident response policies define the procedures to follow when a security incident is identified. Incident response is not part of the application development process"
+      }
+    },
+    {
+      "id": "A38",
+      "examId": "A",
+      "number": 38,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Response",
+      "videoUrl": "https://professormesser.link/701040801",
+      "prompt": "A security administrator has copied a suspected malware executable from a user's computer and is running the program in a sandbox. Which of the following would describe this part of the incident response process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Eradication"
+        },
+        {
+          "letter": "B",
+          "text": "Preparation"
+        },
+        {
+          "letter": "C",
+          "text": "Recovery"
+        },
+        {
+          "letter": "D",
+          "text": "Containment"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The isolation and containment process prevents malware from spreading and allows the administrator to analyze the operation of the malware without putting any other devices at risk.",
+      "incorrectExplanations": {
+        "A": "The eradication phase is associated with completely removing malware from a system. This process usually involves removing all data from a system and installing or re-imaging with a known-good operating system.",
+        "B": "The preparation process occurs before a security incident is discovered, and it can include the documentation of communication methods, the compiling of mitigation software, or gathering network and application documentation.",
+        "C": "The recovery phase is associated with the recovery of a system after a security incident. Running malware in a sandbox is not part of the recovery process."
+      }
+    },
+    {
+      "id": "A39",
+      "examId": "A",
+      "number": 39,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - DNS Attacks",
+      "videoUrl": "https://professormesser.link/701020407",
+      "prompt": "A server administrator at a bank has noticed a decrease in the number of visitors to the bank's website. Additional research shows that users are being directed to a different IP address than the bank's web server. Which of the following would MOST likely describe this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deauthentication"
+        },
+        {
+          "letter": "B",
+          "text": "DDoS"
+        },
+        {
+          "letter": "C",
+          "text": "Buffer overflow"
+        },
+        {
+          "letter": "D",
+          "text": "DNS poisoning"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A DNS poisoning can modify a DNS server to modify the IP address provided during the name resolution process. If an attacker modifies the DNS information, they can direct client computers to any destination IP address.",
+      "incorrectExplanations": {
+        "A": "Deauthentication attacks are commonly associated with wireless networks. The deauthentication attack is used to remove devices from the wireless network, and it does not commonly redirect clients to a different website.",
+        "B": "A DDoS (Distributed Denial of Service) is used by attackers to cause services to be unavailable. In this example, the bank's website is operational but clients are not resolving the correct IP address.",
+        "C": "Buffer overflows are associated with application attacks and can cause applications to crash or act in unexpected ways. A buffer overflow would not commonly redirect clients to a different website IP address."
+      }
+    },
+    {
+      "id": "A40",
+      "examId": "A",
+      "number": 40,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Cloud Infrastructures",
+      "videoUrl": "https://professormesser.link/701030101",
+      "prompt": "Which of the following considerations are MOST commonly associated with a hybrid cloud model?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Microservice outages"
+        },
+        {
+          "letter": "B",
+          "text": "IoT support"
+        },
+        {
+          "letter": "C",
+          "text": "Network protection mismatches"
+        },
+        {
+          "letter": "D",
+          "text": "Containerization backups"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A hybrid cloud includes more than one private or public cloud. This adds additional complexity to the overall infrastructure, and it's common to inadvertently apply different authentication options and user permissions across multiple cloud providers.",
+      "incorrectExplanations": {
+        "A": "Microservices are used to create a scalable and resilient application instance. However, the availability of a microservice is not specific to a hybrid cloud model.",
+        "B": "IoT (Internet of Things) support is available in many cloud infrastructure models, and this would not be specific to a hybrid cloud.",
+        "D": "Containerization provides an efficient method of deploying application instances, but the use and backup of these containers is not specific to a hybrid cloud infrastructure."
+      }
+    },
+    {
+      "id": "A41",
+      "examId": "A",
+      "number": 41,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Security Procedures",
+      "videoUrl": "https://professormesser.link/701050103",
+      "prompt": "A company hires a large number of seasonal employees, and their system access should normally be disabled when the employee leaves the company. The security administrator would like to verify that their systems cannot be accessed by any of the former employees. Which of the following would be the BEST way to provide this verification?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Confirm that no unauthorized accounts have administrator access"
+        },
+        {
+          "letter": "B",
+          "text": "Validate the account lockout policy"
+        },
+        {
+          "letter": "C",
+          "text": "Validate the offboarding processes and procedures"
+        },
+        {
+          "letter": "D",
+          "text": "Create a report that shows all authentications for a 24-hour period"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The disabling of an employee account is commonly part of the offboarding process. One way to validate an offboarding policy is to perform an audit of all accounts and compare active accounts with active employees.",
+      "incorrectExplanations": {
+        "A": "It’s always a good idea to periodically audit administrator accounts, but this audit won’t provide any validation that all former employee accounts have been disabled.",
+        "B": "Account lockouts occur when a number of invalid authentication attempts have been made to a valid account. Disabled accounts would not be locked out because they are not currently valid accounts.",
+        "D": "A list of all authentications would be quite large, and it would not be obvious to see which authentications were made with valid accounts and which authentications were made with former employee accounts."
+      }
+    },
+    {
+      "id": "A42",
+      "examId": "A",
+      "number": 42,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.2 - Risk Analysis",
+      "videoUrl": "https://professormesser.link/701050202",
+      "prompt": "Which of the following is used to describe how cautious an organization might be to taking a specific risk?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Risk appetite"
+        },
+        {
+          "letter": "B",
+          "text": "Risk register"
+        },
+        {
+          "letter": "C",
+          "text": "Risk transfer"
+        },
+        {
+          "letter": "D",
+          "text": "Risk reporting"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A risk appetite is a broad description of how much risk-taking is deemed acceptable. An organization's risk appetite posture might be conservative, or they might be more expansionary and willing to take additional risks.",
+      "incorrectExplanations": {
+        "B": "A risk register identifies and documents the risks associated with each step of a project plan. A risk register is not designed to describe an organization's level of caution associated with each risk.",
+        "C": "Some organizations will transfer their risk to a third-party. For example, many organizations will purchase cybersecurity insurance to minimize the financial impact of a cybersecurity event.",
+        "D": "Risk reporting is the formal process of identifying risk and documenting all details associated with the risk. These reports are commonly designed for the decision making process by the senior management of an organization."
+      }
+    },
+    {
+      "id": "A43",
+      "examId": "A",
+      "number": 43,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.3 - Change Management Process",
+      "videoUrl": "https://professormesser.link/701010301",
+      "prompt": "A technician is applying a series of patches to fifty web servers during a scheduled maintenance window. After patching and rebooting the first server, the web service fails with a critical error. Which of the following should the technician do NEXT?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Contact the stakeholders regarding the outage"
+        },
+        {
+          "letter": "B",
+          "text": "Follow the steps listed in the backout plan"
+        },
+        {
+          "letter": "C",
+          "text": "Test the upgrade process in the lab"
+        },
+        {
+          "letter": "D",
+          "text": "Evaluate the impact analysis associated with the change"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "The backout plan associated with the change control process provides information on reverting to the previous configuration if an unrecoverable error is found during the change.",
+      "incorrectExplanations": {
+        "A": "The stakeholders don't commonly require a detailed notification of every step during the maintenance window. The final disposition of the change can be communicated to the stakeholders after the maintenance window has concluded.",
+        "C": "The testing phase of the change control process takes place prior to the maintenance window. Once the maintenance window has started, it's too late to perform any additional tests in the lab.",
+        "D": "An impact analysis determines the risk for making the proposed change. This analysis is created prior to the change control approval, and it would not be very useful when troubleshooting during the maintenance window."
+      }
+    },
+    {
+      "id": "A44",
+      "examId": "A",
+      "number": 44,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Denial of Service",
+      "videoUrl": "https://professormesser.link/701020406",
+      "prompt": "An attacker has discovered a way to disable a server by sending specially crafted packets from many remote devices to the operating system. When the packet is received, the system crashes and must be rebooted to restore normal operations. Which of the following would BEST describe this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Privilege escalation"
+        },
+        {
+          "letter": "B",
+          "text": "SQL injection"
+        },
+        {
+          "letter": "C",
+          "text": "Replay attack"
+        },
+        {
+          "letter": "D",
+          "text": "DDoS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A DDoS (Distributed Denial of Service) is an attack that overwhelms or disables a service to prevent the service from operating normally. Packets from multiple devices that disable a server would be an example of a DDoS attack.",
+      "incorrectExplanations": {
+        "A": "A privilege escalation attack allows a user to exceed their normal rights and permissions. In this example, user permission escalations were not required to perform this attack.",
+        "B": "A SQL (Structured Query Language) injection is used to circumvent an application and communicate directly to the application's database. In this question, there was no mention of application vulnerabilities or specific SQL statements.",
+        "C": "A replay attack captures information and then replays that information as the method of attack. In this question, no mention was made of a prior data capture."
+      }
+    },
+    {
+      "id": "A45",
+      "examId": "A",
+      "number": 45,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Response",
+      "videoUrl": "https://professormesser.link/701040801",
+      "prompt": "A data breach has occurred in a large insurance company. A security administrator is building new servers and security systems to get all of the financial systems back online. Which part of the incident response process would BEST describe these actions?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lessons learned"
+        },
+        {
+          "letter": "B",
+          "text": "Containment"
+        },
+        {
+          "letter": "C",
+          "text": "Recovery"
+        },
+        {
+          "letter": "D",
+          "text": "Analysis"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The recovery after a breach can be a phased approach that may take months to complete.",
+      "incorrectExplanations": {
+        "A": "Once the event is over, it’s useful to revisit the process to learn and improve for next time.",
+        "B": "During an incident, it’s useful to separate infected systems from the rest of the network.",
+        "D": "The analysis phase can include the analysis of log files and alerts. These data source can help warn of a potential attack or evidence an attack is underway."
+      }
+    },
+    {
+      "id": "A46",
+      "examId": "A",
+      "number": 46,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - Misconfiguration Vulnerabilities",
+      "videoUrl": "https://professormesser.link/701020313",
+      "prompt": "A network team has installed new access points to support an application launch. In less than 24 hours, the wireless network was attacked and private company information was accessed. Which of the following would be the MOST likely reason for this breach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Race condition"
+        },
+        {
+          "letter": "B",
+          "text": "Jailbreaking"
+        },
+        {
+          "letter": "C",
+          "text": "Impersonation"
+        },
+        {
+          "letter": "D",
+          "text": "Misconfiguration"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "There are many different configuration options when installing an access point, and it's likely one of those options allowed an attacker to gain access to the internal network.",
+      "incorrectExplanations": {
+        "A": "A race condition occurs when two different application processes are executing simultaneously. If the two processes are not aware of each other, the application may have unexpected results. In this example, there's no evidence the access points were experiencing a race condition.",
+        "B": "Jailbreaking replaces the firmware on a mobile device to gain access to features not normally available in the operating system. Jailbreaking is not commonly associated with wireless access points.",
+        "C": "Impersonation is an attacker pretending to be someone or something they are not. In this example, there's no evidence that impersonation was used to breach the wireless network."
+      }
+    },
+    {
+      "id": "A47",
+      "examId": "A",
+      "number": 47,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - Hardware vulnerabilities",
+      "videoUrl": "https://professormesser.link/701020308",
+      "prompt": "An organization has identified a significant vulnerability in an Internet- facing firewall. The firewall company has stated the firewall is no longer available for sale and there are no plans to create a patch for this vulnerability. Which of the following would BEST describe this issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "End-of-life"
+        },
+        {
+          "letter": "B",
+          "text": "Improper input handling"
+        },
+        {
+          "letter": "C",
+          "text": "Improper key management"
+        },
+        {
+          "letter": "D",
+          "text": "Incompatible OS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Because the firewall is no longer available for sale, the firewall company has decided to stop supporting and updating the device. A product no longer supported by the manufacturer is consider to be end-of-life.",
+      "incorrectExplanations": {
+        "B": "A best practice for application security is to provide the proper handling of invalid or unnecessary input. A missing patch for the firewall firmware would not be related to input handling.",
+        "C": "Cryptographic keys can be used for many security purposes, but managing those keys isn’t part of the patching process from a vendor.",
+        "D": "The operating system in the firewall would normally be supported by the manufacturer, and the operating systems are not commonly modified on a purpose-built device such as a firewall."
+      }
+    },
+    {
+      "id": "A48",
+      "examId": "A",
+      "number": 48,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Recovery Testing",
+      "videoUrl": "https://professormesser.link/701030403",
+      "prompt": "A company has decided to perform a disaster recovery exercise during an annual meeting with the IT directors and senior directors. A simulated disaster will be presented, and the participants will discuss the logistics and processes required to resolve the disaster. Which of the following would BEST describe this exercise?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Capacity planning"
+        },
+        {
+          "letter": "B",
+          "text": "Business impact analysis"
+        },
+        {
+          "letter": "C",
+          "text": "Continuity of operations"
+        },
+        {
+          "letter": "D",
+          "text": "Tabletop exercise"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A tabletop exercise allows a disaster recovery team to evaluate and plan disaster recovery processes without performing a full-scale drill.",
+      "incorrectExplanations": {
+        "A": "Capacity planning is used to determine how many resources would be required for a particular task. A formal tabletop exercise would not commonly include a capacity planning analysis.",
+        "B": "A business impact analysis is usually created during the disaster recovery planning process. Once the disaster has occurred, it becomes much more difficult to complete an accurate impact analysis.",
+        "C": "If an outage occurs, it's common to have a backup plan to provide continuity of operations. This plan can be used for any significant outage and is not specific to disaster recovery testing."
+      }
+    },
+    {
+      "id": "A49",
+      "examId": "A",
+      "number": 49,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Web Filtering",
+      "videoUrl": "https://professormesser.link/701040502",
+      "prompt": "A security administrator needs to block users from visiting websites hosting malicious software. Which of the following would be the BEST way to control this access?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Honeynet"
+        },
+        {
+          "letter": "B",
+          "text": "Data masking"
+        },
+        {
+          "letter": "C",
+          "text": "DNS filtering"
+        },
+        {
+          "letter": "D",
+          "text": "Data loss prevention"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "DNS filtering uses a database of known malicious websites to resolve an incorrect or null IP address. If a user attempts to visit a known malicious site, the DNS resolution will fail and the user will not be able to visit the website.",
+      "incorrectExplanations": {
+        "A": "A honeynet is a non-production network created to attract attackers. A honeynet is not used to block traffic to known malicious Internet sites.",
+        "B": "Data masking provides a way to hide data by substitution, shuffling, encryption, and other methods. Data masking does not provide a method of blocking communication to malicious websites.",
+        "D": "Data Loss Prevention (DLP) systems can identify and block private information from being transferred between systems. DLP does not provide any direct method of blocking network traffic to known malware repositories."
+      }
+    },
+    {
+      "id": "A50",
+      "examId": "A",
+      "number": 50,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Response",
+      "videoUrl": "https://professormesser.link/701040801",
+      "prompt": "A system administrator has been called to a system with a malware infection. As part of the incident response process, the administrator has imaged the operating system to a known-good version. Which of these incident response steps is the administrator following?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Lessons learned"
+        },
+        {
+          "letter": "B",
+          "text": "Recovery"
+        },
+        {
+          "letter": "C",
+          "text": "Detection"
+        },
+        {
+          "letter": "D",
+          "text": "Containment"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "The recovery phase describes the process of returning the system and data to the state prior to the malware infection. With a malware infection, this often requires deleting all data and reinstalling a known-good operating system.",
+      "incorrectExplanations": {
+        "A": "A post-incident meeting can help the incident response participants discuss the phases of the incident that went well and which processes can be improved for future events.",
+        "C": "The detection of the malware is an early phase in the incident response process. If the administrator is imaging a system, the malware was previously detected and any critical documents were already recovered.",
+        "D": "The containment phase isolates the system from any other devices to prevent the spread of any malicious software. The containment phase generally occurs immediately after"
+      }
+    },
+    {
+      "id": "A51",
+      "examId": "A",
+      "number": 51,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Hardening Targets",
+      "videoUrl": "https://professormesser.link/701040102",
+      "prompt": "A company has placed a SCADA system on a segmented network with limited access from the rest of the corporate network. Which of the following would describe this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Load balancing"
+        },
+        {
+          "letter": "B",
+          "text": "Least privilege"
+        },
+        {
+          "letter": "C",
+          "text": "Data retention"
+        },
+        {
+          "letter": "D",
+          "text": "Hardening"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The hardening process for an industrial SCADA (Supervisory Control and Data Acquisition) system might include network segmentation, additional firewall controls, and the implementation of access control lists.",
+      "incorrectExplanations": {
+        "A": "A load balancer is used to distribute transactions across multiple systems. A single system was the only device referenced in this question, so a load balancing option would not be available.",
+        "B": "Least privilege defines the minimum rights and permissions for completing a specific task. In this example, there was no mention of specific tasks or their necessary permissions.",
+        "C": "Data retention is important for long-term storage of important information. In this example, the mandated storage of data was not a consideration."
+      }
+    },
+    {
+      "id": "A52",
+      "examId": "A",
+      "number": 52,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.9 - Log data",
+      "videoUrl": "https://professormesser.link/701040901",
+      "prompt": "An administrator is viewing the following security log: Dec 30 08:40:03 web01 Failed password for root from 10.101.88.230 port 26244 ssh2\n\nDec 30 08:40:05 web01 Failed password for root from 10.101.88.230 port 26244 ssh2\n\nDec 30 08:40:09 web01 445 more authentication failures; rhost=10.101.88.230 user=root\n\nWhich of the following would describe this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Spraying"
+        },
+        {
+          "letter": "B",
+          "text": "Downgrade"
+        },
+        {
+          "letter": "C",
+          "text": "Brute force"
+        },
+        {
+          "letter": "D",
+          "text": "DDoS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A brute force attack discovers password by attempting a large combination of letters, numbers, and special characters until a match is found. In this example, the notification of over four hundred attempts would qualify as a brute force attack.",
+      "incorrectExplanations": {
+        "A": "A spraying attack is similar to a brute force attack, but spraying limits the number of attempts to prevent alerts or an account lockout. A spraying attack often uses accounts passwords stolen from other sites or a short list of the most common passwords.",
+        "B": "A downgrade attack is often used to force an insecure encryption algorithm or the disabling of encryption entirely. In this example, no evidence of a downgrade attack is contained in the security log.",
+        "D": "A DDoS (Distributed Denial of Service) would involve many different devices to cause a system outage. In this example, a single IP address was logged and there was no evidence of a service outage."
+      }
+    },
+    {
+      "id": "A53",
+      "examId": "A",
+      "number": 53,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Mitigation Techniques",
+      "videoUrl": "https://professormesser.link/701020502",
+      "prompt": "During a morning login process, a user's laptop was moved to a private VLAN and a series of updates were automatically installed. Which of the following would describe this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Account lockout"
+        },
+        {
+          "letter": "B",
+          "text": "Configuration enforcement"
+        },
+        {
+          "letter": "C",
+          "text": "Decommissioning"
+        },
+        {
+          "letter": "D",
+          "text": "Sideloading"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Many organizations will perform a posture assessment during the login process to verify the proper security controls are in place. If the device does not pass the assessment, the system can be quarantined and any missing security updates can then be installed.",
+      "incorrectExplanations": {
+        "A": "In this example, there were no errors or notifications regarding the account or authentication status.",
+        "C": "The decommissioning process is often used to permanently remove devices from the network. In this example, the laptop mitigation would allow the device to return to the network once the updates were complete.",
+        "D": "Sideloading describes the installation of software on a mobile device through the use of third-party operating systems or websites."
+      }
+    },
+    {
+      "id": "A54",
+      "examId": "A",
+      "number": 54,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Multi-factor Authentication",
+      "videoUrl": "https://professormesser.link/701040603",
+      "prompt": "Which of the following describes two-factor authentication?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A printer uses a password and a PIN"
+        },
+        {
+          "letter": "B",
+          "text": "The door to a building requires a fingerprint scan"
+        },
+        {
+          "letter": "C",
+          "text": "An application requires a pseudo-random code"
+        },
+        {
+          "letter": "D",
+          "text": "A Windows Domain requires a password and smart card"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The multiple factors of authentication for this Windows Domain are a password (something you know), and a smart card (something you have).",
+      "incorrectExplanations": {
+        "A": "A password and a PIN (Personal Identification Number) are both something you know, so only one authentication factor is used.",
+        "B": "A biometric scan (something you are) is a single factor of authentication.",
+        "C": "Pseudo-random authentication codes are often provided using a hardware dongle or mobile app. This single factor of authentication is something you have."
+      }
+    },
+    {
+      "id": "A55",
+      "examId": "A",
+      "number": 55,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Securing Wireless and Mobile",
+      "videoUrl": "https://professormesser.link/701040103",
+      "prompt": "A company is deploying a new application to all employees in the field. Some of the problems associated with this roll out include: • The company does not have a way to manage the devices in the field • Team members have many different kinds of mobile devices • The same device needs to be used for both corporate and private use Which of the following deployment models would address these concerns?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CYOD"
+        },
+        {
+          "letter": "B",
+          "text": "SSO"
+        },
+        {
+          "letter": "C",
+          "text": "COPE"
+        },
+        {
+          "letter": "D",
+          "text": "BYOD"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A COPE (Corporate-owned, Personally Enabled) device would solve the issue of device standardization and would allow the device to be used for both corporate access and personal use.",
+      "incorrectExplanations": {
+        "A": "CYOD (Choose Your Own Device) allows the user to pick the make and model of their device. This would not solve the issue of different kinds of mobile devices used in the field.",
+        "B": "SSO (Single Sign-On) is used to authenticate once when accessing multiple resources. SSO would not resolve any of the listed issues.",
+        "D": "With BYOD (Bring Your Own Device), the employee uses their personal device at work. This would not address the issue of mobile device management or standardization of mobile devices."
+      }
+    },
+    {
+      "id": "A56",
+      "examId": "A",
+      "number": 56,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.1 - Security Controls",
+      "videoUrl": "https://professormesser.link/701010101",
+      "prompt": "An organization is installing a UPS for their new data center. Which of the following would BEST describe this control type?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Compensating"
+        },
+        {
+          "letter": "B",
+          "text": "Directive"
+        },
+        {
+          "letter": "C",
+          "text": "Deterrent"
+        },
+        {
+          "letter": "D",
+          "text": "Detective"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A compensating security control doesn’t prevent an attack, but it does restore from an attack using other means. In this example, the UPS (Uninterruptible Power Supply) does not stop a power outage, but it does provide alternative power if an outage occurs.",
+      "incorrectExplanations": {
+        "B": "A directive control provides security controls using instructions and guidance. A UPS is not categorized as a directive control.",
+        "C": "A deterrent control discourages an intrusion attempt. A UPS is used after power has been lost, so it would not be categorized as a deterrent.",
+        "D": "A detective control may not prevent access, but it can identify and record intrusion attempts."
+      }
+    },
+    {
+      "id": "A57",
+      "examId": "A",
+      "number": 57,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Blockchain Technology",
+      "videoUrl": "https://professormesser.link/701010407",
+      "prompt": "A manufacturing company would like to track the progress of parts used on an assembly line. Which of the following technologies would be the BEST choice for this task?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Secure enclave"
+        },
+        {
+          "letter": "B",
+          "text": "Blockchain"
+        },
+        {
+          "letter": "C",
+          "text": "Hashing"
+        },
+        {
+          "letter": "D",
+          "text": "Asymmetric encryption"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "The ledger functionality of a blockchain can be used to track or verify components, digital media, votes, and other physical or digital objects.",
+      "incorrectExplanations": {
+        "A": "A secure enclave is a protected area for secret information, and the secure enclave is often implemented as a hardware processor in a device.",
+        "C": "Cryptographic hashes are commonly used to provide integrity verifications, but they don't necessarily include any method of tracking components on an assembly line.",
+        "D": "Asymmetric encryption uses different keys for encryption and decryption. Asymmetric encryption does not provide any method for tracking objects on an assembly line."
+      }
+    },
+    {
+      "id": "A58",
+      "examId": "A",
+      "number": 58,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.1 - Threat Actors",
+      "videoUrl": "https://professormesser.link/701020101",
+      "prompt": "A company's website has been compromised and the website content has been replaced with a political message. Which of the following threat actors would be the MOST likely culprit?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Insider"
+        },
+        {
+          "letter": "B",
+          "text": "Organized crime"
+        },
+        {
+          "letter": "C",
+          "text": "Shadow IT"
+        },
+        {
+          "letter": "D",
+          "text": "Hacktivist"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A hacktivist is motivated by a particular philosophy, and their goal is to spread their message by defacing web sites and releasing private documents.",
+      "incorrectExplanations": {
+        "A": "An insider has access to many company services, but the motivations of an insider threat would not commonly result in the posting of political information.",
+        "B": "Organized crime actors are motivated by money. It would be unusual for an organized crime hack to include the posting of political messages.",
+        "C": "A shadow IT group is mostly interested in building their own systems and applications, and they would not commonly deface a website in an attempt to spread a specific political message."
+      }
+    },
+    {
+      "id": "A59",
+      "examId": "A",
+      "number": 59,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Protecting Data",
+      "videoUrl": "https://professormesser.link/701030303",
+      "prompt": "A Linux administrator is downloading an updated version of her Linux distribution. The download site shows a link to the ISO and a SHA256 hash value. Which of these would describe the use of this hash value?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Verifies that the file was not corrupted during the file transfer"
+        },
+        {
+          "letter": "B",
+          "text": "Provides a key for decrypting the ISO after download"
+        },
+        {
+          "letter": "C",
+          "text": "Authenticates the site as an official ISO distribution site"
+        },
+        {
+          "letter": "D",
+          "text": "Confirms that the file does not contain any malware"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Once the file is downloaded, the administrator can calculate the file’s SHA256 hash and confirm that it matches the value on the website.",
+      "incorrectExplanations": {
+        "B": "ISO files containing public information are usually distributed without any encryption, and a hash value would not commonly be used as a decryption key.",
+        "C": "Although it’s important to download files from known good sites, providing a hash value on a site would not provide any information about the site’s authentication.",
+        "D": "A hash value doesn’t inherently provide any protection against malware."
+      }
+    },
+    {
+      "id": "A60",
+      "examId": "A",
+      "number": 60,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Protecting Data",
+      "videoUrl": "https://professormesser.link/701030303",
+      "prompt": "A company's security policy requires that login access should only be available if a person is physically within the same building as the server. Which of the following would be the BEST way to provide this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USB security key"
+        },
+        {
+          "letter": "B",
+          "text": "Biometric scanner"
+        },
+        {
+          "letter": "C",
+          "text": "PIN"
+        },
+        {
+          "letter": "D",
+          "text": "SMS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A biometric scanner would require a person to be physically present to verify the authentication.",
+      "incorrectExplanations": {
+        "A": "A security key can be used to store a certificate on a USB (Universal Serial Bus) drive. The security key is commonly used as an authentication method for a user or application, and it doesn't provide any information about the location of the security key.",
+        "C": "Although a PIN (Personal Identification Number) can be used as an authentication factor, the use of the PIN does not guarantee that a person is physically present.",
+        "D": "SMS (Short Message Service), or text messages, are commonly used as authentication factors. However, the use of a mobile device to receive the SMS message does not guarantee that the owner of the mobile device is physically present."
+      }
+    },
+    {
+      "id": "A61",
+      "examId": "A",
+      "number": 61,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Protecting Data",
+      "videoUrl": "https://professormesser.link/701030303",
+      "prompt": "A development team has installed a new application and database to a cloud service. After running a vulnerability scanner on the application instance, a security administrator finds the database is available for anyone to query without providing any authentication. Which of these vulnerabilities is MOST associated with this issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Legacy software"
+        },
+        {
+          "letter": "B",
+          "text": "Open permissions"
+        },
+        {
+          "letter": "C",
+          "text": "Race condition"
+        },
+        {
+          "letter": "D",
+          "text": "Malicious update"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Just like local systems, proper permissions and security controls are required when applications are installed to a cloud-based system. If permissions are not properly configured, the application data may be accessible by anyone on the Internet.",
+      "incorrectExplanations": {
+        "A": "Legacy software often describes an older application with limited support options. The application and database in this example is a new installation and would not normally be categorized as legacy.",
+        "C": "If two processes occur simultaneously without coordination between the processes, unexpected results could occur. In this example, a single vulnerability scan has identified the issue and other processes do not appear to be involved.",
+        "D": "A malicious update involves the installation of unwanted software during a normal update process. In this example, an update was not performed and the resulting public access would not generally be part of a malicious update."
+      }
+    },
+    {
+      "id": "A62",
+      "examId": "A",
+      "number": 62,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - Security Awareness",
+      "videoUrl": "https://professormesser.link/701050601",
+      "prompt": "Employees of an organization have received an email with a link offering a cash bonus for completing an internal training course. Which of the following would BEST describe this email?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Watering hole attack"
+        },
+        {
+          "letter": "B",
+          "text": "Cross-site scripting"
+        },
+        {
+          "letter": "C",
+          "text": "Zero-day"
+        },
+        {
+          "letter": "D",
+          "text": "Phishing campaign"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A phishing campaign is an internal process used to test the security habits of the user community. An email with a link from a server not under the control of the company could be an email sent by the IT department as part of a phishing campaign.",
+      "incorrectExplanations": {
+        "A": "A watering hole attack is used as an alternative to attacking a victim's device directly. With a watering hole attack, an attacker will compromise a site used by the victim and will simply wait for the victim to visit.",
+        "B": "Cross-site scripting takes advantage of the trust already existing in a web browser. In this example, there's no evidence of a vulnerable web application or a specific browser-based vulnerability.",
+        "C": "A zero-day attack describes a vulnerability where a software patch or similar mitigation is not immediately available. A link in an email by itself does not describe a zero-day attack."
+      }
+    },
+    {
+      "id": "A63",
+      "examId": "A",
+      "number": 63,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Firewall Types",
+      "videoUrl": "https://professormesser.link/701030206",
+      "prompt": "Which of the following risk management strategies would include the purchase and installation of an NGFW?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Transfer"
+        },
+        {
+          "letter": "B",
+          "text": "Mitigate"
+        },
+        {
+          "letter": "C",
+          "text": "Accept"
+        },
+        {
+          "letter": "D",
+          "text": "Avoid"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Mitigation is a strategy that decreases the threat level. This is commonly done through the use of additional security systems and monitoring, such as an NGFW (Next-Generation Firewall).",
+      "incorrectExplanations": {
+        "A": "Transferring risk would move the risk from one entity to another. Adding an NGFW would not transfer any risk to another party.",
+        "C": "The acceptance of risk is a position where the owner understands the risk and has decided to accept the potential results.",
+        "D": "With risk avoidance, the owner of the risk decides to stop participating in a high-risk activity. This effectively avoids the risky activity and prevents any future issues."
+      }
+    },
+    {
+      "id": "A64",
+      "examId": "A",
+      "number": 64,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Zero Trust",
+      "videoUrl": "https://professormesser.link/701010205",
+      "prompt": "An organization is implementing a security model where all application requests must be validated at a policy enforcement point. Which of the following would BEST describe this model?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Public key infrastructure"
+        },
+        {
+          "letter": "B",
+          "text": "Zero trust"
+        },
+        {
+          "letter": "C",
+          "text": "Discretionary access control"
+        },
+        {
+          "letter": "D",
+          "text": "Federation"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Zero trust describes a model where nothing is inherently trusted and everything must be verified to gain access. A central policy enforcement point is commonly used to implement a zero trust architecture.",
+      "incorrectExplanations": {
+        "A": "A public key infrastructure (PKI) uses public and private keys to provide confidentiality and integrity. Asymmetric encryption and digital signatures are used as foundational technologies in PKI.",
+        "C": "Discretionary access control is an authorization method where the owner of the data determines the scope and type of access. A discretionary access control model does not specifically define how the authorization is implemented.",
+        "D": "Federation provides a way to manage authentication to a third-party database. Federation does not describe the use of a policy enforcement point."
+      }
+    },
+    {
+      "id": "A65",
+      "examId": "A",
+      "number": 65,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Cloud Infrastructures",
+      "videoUrl": "https://professormesser.link/701030101",
+      "prompt": "A company is installing a new application in a public cloud. Which of the following determines the assignment of data security in this cloud infrastructure?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Playbook"
+        },
+        {
+          "letter": "B",
+          "text": "Audit committee"
+        },
+        {
+          "letter": "C",
+          "text": "Responsibility matrix"
+        },
+        {
+          "letter": "D",
+          "text": "Right-to-audit clause"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A cloud responsibility matrix is usually published by the provider to document the responsibilities for all cloud-based services. For example, the customer responsibilities for an IaaS (Infrastructure as a Service) implementation will be different than SaaS (Software as a Service).",
+      "incorrectExplanations": {
+        "A": "A playbook provides conditional steps to follow when managing an organization's processes and procedures. For example, the process of recovering from a virus infection would be documented in a playbook.",
+        "B": "An audit committee oversees the risk management activities for an organization. For example, the committee would be responsible for verifying the security implementation documented in the responsibility matrix.",
+        "D": "A right-to-audit clause is often included in a third-party contract to define the terms and conditions around periodic audits. This is often part of a larger product or services contract."
+      }
+    },
+    {
+      "id": "A66",
+      "examId": "A",
+      "number": 66,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.2 - Asset Management",
+      "videoUrl": "https://professormesser.link/701040201",
+      "prompt": "When decommissioning a device, a company documents the type and size of storage drive, the amount of RAM, and any installed adapter cards. Which of the following describes this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Destruction"
+        },
+        {
+          "letter": "B",
+          "text": "Sanitization"
+        },
+        {
+          "letter": "C",
+          "text": "Certification"
+        },
+        {
+          "letter": "D",
+          "text": "Enumeration"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Enumeration describes the detailed listing of all parts in a particular device. For a computer, this could include the CPU type, memory, storage drive details, keyboard model, and more.",
+      "incorrectExplanations": {
+        "A": "Destruction involves physically damaging a device or component to prevent any future use or data access. Although the company may choose to destroy these computers at a later date, this question does not describe the destruction process.",
+        "B": "Sanitization deletes data from storage media and allows the storage device to be used in the future. For example, a sector-by-sector format would sanitize a hard drive and allow the drive to be installed into another computer without the concern of a data breach.",
+        "C": "If a third-party is providing destruction services, they often will certify the work and document which device serial numbers were destroyed as part of their service."
+      }
+    },
+    {
+      "id": "A67",
+      "examId": "A",
+      "number": 67,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - Buffer Overflows",
+      "videoUrl": "https://professormesser.link/701020302",
+      "prompt": "An attacker has sent more information than expected in a single API call, and this has allowed the execution of arbitrary code. Which of the following would BEST describe this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Buffer overflow"
+        },
+        {
+          "letter": "B",
+          "text": "Replay attack"
+        },
+        {
+          "letter": "C",
+          "text": "Cross-site scripting"
+        },
+        {
+          "letter": "D",
+          "text": "DDoS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The results of a buffer overflow can cause random results, but sometimes the actions can be repeatable and controlled. In the best possible case for the hacker, a buffer overflow can be manipulated to execute code on the remote device.",
+      "incorrectExplanations": {
+        "B": "A replay attack does not require the sending of more information than expected, and often a replay attack consists of normal traffic and expected application input.",
+        "C": "A cross-site scripting attack allows a third party to take advantage of the trust a browser might have with another website. This question involves an API call and does not appear to reference a browser or third-party website.",
+        "D": "A DDoS (Distributed Denial of Service) renders a service unavailable, and it involves the input of many devices to operate. A DDoS would not require sending more information than expected, and it rarely results in the execution of arbitrary code."
+      }
+    },
+    {
+      "id": "A68",
+      "examId": "A",
+      "number": 68,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Public Key Infrastructure",
+      "videoUrl": "https://professormesser.link/701010401",
+      "prompt": "A company encourages users to encrypt all of their confidential materials on a central server. The organization would like to enable key escrow as a backup option. Which of these keys should the organization place into escrow?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Private"
+        },
+        {
+          "letter": "B",
+          "text": "CA"
+        },
+        {
+          "letter": "C",
+          "text": "Session"
+        },
+        {
+          "letter": "D",
+          "text": "Public"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "With asymmetric encryption, the private key is used to decrypt information that has been encrypted with the public key. To ensure continued access to the encrypted data, the company must have a copy of each private key.",
+      "incorrectExplanations": {
+        "B": "A CA (Certificate Authority) key is commonly used to validate the digital signature from a trusted CA. This is not commonly used for user data encryption.",
+        "C": "Session keys are commonly used temporarily to provide confidentiality during a single session. Once the session is complete, the keys are discarded. Session keys are not used to provide long-term data encryption.",
+        "D": "In asymmetric encryption, a public key is already available to everyone. It would not be necessary to escrow a public key."
+      }
+    },
+    {
+      "id": "A69",
+      "examId": "A",
+      "number": 69,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Common Threat Vectors",
+      "videoUrl": "https://professormesser.link/701020201",
+      "prompt": "A company is in the process of configuring and enabling host-based firewalls on all user devices. Which of the following threats is the company addressing?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Default credentials"
+        },
+        {
+          "letter": "B",
+          "text": "Vishing"
+        },
+        {
+          "letter": "C",
+          "text": "Instant messaging"
+        },
+        {
+          "letter": "D",
+          "text": "On-path"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Instant messaging is commonly used as an attack vector, and one way to help protect against malicious links delivered by instant messaging is a host-based firewall.",
+      "incorrectExplanations": {
+        "A": "Users commonly login with unique credentials that are specific to the user. A host-based firewall would not identify the use of a default username and password.",
+        "B": "Vishing, or voice phishing, occurs over a phone or other voice communication method. A host-based firewall would not be able to protect against a voice-related attack vector.",
+        "D": "A on-path attack describes a third-party in the middle of a communications path. The victims of an on-path attack are usually not aware an attack is taking place, so a host-based firewall would not be able to detect an on-path attack."
+      }
+    },
+    {
+      "id": "A70",
+      "examId": "A",
+      "number": 70,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Segmentation and Access Control",
+      "videoUrl": "https://professormesser.link/701020501",
+      "prompt": "A manufacturing company would like to use an existing router to separate a corporate network from a manufacturing floor. Both networks use the same physical switch, and the company does not want to install any additional hardware. Which of the following would be the BEST choice for this segmentation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Connect the corporate network and the manufacturing floor with a VPN"
+        },
+        {
+          "letter": "B",
+          "text": "Build an air gapped manufacturing floor network"
+        },
+        {
+          "letter": "C",
+          "text": "Use host-based firewalls on each device"
+        },
+        {
+          "letter": "D",
+          "text": "Create separate VLANs for the corporate network and the manufacturing floor"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Creating VLANs (Virtual Local Area Networks) will segment a network without requiring additional switches.",
+      "incorrectExplanations": {
+        "A": "with a VPN A VPN (Virtual Private Network) would encrypt all information between the two networks, but it would not provide any segmentation. This process would also commonly require additional hardware to provide VPN connectivity.",
+        "B": "An air gapped network would require separate physical switches on each side of the gap, and this would require the purchase of an additional switch.",
+        "C": "While personal firewalls provide protection for individual devices, they do not segment networks. It’s also uncommon for personal firewalls to be installed on manufacturing equipment."
+      }
+    },
+    {
+      "id": "A71",
+      "examId": "A",
+      "number": 71,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Secure Communication",
+      "videoUrl": "https://professormesser.link/701030207",
+      "prompt": "An organization needs to provide a remote access solution for a newly deployed cloud-based application. This application is designed to be used by mobile field service technicians. Which of the following would be the best option for this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RTOS"
+        },
+        {
+          "letter": "B",
+          "text": "CRL"
+        },
+        {
+          "letter": "C",
+          "text": "Zero-trust"
+        },
+        {
+          "letter": "D",
+          "text": "SASE"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A SASE (Secure Access Service Edge) solution is a next-generation VPN technology designed to optimize the process of secure communication to cloud services.",
+      "incorrectExplanations": {
+        "A": "An RTOS (Real-time Operating System) is an OS designed for industrial equipment, automobiles, and other time-sensitive applications.",
+        "B": "A CRL (Certificate Revocation List) is used to determine if a certificate has been administratively revoked. A CRL would not provide any remote access functionality.",
+        "C": "Zero-trust is a security strategy where all devices on the network are verified before connecting to another device. Zero-trust does not provide remote access functions."
+      }
+    },
+    {
+      "id": "A72",
+      "examId": "A",
+      "number": 72,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - Security Awareness",
+      "videoUrl": "https://professormesser.link/701050601",
+      "prompt": "A company is implementing a quarterly security awareness campaign. Which of the following would MOST likely be part of this campaign?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Suspicious message reports from users"
+        },
+        {
+          "letter": "B",
+          "text": "An itemized statement of work"
+        },
+        {
+          "letter": "C",
+          "text": "An IaC configuration file"
+        },
+        {
+          "letter": "D",
+          "text": "An acceptable use policy document"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A security awareness campaign often involves automated phishing attempts, and most campaigns will include a process for users to report a suspected phishing attempt to the IT security team.",
+      "incorrectExplanations": {
+        "B": "A statement of work (SOW) is commonly used for service engagements. The SOW provides a list of deliverables for the professional services, and this list is often used to determine if the services were completed.",
+        "C": "An IaC (Infrastructure as Code) configuration file describes an infrastructure configuration commonly used by cloud-based systems. An IaC configuration file would not be used by a security awareness campaign.",
+        "D": "An acceptable use policy (AUP) is defined by an employer to describe the proper use of technology and systems within an organization. The AUP itself is not part of a security awareness campaign."
+      }
+    },
+    {
+      "id": "A73",
+      "examId": "A",
+      "number": 73,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.3 - Change Management Process",
+      "videoUrl": "https://professormesser.link/701010301",
+      "prompt": "A recent report shows the return of a vulnerability that was previously patched four months ago. After researching this issue, the security team has found a recent patch has reintroduced this vulnerability on the servers. Which of the following should the security administrator implement to prevent this issue from occurring in the future?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Containerization"
+        },
+        {
+          "letter": "B",
+          "text": "Data masking"
+        },
+        {
+          "letter": "C",
+          "text": "802.1X"
+        },
+        {
+          "letter": "D",
+          "text": "Change management"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The change management process includes a testing phase that can help identify potential issues relating to an application change or upgrade.",
+      "incorrectExplanations": {
+        "A": "Containerization is an efficient method of deploying application instances, but it doesn't provide any mitigation for security vulnerabilities.",
+        "B": "Data masking can be used to limit access to sensitive data, but it does not prevent the implementation of a security vulnerability.",
+        "C": "802.1X is a standard for port-based network access control, and it can help manage the authentication process of network users. 802.1X does not provide any mitigation for security vulnerabilities."
+      }
+    },
+    {
+      "id": "A74",
+      "examId": "A",
+      "number": 74,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Hashing and Digital Signatures",
+      "videoUrl": "https://professormesser.link/701010406",
+      "prompt": "A security manager would like to ensure that unique hashes are used with an application login process. Which of the following would be the BEST way to add random data when generating a set of stored password hashes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Salting"
+        },
+        {
+          "letter": "B",
+          "text": "Obfuscation"
+        },
+        {
+          "letter": "C",
+          "text": "Key stretching"
+        },
+        {
+          "letter": "D",
+          "text": "Digital signature"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Adding random data, or salt, to a password when performing the hashing process will create a unique hash, even if other users have chosen the same password.",
+      "incorrectExplanations": {
+        "B": "Obfuscation is the process of making something difficult for humans to read or understand. The obfuscation process isn't commonly associated with adding random information to hashes.",
+        "C": "Key stretching uses a cryptographic key multiple times for additional protection against brute force attacks. Key stretching by itself does not commonly add random data to the hashing process.",
+        "D": "Digital signatures use a hash and asymmetric encryption to provide integrity of data. Digital signatures aren't commonly used for storing passwords."
+      }
+    },
+    {
+      "id": "A75",
+      "examId": "A",
+      "number": 75,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Hashing and Digital Signatures",
+      "videoUrl": "https://professormesser.link/701010406",
+      "prompt": "Which cryptographic method is used to add trust to a digital certificate?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Steganography"
+        },
+        {
+          "letter": "B",
+          "text": "Hash"
+        },
+        {
+          "letter": "C",
+          "text": "Symmetric encryption"
+        },
+        {
+          "letter": "D",
+          "text": "Digital signature"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A certificate authority will digitally sign a certificate to add trust. If you trust the certificate authority, you can therefore trust the certificate.",
+      "incorrectExplanations": {
+        "A": "Steganography is a technique for hiding information inside of another media type. Steganography is a method of obfuscating data and does not provide a method of adding trust to a certificate.",
+        "B": "A hash can help verify that the certificate has not been altered, but it does not provide additional third-party trust.",
+        "C": "Symmetric encryption provides data confidentiality, but it doesn't add any additional trust to the encryption process."
+      }
+    },
+    {
+      "id": "A76",
+      "examId": "A",
+      "number": 76,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.4 - Security Tools",
+      "videoUrl": "https://professormesser.link/701040402",
+      "prompt": "A company is using SCAP as part of their security monitoring processes. Which of the following would BEST describe this implementation?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Train the user community to better identify phishing attempts"
+        },
+        {
+          "letter": "B",
+          "text": "Present the results of an internal audit to the board"
+        },
+        {
+          "letter": "C",
+          "text": "Automate the validation and patching of security issues"
+        },
+        {
+          "letter": "D",
+          "text": "Identify and document authorized data center visitors"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "SCAP (Security Content Automation Protocol) focuses on the standardization of vulnerability management across multiple security tools. This allows different tools to identify and act on the same security criteria.",
+      "incorrectExplanations": {
+        "A": "Security awareness training is an important part of an overall security strategy, but the training process does not generally involve SCAP.",
+        "B": "A presentation of audit results can provide important feedback, but the presentation itself does not generally use SCAP.",
+        "D": "The identification and documentation process for visitors is an important security policy, but it does not generally require the use of SCAP."
+      }
+    },
+    {
+      "id": "A77",
+      "examId": "A",
+      "number": 77,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Data Roles and Responsibilities",
+      "videoUrl": "https://professormesser.link/701050105",
+      "prompt": "An organization maintains a large database of customer information for sales tracking and customer support. Which person in the organization would be responsible for managing the access rights to this data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Data processor"
+        },
+        {
+          "letter": "B",
+          "text": "Data owner"
+        },
+        {
+          "letter": "C",
+          "text": "Data subject"
+        },
+        {
+          "letter": "D",
+          "text": "Data custodian"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The data custodian manages access rights and sets security controls to the data.",
+      "incorrectExplanations": {
+        "A": "The data processor manages the operational use of the data, but not the rights and permissions to the information.",
+        "B": "The data owner is usually a higher-level executive who makes business decisions regarding the data.",
+        "C": "The data subjects are the individuals who have their personal information contained in this customer information database."
+      }
+    },
+    {
+      "id": "A78",
+      "examId": "A",
+      "number": 78,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Data Types and Classifications",
+      "videoUrl": "https://professormesser.link/701030301",
+      "prompt": "An organization’s content management system currently labels files and documents as “Public” and “Restricted.” On a recent update, a new classification type of “Private” was added. Which of the following would be the MOST likely reason for this addition?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Minimized attack surface"
+        },
+        {
+          "letter": "B",
+          "text": "Simplified categorization"
+        },
+        {
+          "letter": "C",
+          "text": "Expanded privacy compliance"
+        },
+        {
+          "letter": "D",
+          "text": "Decreased search time"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The labeling of data as private is often associated with compliance and confidentiality concerns.",
+      "incorrectExplanations": {
+        "A": "The categorization of data has little impact on the size of the potential attack surface associated with a system.",
+        "B": "Adding additional categories would not commonly be considered a simplification.",
+        "D": "Adding additional classifications would not necessarily provide any decreased search times."
+      }
+    },
+    {
+      "id": "A79",
+      "examId": "A",
+      "number": 79,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Encryption Technologies",
+      "videoUrl": "https://professormesser.link/701010404",
+      "prompt": "A corporate security team would like to consolidate and protect the private keys across all of their web servers. Which of these would be the BEST way to securely store these keys?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Integrate an HSM"
+        },
+        {
+          "letter": "B",
+          "text": "Implement full disk encryption on the web servers"
+        },
+        {
+          "letter": "C",
+          "text": "Use a TPM"
+        },
+        {
+          "letter": "D",
+          "text": "Upgrade the web servers to use a UEFI BIOS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "An HSM (Hardware Security Module) is a high-end cryptographic hardware appliance that can securely store keys and certificates for all devices.",
+      "incorrectExplanations": {
+        "B": "Full-disk encryption would only protect the keys if someone does not have the proper credentials, and it won’t help consolidate all of the web server keys to a central point.",
+        "C": "A TPM (Trusted Platform Module) is used on individual devices to provide cryptographic functions and securely store encryption keys. Individual TPMs would not provide any consolidation of web server private keys.",
+        "D": "A UEFI (Unified Extensible Firmware Interface) BIOS (Basic Input/ Output System) does not provide any additional security or consolidation features for web server private keys."
+      }
+    },
+    {
+      "id": "A80",
+      "examId": "A",
+      "number": 80,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.9 - Log Data",
+      "videoUrl": "https://professormesser.link/701040901",
+      "prompt": "A security technician is reviewing this security log from an IPS:\n\nWhich of the following can be determined from this log information? (Select TWO)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The alert was generated from a malformed User Agent header"
+        },
+        {
+          "letter": "B",
+          "text": "The alert was generated from an embedded script"
+        },
+        {
+          "letter": "C",
+          "text": "The attacker’s IP address is 222.43.112.74"
+        },
+        {
+          "letter": "D",
+          "text": "The attacker’s IP address is 64.235.145.35"
+        },
+        {
+          "letter": "E",
+          "text": "The alert was generated due to an invalid client port number"
+        }
+      ],
+      "selectCount": 2,
+      "correctAnswers": [
+        "B",
+        "C"
+      ],
+      "correctExplanation": "The details of the IPS (Intrusion Prevention System) alert show a script value embedded into JSON ( JavaScript Object Notation) data. The IPS log also shows the flow of the attack with an arrow in the middle. The attacker was IP address 222.43.112.74 with port 3332, and the victim was 64.235.145.35 over port 80.",
+      "incorrectExplanations": {
+        "A": "The user agent information is provided as additional supporting data associated with the alert. The agent itself is not the cause of this alert.",
+        "D": "The attacker’s IP address is listed first, so the victim's IP address is 64.235.145.35.",
+        "E": "The port number associated with the client, 3332, is a valid port number and not associated with the cause of the alert."
+      },
+      "exhibit": "ALERT 2023-06-01 13:07:29 [163bcf65118-179b547b]\nCross-Site Scripting in JSON Data\n222.43.112.74:3332 -> 64.235.145.35:80\nURL/index.html - Method POST - Query String \"-\"\nUser Agent: curl/7.21.3 (i386-redhat-linux-gnu) libcurl/7.21.3\nNSS/3.13.1.0 zlib/1.2.5 libidn/1.19 libssh2/1.2.7\nDetail: token=\"<script>\" key=\"key7\" value=\"<script>alert(2)</script>\""
+    },
+    {
+      "id": "A81",
+      "examId": "A",
+      "number": 81,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.2 - Risk Analysis",
+      "videoUrl": "https://professormesser.link/701050202",
+      "prompt": "Which of the following describes a monetary loss if one event occurs?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "ALE"
+        },
+        {
+          "letter": "B",
+          "text": "SLE"
+        },
+        {
+          "letter": "C",
+          "text": "RTO"
+        },
+        {
+          "letter": "D",
+          "text": "ARO"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "SLE (Single Loss Expectancy) describes the financial impact of a single event.",
+      "incorrectExplanations": {
+        "A": "ALE (Annual Loss Expectancy) is the financial loss over an entire 12-month period.",
+        "C": "RTO (Recovery Time Objectives) define a timeframe needed to restore a particular service level.",
+        "D": "The ARO (Annualized Rate of Occurrence) is the number of times an event will occur in a 12-month period."
+      }
+    },
+    {
+      "id": "A82",
+      "examId": "A",
+      "number": 82,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - SQL Injection",
+      "videoUrl": "https://professormesser.link/701020306",
+      "prompt": "A user with restricted access has typed this text in a search field of an internal web-based application:\n\nUSER77' OR '1'='1\n\nAfter submitting this search request, all database records are displayed on the screen. Which of the following would BEST describe this search?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Cross-site scripting"
+        },
+        {
+          "letter": "B",
+          "text": "Buffer overflow"
+        },
+        {
+          "letter": "C",
+          "text": "SQL injection"
+        },
+        {
+          "letter": "D",
+          "text": "SSL stripping"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "SQL (Structured Query Language) injection takes advantage of poor input validation to circumvent the application and allows the attacker to query the database directly.",
+      "incorrectExplanations": {
+        "A": "Cross-site scripting takes advantage of a third-party trust to a web application. The attack demonstrated in this question does not use another user's credentials or access rights to obtain information.",
+        "B": "A buffer overflow uses an application vulnerability to submit more information than an application can properly manage. The attack syntax in this question is specific to SQL injections, and it does not appear to be manipulating a buffer overflow vulnerability.",
+        "D": "SSL stripping is a downgrade attack that modifies web site addresses to allow access to encrypted information. The attack in this question does not appear to include a third-party."
+      }
+    },
+    {
+      "id": "A83",
+      "examId": "A",
+      "number": 83,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - An Overview of Malware",
+      "videoUrl": "https://professormesser.link/701020401",
+      "prompt": "A user has opened a helpdesk ticket complaining of poor system performance, excessive pop up messages, and the cursor moving without anyone touching the mouse. This issue began after they opened a spreadsheet from a vendor containing part numbers and pricing information. Which of the following is MOST likely the cause of this user's issues?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "On-path"
+        },
+        {
+          "letter": "B",
+          "text": "Worm"
+        },
+        {
+          "letter": "C",
+          "text": "Trojan horse"
+        },
+        {
+          "letter": "D",
+          "text": "Logic bomb"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Since a Trojan horse is usually disguised as legitimate software, the victim often doesn’t realize they’re installing malware. Once the Trojan is installed, the attacker can install additional software to control the infected system.",
+      "incorrectExplanations": {
+        "A": "An on-path attack commonly occurs without any knowledge to the parties involved, and there’s usually no additional notification that an attack is underway.",
+        "B": "A worm is malware that can replicate itself between systems without any user intervention, so a spreadsheet that requires additional a user to click warning messages would not be categorized as a worm.",
+        "D": "A logic bomb is malware that installs and operates silently until a certain event occurs. Once the logic bomb has been triggered, the results usually involve loss of data or a disabled operating system."
+      }
+    },
+    {
+      "id": "A84",
+      "examId": "A",
+      "number": 84,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.4 - Compliance",
+      "videoUrl": "https://professormesser.link/701050401",
+      "prompt": "A web-based manufacturing company processes monthly charges to credit card information saved in the customer's profile. All of the customer information is encrypted and protected with additional authentication factors. Which of the following would be the justification for these security controls?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chain of custody"
+        },
+        {
+          "letter": "B",
+          "text": "Password vaulting"
+        },
+        {
+          "letter": "C",
+          "text": "Compliance reporting"
+        },
+        {
+          "letter": "D",
+          "text": "Sandboxing"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The storage of sensitive information such as customer details and payment information may require additional reporting to ensure compliance with the proper security controls.",
+      "incorrectExplanations": {
+        "A": "Chain of custody describes the control and integrity of collected evidence. Chain of custody would not involve the implementation of encryption and authentication factors in this example.",
+        "B": "Password vaults are used as secure storage and retrieval of authentication credentials. The protection of user data is not associated with password vaulting.",
+        "D": "Sandboxing is the process of running a service or system in a protected environment. This sandbox allows for testing and analysis without affecting other systems that may currently be in production."
+      }
+    },
+    {
+      "id": "A85",
+      "examId": "A",
+      "number": 85,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Other Malware Types",
+      "videoUrl": "https://professormesser.link/701020404",
+      "prompt": "A security manager has created a report showing intermittent network communication from certain workstations on the internal network to one external IP address. These traffic patterns occur at random times during the day. Which of the following would be the MOST likely reason for these traffic patterns?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "On-path attack"
+        },
+        {
+          "letter": "B",
+          "text": "Keylogger"
+        },
+        {
+          "letter": "C",
+          "text": "Replay attack"
+        },
+        {
+          "letter": "D",
+          "text": "Brute force"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A keylogger captures keystrokes and occasionally transmits this information to the attacker for analysis. The traffic patterns identified by the security manager could potentially be categorized as malicious keylogger transfers.",
+      "incorrectExplanations": {
+        "A": "An on-path attack is an exploit often associated with a device monitoring data in the middle of a conversation. This question did not provide any evidence of third-party monitoring.",
+        "C": "A replay attack is often used by an attacker to gain access to a service through the use of credentials gathered from a previous authentication. Internal devices communicating to an external server would not be a common pattern for a replay attack.",
+        "D": "A brute force attack attempts to find authentication credentials by attempting to guess a password. In this example, the source of the traffic and the traffic patterns don't match those seen with common brute force attempts."
+      }
+    },
+    {
+      "id": "A86",
+      "examId": "A",
+      "number": 86,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.4 - Security Tools",
+      "videoUrl": "https://professormesser.link/701040402",
+      "prompt": "The security policies in a manufacturing company prohibit the transmission of customer information. However, a security administrator has received an alert that credit card numbers were transmitted as an email attachment. Which of the following was the MOST likely source of this alert message?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "IPS"
+        },
+        {
+          "letter": "B",
+          "text": "DLP"
+        },
+        {
+          "letter": "C",
+          "text": "RADIUS"
+        },
+        {
+          "letter": "D",
+          "text": "IPsec"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "DLP (Data Loss Prevention) technologies can identify and block the transmission of sensitive data across the network.",
+      "incorrectExplanations": {
+        "A": "IPS (Intrusion Prevention System) signatures are useful for identifying known vulnerabilities, but they don't commonly provide a way to identify and block PII (Personally Identifiable Information) or sensitive data.",
+        "C": "RADIUS (Remote Authentication Dial-In User Service) is an authentication protocol commonly used to validate user credentials. RADIUS would not be used to identify sensitive data transfers.",
+        "D": "IPsec (Internet Protocol Security) is a protocol suite for authenticating and encrypting network communication. IPsec does not include any features for identifying and alerting on sensitive information."
+      }
+    },
+    {
+      "id": "A87",
+      "examId": "A",
+      "number": 87,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Deception and Disruption",
+      "videoUrl": "https://professormesser.link/701010207",
+      "prompt": "A security administrator has configured a virtual machine in a screened subnet with a guest login account and no password. Which of the following would be the MOST likely reason for this configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The server is a honeypot for attracting potential attackers"
+        },
+        {
+          "letter": "B",
+          "text": "The server is a cloud storage service for remote users"
+        },
+        {
+          "letter": "C",
+          "text": "The server will be used as a VPN concentrator"
+        },
+        {
+          "letter": "D",
+          "text": "The server is a development sandbox for third-party programming projects"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A screened subnet is a good location to configure services that can be accessed from the Internet, and building a system that can be easily compromised is a common tactic for honeypot systems.",
+      "incorrectExplanations": {
+        "B": "Although cloud storage is a useful service, configuring storage on a server with an open guest account is not a best practice.",
+        "C": "VPN (Virtual Private Networking) concentrators should be installed on secure devices, and configuring an open guest account would not be considered a secure configuration.",
+        "D": "programming projects It would not be secure to configure a development sandbox on a system with an open guest account."
+      }
+    },
+    {
+      "id": "A88",
+      "examId": "A",
+      "number": 88,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Email Security",
+      "videoUrl": "https://professormesser.link/701040505",
+      "prompt": "A security administrator is configuring a DNS server with a SPF record. Which of the following would be the reason for this configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Transmit all outgoing email over an encrypted tunnel"
+        },
+        {
+          "letter": "B",
+          "text": "List all servers authorized to send emails"
+        },
+        {
+          "letter": "C",
+          "text": "Digitally sign all outgoing email messages"
+        },
+        {
+          "letter": "D",
+          "text": "Obtain disposition instructions for emails marked as spam"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "SPF (Sender Policy Framework) is used to publish a list of all authorized email servers for a specific domain.",
+      "incorrectExplanations": {
+        "A": "The option to use encrypted protocols for email transfer is configured in the email server and not in the DNS (Domain Name System) server.",
+        "C": "DKIM (Domain Keys Identified Mail) is used to publish the public key used for the digital signature for all outgoing email.",
+        "D": "A DMARC (Domain-based Message Authentication, Reporting, and Conformance) record announces the preferred email disposition if a message is identified as spam. DMARC options include accepting the messages, sending them to a spam folder, or simply rejecting the emails."
+      }
+    },
+    {
+      "id": "A89",
+      "examId": "A",
+      "number": 89,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Other Infrastructure Concepts",
+      "videoUrl": "https://professormesser.link/701030103",
+      "prompt": "A company would like to securely deploy applications without the overhead of installing a virtual machine for each system. Which of the following would be the BEST way to deploy these applications?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Containerization"
+        },
+        {
+          "letter": "B",
+          "text": "IoT"
+        },
+        {
+          "letter": "C",
+          "text": "Proxy"
+        },
+        {
+          "letter": "D",
+          "text": "RTOS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Application containerization uses a single virtual machine to use as a foundation for separate application \"containers.\" These containers are implemented as isolated instances, and an application in one container is not inherently accessible from other containers on the system.",
+      "incorrectExplanations": {
+        "B": "IoT (Internet of Things) is a broad category of embedded devices often installed in our homes and businesses. IoT devices are not commonly associated with the application deployment process.",
+        "C": "Proxies can be used as security devices, but they aren't commonly used for deploying application instances.",
+        "D": "RTOS (Real-Time Operating Systems) are designed for time-sensitive applications and services. Manufacturing equipment and transportation systems often incorporate an RTOS."
+      }
+    },
+    {
+      "id": "A90",
+      "examId": "A",
+      "number": 90,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.3 - Penetration Testing",
+      "videoUrl": "https://professormesser.link/701040303",
+      "prompt": "A company has just purchased a new application server, and the security director wants to determine if the system is secure. The system is currently installed in a test environment and will not be available to users until the roll out to production next week. Which of the following would be the BEST way to determine if any part of the system can be exploited?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tabletop exercise"
+        },
+        {
+          "letter": "B",
+          "text": "Vulnerability scanner"
+        },
+        {
+          "letter": "C",
+          "text": "DDoS"
+        },
+        {
+          "letter": "D",
+          "text": "Penetration test"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A penetration test can be used to actively exploit potential vulnerabilities in a system or application. This could cause a denial of service or loss of data, so the best practice is to perform the penetration test during non- production hours or in a test environment.",
+      "incorrectExplanations": {
+        "A": "A tabletop exercise is used to talk through a security event with an incident response team around a conference room table. This is commonly performed as a training device instead of performing a full-scale disaster drill.",
+        "B": "Vulnerability scanners may identify a vulnerability, but they do not actively attempt to exploit the vulnerability.",
+        "C": "A DDoS (Distributed Denial of Service) attack is often used to disable a service or application, but it doesn't provide any particular information regarding an application vulnerability."
+      }
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BriefingScreen } from './components/exam/BriefingScreen';
+import { CalculatorModal } from './components/exam/CalculatorModal';
+import { ItemReviewScreen } from './components/exam/ItemReviewScreen';
+import { ScoreReportScreen } from './components/exam/ScoreReportScreen';
+import { WhiteboardModal } from './components/exam/WhiteboardModal';
+import { LauncherScreen } from './components/launcher/LauncherScreen';
+import { PearsonFooter } from './components/layout/PearsonFooter';
+import { PearsonHeader } from './components/layout/PearsonHeader';
+import { PearsonToolbar } from './components/layout/PearsonToolbar';
+import { QuestionRenderer } from './components/questions/QuestionRenderer';
+import { EXAMS, filterQuestions } from './data/exams';
+import { gradeExam, isQuestionAnswered } from './engine/scoring';
+import {
+  clearActiveSession,
+  clearHistory,
+  loadActiveSession,
+  loadHistory,
+  saveActiveSession,
+  saveAttemptToHistory,
+} from './engine/storage';
+import { computeRemainingSeconds, EXAM_DURATION_SECONDS } from './engine/timer';
+import type {
+  ExamAttemptSummary,
+  ExamId,
+  ExamMode,
+  ExamSession,
+  PracticeFilter,
+  Question,
+  UserAnswer,
+} from './types/exam';
+
+function createNewSession(
+  examId: ExamId,
+  mode: ExamMode,
+  practiceFilter: PracticeFilter
+): ExamSession {
+  const exam = EXAMS[examId];
+  const questions = mode === 'practice' ? filterQuestions(exam, practiceFilter) : exam.questions;
+  const now = Date.now();
+  return {
+    sessionId: `sess-${now}-${Math.random().toString(36).slice(2, 8)}`,
+    examId,
+    mode,
+    questionIds: questions.map((q) => q.id),
+    currentIndex: 0,
+    answers: {},
+    flaggedIds: [],
+    struckOptions: {},
+    checkedIds: [],
+    whiteboardNotes: '',
+    startedAt: now,
+    remainingSeconds: EXAM_DURATION_SECONDS,
+    lastTickAt: now,
+    status: mode === 'exam' ? 'briefing' : 'in_progress',
+    practiceFilter,
+  };
+}
+
+export function App() {
+  const [activeSession, setActiveSession] = useState<ExamSession | null>(() => {
+    const saved = loadActiveSession();
+    if (!saved) return null;
+    if (saved.status === 'in_progress' && saved.mode === 'exam') {
+      const adjusted = computeRemainingSeconds(
+        saved.remainingSeconds,
+        saved.lastTickAt,
+        Date.now()
+      );
+      return { ...saved, remainingSeconds: adjusted, lastTickAt: Date.now() };
+    }
+    return saved;
+  });
+
+  const [inView, setInView] = useState<boolean>(false);
+  const [history, setHistory] = useState<ExamAttemptSummary[]>(() => loadHistory());
+  const [hideTimer, setHideTimer] = useState(false);
+  const [whiteboardOpen, setWhiteboardOpen] = useState(false);
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [confirmEndOpen, setConfirmEndOpen] = useState(false);
+
+  const sessionQuestions: Question[] = useMemo(() => {
+    if (!activeSession) return [];
+    const byId = new Map(EXAMS[activeSession.examId].questions.map((q) => [q.id, q]));
+    return activeSession.questionIds
+      .map((id) => byId.get(id))
+      .filter((q): q is Question => Boolean(q));
+  }, [activeSession]);
+
+  // Persist active session automatically
+  useEffect(() => {
+    if (!activeSession) {
+      return;
+    }
+    if (activeSession.status === 'completed') {
+      clearActiveSession();
+    } else {
+      saveActiveSession(activeSession);
+    }
+  }, [activeSession]);
+
+  const finishExam = useCallback((sessionToGrade: ExamSession) => {
+    const byId = new Map(EXAMS[sessionToGrade.examId].questions.map((q) => [q.id, q]));
+    const questions = sessionToGrade.questionIds
+      .map((id) => byId.get(id))
+      .filter((q): q is Question => Boolean(q));
+
+    const report = gradeExam(questions, sessionToGrade.answers);
+    const durationUsedSeconds =
+      sessionToGrade.mode === 'exam'
+        ? Math.max(0, EXAM_DURATION_SECONDS - sessionToGrade.remainingSeconds)
+        : Math.max(0, Math.floor((Date.now() - sessionToGrade.startedAt) / 1000));
+
+    const attempt: ExamAttemptSummary = {
+      attemptId: `att-${Date.now()}`,
+      examId: sessionToGrade.examId,
+      mode: sessionToGrade.mode,
+      completedAt: Date.now(),
+      durationUsedSeconds,
+      strictCorrect: report.strictCorrect,
+      totalQuestions: report.totalQuestions,
+      percentage: report.percentage,
+      scaledScore: report.scaledScore,
+      domainBreakdown: report.domainBreakdown,
+    };
+
+    saveAttemptToHistory(attempt);
+    setHistory(loadHistory());
+    setWhiteboardOpen(false);
+    setCalculatorOpen(false);
+    setConfirmEndOpen(false);
+    setActiveSession({ ...sessionToGrade, status: 'completed' });
+  }, []);
+
+  // Countdown timer tick in Exam Mode
+  useEffect(() => {
+    if (
+      !inView ||
+      !activeSession ||
+      activeSession.mode !== 'exam' ||
+      (activeSession.status !== 'in_progress' && activeSession.status !== 'review')
+    ) {
+      return;
+    }
+
+    const timerId = window.setInterval(() => {
+      setActiveSession((prev) => {
+        if (!prev || prev.mode !== 'exam') return prev;
+        if (prev.status !== 'in_progress' && prev.status !== 'review') return prev;
+        const nextRemaining = Math.max(0, prev.remainingSeconds - 1);
+        return {
+          ...prev,
+          remainingSeconds: nextRemaining,
+          lastTickAt: Date.now(),
+        };
+      });
+    }, 1000);
+
+    return () => window.clearInterval(timerId);
+  }, [inView, activeSession?.sessionId, activeSession?.mode, activeSession?.status]);
+
+  // Auto-submit when timer hits 00:00
+  useEffect(() => {
+    if (
+      inView &&
+      activeSession &&
+      activeSession.mode === 'exam' &&
+      (activeSession.status === 'in_progress' || activeSession.status === 'review') &&
+      activeSession.remainingSeconds <= 0
+    ) {
+      finishExam(activeSession);
+    }
+  }, [inView, activeSession, finishExam]);
+
+  const toggleFlagCurrent = useCallback(() => {
+    setActiveSession((prev) => {
+      if (!prev) return prev;
+      const qid = prev.questionIds[prev.currentIndex];
+      if (!qid) return prev;
+      const exists = prev.flaggedIds.includes(qid);
+      return {
+        ...prev,
+        flaggedIds: exists
+          ? prev.flaggedIds.filter((id) => id !== qid)
+          : [...prev.flaggedIds, qid],
+      };
+    });
+  }, []);
+
+  // Keyboard shortcuts (Alt+N, Alt+P, Alt+F, Escape)
+  useEffect(() => {
+    if (!inView || !activeSession) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setWhiteboardOpen(false);
+        setCalculatorOpen(false);
+        setConfirmEndOpen(false);
+        return;
+      }
+      if (activeSession?.status !== 'in_progress') return;
+      if (e.altKey && e.key.toLowerCase() === 'n') {
+        e.preventDefault();
+        setActiveSession((prev) =>
+          prev && prev.currentIndex < prev.questionIds.length - 1
+            ? { ...prev, currentIndex: prev.currentIndex + 1 }
+            : prev
+        );
+      } else if (e.altKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        setActiveSession((prev) =>
+          prev && prev.currentIndex > 0 ? { ...prev, currentIndex: prev.currentIndex - 1 } : prev
+        );
+      } else if (e.altKey && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        toggleFlagCurrent();
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [inView, activeSession?.status, toggleFlagCurrent]);
+
+  // 1. Launcher
+  if (!inView || !activeSession) {
+    return (
+      <LauncherScreen
+        activeSession={activeSession && activeSession.status !== 'completed' ? activeSession : null}
+        history={history}
+        onStartExam={(examId, mode, filter) => {
+          const next = createNewSession(examId, mode, filter);
+          setActiveSession(next);
+          setInView(true);
+        }}
+        onResumeSession={() => {
+          if (activeSession) setInView(true);
+        }}
+        onDiscardSession={() => {
+          clearActiveSession();
+          setActiveSession(null);
+        }}
+        onClearHistory={() => {
+          clearHistory();
+          setHistory([]);
+        }}
+      />
+    );
+  }
+
+  // 2. Briefing Screen
+  if (activeSession.status === 'briefing') {
+    return (
+      <BriefingScreen
+        examId={activeSession.examId}
+        totalQuestions={sessionQuestions.length}
+        onBeginExam={() =>
+          setActiveSession((prev) =>
+            prev
+              ? {
+                  ...prev,
+                  status: 'in_progress',
+                  startedAt: Date.now(),
+                  lastTickAt: Date.now(),
+                }
+              : prev
+          )
+        }
+        onCancel={() => {
+          clearActiveSession();
+          setActiveSession(null);
+          setInView(false);
+        }}
+      />
+    );
+  }
+
+  // 3. Completed Score Report
+  if (activeSession.status === 'completed') {
+    const report = gradeExam(sessionQuestions, activeSession.answers);
+    const durationUsedSeconds =
+      activeSession.mode === 'exam'
+        ? Math.max(0, EXAM_DURATION_SECONDS - activeSession.remainingSeconds)
+        : Math.max(0, Math.floor((Date.now() - activeSession.startedAt) / 1000));
+
+    return (
+      <ScoreReportScreen
+        examId={activeSession.examId}
+        mode={activeSession.mode}
+        questions={sessionQuestions}
+        answers={activeSession.answers}
+        flaggedIds={activeSession.flaggedIds}
+        durationUsedSeconds={durationUsedSeconds}
+        report={report}
+        onRetake={() => {
+          const fresh = createNewSession(
+            activeSession.examId,
+            activeSession.mode,
+            activeSession.practiceFilter
+          );
+          setActiveSession(fresh);
+        }}
+        onBackHome={() => {
+          setActiveSession(null);
+          setInView(false);
+        }}
+      />
+    );
+  }
+
+  // 4. Item Review Screen
+  if (activeSession.status === 'review') {
+    return (
+      <ItemReviewScreen
+        examId={activeSession.examId}
+        mode={activeSession.mode}
+        questions={sessionQuestions}
+        answers={activeSession.answers}
+        flaggedIds={activeSession.flaggedIds}
+        remainingSeconds={activeSession.remainingSeconds}
+        onJumpToQuestion={(idx) =>
+          setActiveSession((prev) =>
+            prev ? { ...prev, currentIndex: idx, status: 'in_progress' } : prev
+          )
+        }
+        onBackToExam={() =>
+          setActiveSession((prev) => (prev ? { ...prev, status: 'in_progress' } : prev))
+        }
+        onSubmitExam={() => finishExam(activeSession)}
+      />
+    );
+  }
+
+  // 5. Active Exam / Practice Screen (Pearson VUE Shell)
+  const currentQuestion = sessionQuestions[activeSession.currentIndex];
+  if (!currentQuestion) {
+    return null;
+  }
+
+  const answeredCount = sessionQuestions.filter(
+    (q) => isQuestionAnswered(q, activeSession.answers[q.id]) === 'answered'
+  ).length;
+  const incompleteCount = sessionQuestions.length - answeredCount;
+  const isFlagged = activeSession.flaggedIds.includes(currentQuestion.id);
+
+  return (
+    <div className="h-dvh flex flex-col bg-white overflow-hidden">
+      <PearsonHeader
+        examId={activeSession.examId}
+        mode={activeSession.mode}
+        currentNumber={activeSession.currentIndex + 1}
+        totalQuestions={sessionQuestions.length}
+        remainingSeconds={activeSession.remainingSeconds}
+        hideTimer={hideTimer}
+        onToggleHideTimer={() => setHideTimer((v) => !v)}
+      />
+
+      <PearsonToolbar
+        mode={activeSession.mode}
+        domain={currentQuestion.domain}
+        isFlagged={isFlagged}
+        answeredCount={answeredCount}
+        flaggedCount={activeSession.flaggedIds.length}
+        totalQuestions={sessionQuestions.length}
+        whiteboardOpen={whiteboardOpen}
+        calculatorOpen={calculatorOpen}
+        onToggleFlag={toggleFlagCurrent}
+        onToggleWhiteboard={() => setWhiteboardOpen((v) => !v)}
+        onToggleCalculator={() => setCalculatorOpen((v) => !v)}
+        onOpenReview={() =>
+          setActiveSession((prev) => (prev ? { ...prev, status: 'review' } : prev))
+        }
+        onExitPractice={() => setInView(false)}
+      />
+
+      {/* Central Scrollable Question Canvas */}
+      <main className="flex-1 overflow-y-auto pv-scrollbar bg-white px-4 sm:px-8 py-5 sm:py-7">
+        <QuestionRenderer
+          question={currentQuestion}
+          mode={activeSession.mode}
+          answer={activeSession.answers[currentQuestion.id]}
+          struckLetters={activeSession.struckOptions[currentQuestion.id] ?? []}
+          isChecked={activeSession.checkedIds.includes(currentQuestion.id)}
+          onChangeAnswer={(ans: UserAnswer) => {
+            setActiveSession((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    answers: { ...prev.answers, [currentQuestion.id]: ans },
+                  }
+                : prev
+            );
+          }}
+          onToggleStrike={(letter) => {
+            setActiveSession((prev) => {
+              if (!prev) return prev;
+              const existing = prev.struckOptions[currentQuestion.id] ?? [];
+              const next = existing.includes(letter)
+                ? existing.filter((l) => l !== letter)
+                : [...existing, letter];
+              return {
+                ...prev,
+                struckOptions: { ...prev.struckOptions, [currentQuestion.id]: next },
+              };
+            });
+          }}
+          onCheckAnswer={() => {
+            setActiveSession((prev) => {
+              if (!prev || prev.checkedIds.includes(currentQuestion.id)) return prev;
+              return { ...prev, checkedIds: [...prev.checkedIds, currentQuestion.id] };
+            });
+          }}
+        />
+      </main>
+
+      <PearsonFooter
+        canGoPrevious={activeSession.currentIndex > 0}
+        isLastQuestion={activeSession.currentIndex >= sessionQuestions.length - 1}
+        onPrevious={() =>
+          setActiveSession((prev) =>
+            prev && prev.currentIndex > 0 ? { ...prev, currentIndex: prev.currentIndex - 1 } : prev
+          )
+        }
+        onNext={() =>
+          setActiveSession((prev) =>
+            prev && prev.currentIndex < sessionQuestions.length - 1
+              ? { ...prev, currentIndex: prev.currentIndex + 1 }
+              : prev
+          )
+        }
+        onOpenReview={() =>
+          setActiveSession((prev) => (prev ? { ...prev, status: 'review' } : prev))
+        }
+        onRequestEndExam={() => setConfirmEndOpen(true)}
+      />
+
+      {whiteboardOpen && (
+        <WhiteboardModal
+          notes={activeSession.whiteboardNotes}
+          onChangeNotes={(whiteboardNotes) =>
+            setActiveSession((prev) => (prev ? { ...prev, whiteboardNotes } : prev))
+          }
+          onClose={() => setWhiteboardOpen(false)}
+        />
+      )}
+
+      {calculatorOpen && <CalculatorModal onClose={() => setCalculatorOpen(false)} />}
+
+      {confirmEndOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+          onClick={() => setConfirmEndOpen(false)}
+        >
+          <div
+            className="bg-white rounded-md border border-[#005A9C] max-w-md w-full shadow-xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#005A9C] text-white px-4 py-2.5 font-bold text-sm">
+              Confirm End Exam
+            </div>
+            <div className="p-5 text-sm text-[#1A1F24] space-y-2">
+              <p>Are you sure you want to end and score this exam now?</p>
+              <div className="rounded bg-[#F8FAFC] border border-[#C5D1DC] p-3 text-xs space-y-1">
+                <div>
+                  <strong>Answered:</strong> {answeredCount} / {sessionQuestions.length}
+                </div>
+                <div>
+                  <strong>Unanswered / Incomplete:</strong> {incompleteCount}
+                </div>
+                <div>
+                  <strong>Flagged for Review:</strong> {activeSession.flaggedIds.length}
+                </div>
+              </div>
+            </div>
+            <div className="bg-[#E8EEF3] border-t border-[#C5D1DC] px-4 py-3 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setConfirmEndOpen(false)}
+                className="px-3.5 py-1.5 rounded text-xs font-semibold border border-[#94A3B8] bg-white hover:bg-[#F8FAFC]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => finishExam(activeSession)}
+                className="px-4 py-1.5 rounded text-xs font-bold bg-[#B91C1C] hover:bg-[#991B1B] text-white"
+              >
+                Yes, End &amp; Score Exam
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;

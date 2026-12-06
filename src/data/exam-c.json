@@ -1,0 +1,3584 @@
+{
+  "examId": "C",
+  "title": "Practice Exam C",
+  "durationMinutes": 90,
+  "totalQuestions": 90,
+  "questions": [
+    {
+      "id": "C1",
+      "examId": "C",
+      "number": 1,
+      "kind": "pbq-firewall-flow",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Firewalls",
+      "videoUrl": "https://professormesser.link/701040501",
+      "prompt": "Refer to the following firewall rules. Categorize the following traffic flows as ALLOWED or BLOCKED through the firewall:",
+      "firewallRules": [
+        {
+          "ruleNumber": 1,
+          "sourceIp": "Any",
+          "destIp": "10.1.10.88",
+          "protocol": "TCP",
+          "port": "22",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 2,
+          "sourceIp": "Any",
+          "destIp": "10.1.10.120",
+          "protocol": "TCP",
+          "port": "80",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 3,
+          "sourceIp": "Any",
+          "destIp": "10.1.10.120",
+          "protocol": "TCP",
+          "port": "443",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 4,
+          "sourceIp": "Any",
+          "destIp": "10.1.10.61",
+          "protocol": "TCP",
+          "port": "3389",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 5,
+          "sourceIp": "Any",
+          "destIp": "Any",
+          "protocol": "UDP",
+          "port": "53",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 6,
+          "sourceIp": "Any",
+          "destIp": "Any",
+          "protocol": "UDP",
+          "port": "123",
+          "action": "Allow"
+        },
+        {
+          "ruleNumber": 7,
+          "sourceIp": "Any",
+          "destIp": "Any",
+          "protocol": "ICMP",
+          "port": "",
+          "action": "Block"
+        }
+      ],
+      "flows": [
+        {
+          "id": "C1-1",
+          "description": "Use a secure terminal to connect to 10.1.10.88",
+          "correctAction": "ALLOWED",
+          "explanation": "Using a secure terminal requires SSH (Secure Shell) over TCP port 22. Rule 1 allows any IP address to connect to 10.1.10.88 over TCP/22."
+        },
+        {
+          "id": "C1-2",
+          "description": "Share the desktop on server 10.1.10.120",
+          "correctAction": "BLOCKED",
+          "explanation": "Sharing a desktop using RDP (Remote Desktop Protocol) requires TCP/3389. Although Rule 4 allows TCP/3389 to 10.1.10.61, the firewall rules for destination 10.1.10.120 only include TCP/80 and TCP/443."
+        },
+        {
+          "id": "C1-3",
+          "description": "Perform a DNS query from 10.1.10.88 to 9.9.9.9",
+          "correctAction": "ALLOWED",
+          "explanation": "Rule 5 allows DNS queries to run over UDP/53 from any IP address to any IP address."
+        },
+        {
+          "id": "C1-4",
+          "description": "View web pages on 10.1.10.120",
+          "correctAction": "ALLOWED",
+          "explanation": "Rule 2 allows TCP/80 traffic flows to 10.1.10.120, and Rule 3 allows TCP/443 traffic to 10.1.10.120. Both rules allow HTTP and HTTPS web traffic to 10.1.10.120."
+        },
+        {
+          "id": "C1-5",
+          "description": "Authenticate to an LDAP server at 10.1.10.61",
+          "correctAction": "BLOCKED",
+          "explanation": "LDAP commonly uses TCP/389 for traffic flows, and none of the firewall rules specify this protocol. A firewall's implicit deny will block all traffic that does not match a specific rule."
+        },
+        {
+          "id": "C1-6",
+          "description": "Synchronize the clock on a server at 10.1.10.17",
+          "correctAction": "ALLOWED",
+          "explanation": "NTP (Network Time Protocol) uses UDP/123 for time synchronization, and firewall Rule 6 allows NTP traffic from any IP address to any IP address."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "examId": "C",
+      "number": 2,
+      "kind": "pbq-matching",
+      "domain": 3,
+      "objective": "SY0-701, Section 3.2 videos - Network Appliances",
+      "videoUrl": "https://professormesser.link/701030204",
+      "prompt": "Match the device to the description. Some device types will not be used.",
+      "options": [
+        "WAF",
+        "Proxy server",
+        "Load balancer",
+        "Sensor",
+        "MDM",
+        "Router",
+        "Jump server",
+        "IPS"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "C2-1",
+          "prompt": "Block SQL injection over an Internet connection",
+          "correctOption": "IPS",
+          "explanation": "An IPS (Intrusion Prevention System) monitors network traffic for exploit attempts such as buffer overflows, cross-site scripting, SQL injections, or other known exploits. If an exploit attempt is identified in the traffic flow, the IPS will block the traffic and prevent the attack."
+        },
+        {
+          "id": "C2-2",
+          "prompt": "Intercept all browser requests and cache the results",
+          "correctOption": "Proxy server",
+          "explanation": "Proxies are commonly installed between users and the external network. The proxy intercepts user requests and makes requests on their behalf, providing access control, content scanning, and caching of web site traffic."
+        },
+        {
+          "id": "C2-3",
+          "prompt": "Forward packets between separate VLANs",
+          "correctOption": "Router",
+          "explanation": "Routers forward traffic between separate IP subnets or VLANs, and use the destination IP address to determine which interface on the router will be used as the next hop to the end destination."
+        },
+        {
+          "id": "C2-4",
+          "prompt": "Configure a group of redundant web servers",
+          "correctOption": "Load balancer",
+          "explanation": "Load balancers distribute traffic loads between servers. This allows an organization to build large-scale implementations of server farms to provide scalability and fault tolerance."
+        },
+        {
+          "id": "C2-5",
+          "prompt": "Evaluate the input to a browser-based application",
+          "correctOption": "WAF",
+          "explanation": "A WAF (Web Application Firewall) examines user input to a browser-based application and allows or denies traffic based on the expected input, helping prevent SQL injections, cross-site scripting, or similar input-related concerns."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "examId": "C",
+      "number": 3,
+      "kind": "pbq-matching",
+      "domain": 2,
+      "objective": "SY0-701, Section 2.4 - Application Attacks",
+      "videoUrl": "https://professormesser.link/701020412",
+      "prompt": "Match the attack type to the characteristic:",
+      "options": [
+        "Phishing",
+        "Brute force",
+        "Replay",
+        "Rootkit",
+        "Injection",
+        "DDoS"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "C3-1",
+          "prompt": "A website stops responding to normal requests",
+          "correctOption": "DDoS",
+          "explanation": "A DDoS (Distributed Denial of Service) uses many different attackers to force a service to fail, often by overwhelming the capacity of the system."
+        },
+        {
+          "id": "C3-2",
+          "prompt": "Data is captured and retransmitted to a server",
+          "correctOption": "Replay",
+          "explanation": "Some applications will accept any input from a remote device, allowing an attacker to capture and then replay the data as if they were the original user."
+        },
+        {
+          "id": "C3-3",
+          "prompt": "The malware is designed to remain hidden on a computer system",
+          "correctOption": "Rootkit",
+          "explanation": "Malware installed as a rootkit often modifies core system files to help remain invisible on the infected system."
+        },
+        {
+          "id": "C3-4",
+          "prompt": "A list of passwords are attempted with a known username",
+          "correctOption": "Brute force",
+          "explanation": "Attackers will often brute force many combinations of potential passwords when reverse engineering authentication credentials."
+        },
+        {
+          "id": "C3-5",
+          "prompt": "An email link redirects a user to a site that requests login credentials",
+          "correctOption": "Phishing",
+          "explanation": "Phishing uses copycat websites and social engineering to convince victims to give up authentication credentials or personal information."
+        },
+        {
+          "id": "C3-6",
+          "prompt": "Permissions are circumvented by adding additional code as application input",
+          "correctOption": "Injection",
+          "explanation": "An injection attack adds additional data to the input of an application in an attempt to circumvent the application's security."
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "examId": "C",
+      "number": 4,
+      "kind": "pbq-matching",
+      "domain": 1,
+      "objective": "SY0-701, Section 1.4 videos - Public Key Infrastructure",
+      "videoUrl": "https://professormesser.link/701010401",
+      "prompt": "Match the cryptography technology to the description:",
+      "options": [
+        "Salting",
+        "Collision",
+        "Masking",
+        "Asymmetric",
+        "Key stretching",
+        "Steganography"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "C4-1",
+          "prompt": "Create a stronger key using multiple processes",
+          "correctOption": "Key stretching",
+          "explanation": "Key stretching creates a stronger key by extending the key size using additional cryptographic processes or multiple hashing steps."
+        },
+        {
+          "id": "C4-2",
+          "prompt": "Data is hidden within another media type",
+          "correctOption": "Steganography",
+          "explanation": "Steganography hides information within another type of media, such as hiding data within a digital image."
+        },
+        {
+          "id": "C4-3",
+          "prompt": "Different inputs create the same hash",
+          "correctOption": "Collision",
+          "explanation": "A hash created from two different data inputs should provide two different outputs. If two different pieces of data provide the same hash, a collision has occurred."
+        },
+        {
+          "id": "C4-4",
+          "prompt": "Sensitive data is hidden from view",
+          "correctOption": "Masking",
+          "explanation": "Data masking protects sensitive information by hiding it from human eyes, such as replacing credit card digits with asterisks on a receipt."
+        },
+        {
+          "id": "C4-5",
+          "prompt": "A different key is used for decryption than encryption",
+          "correctOption": "Asymmetric",
+          "explanation": "Unlike symmetric encryption, asymmetric encryption uses one key for encryption and a completely different key for decryption."
+        },
+        {
+          "id": "C4-6",
+          "prompt": "Information is added to make a unique hash",
+          "correctOption": "Salting",
+          "explanation": "Salting adds information to the hashing process to ensure that all password hashes are unique, even if the passwords themselves are identical."
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "examId": "C",
+      "number": 5,
+      "kind": "pbq-matching",
+      "domain": 3,
+      "objective": "SY0-701, Section 3.2 - Secure Communication",
+      "videoUrl": "https://professormesser.link/701030207",
+      "prompt": "Add the most applicable security technologies to the following scenarios:",
+      "options": [
+        "Sandboxing",
+        "SD-WAN",
+        "802.1X",
+        "NGFW",
+        "VPN"
+      ],
+      "allowReuse": false,
+      "rows": [
+        {
+          "id": "C5-1",
+          "prompt": "A field service engineer uses their corporate laptop at coffee shops and hotels",
+          "correctOption": "VPN",
+          "explanation": "To protect all data while using public Wi-Fi locations, a remote user should implement a VPN (Virtual Private Network) so all network communication is encrypted."
+        },
+        {
+          "id": "C5-2",
+          "prompt": "Software developers run a series of tests before deploying an application",
+          "correctOption": "Sandboxing",
+          "explanation": "A sandbox is commonly used as an isolated environment for testing code and evaluating new applications."
+        },
+        {
+          "id": "C5-3",
+          "prompt": "An administrator prevents employees from visiting known-malicious web sites",
+          "correctOption": "NGFW",
+          "explanation": "An NGFW (Next-Generation Firewall) adds application awareness to traditional firewalls and often includes additional features for URL/content filtering."
+        },
+        {
+          "id": "C5-4",
+          "prompt": "Directly access cloud-based services from all corporate locations",
+          "correctOption": "SD-WAN",
+          "explanation": "An SD-WAN (Software Defined Wide Area Network) extends the functionality of the WAN to include direct cloud application access from all corporate locations."
+        },
+        {
+          "id": "C5-5",
+          "prompt": "Users connecting to the network should use their corporate authentication credentials",
+          "correctOption": "802.1X",
+          "explanation": "802.1X is a standard for port-based network access control (NAC). Devices configured to use 802.1X must log in using predefined credentials on a centralized authentication server."
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "examId": "C",
+      "number": 6,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.2 - Asset Management",
+      "videoUrl": "https://professormesser.link/701040201",
+      "prompt": "A finance company is legally required to maintain seven years of tax records for all of their customers. Which of the following would be the BEST way to implement this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Automate a script to remove all tax information more than seven years old"
+        },
+        {
+          "letter": "B",
+          "text": "Print and store all tax records in a seven-year cycle"
+        },
+        {
+          "letter": "C",
+          "text": "Allow users to download tax records from their account login"
+        },
+        {
+          "letter": "D",
+          "text": "Create a separate daily backup archive for all applicable tax records"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "An important consideration for a data retention mandate is to always have access to the information over the proposed time frame. In this example, a daily backup would ensure tax information is constantly archived over a seven year period and could always be retrieved if needed. If data was inadvertently deleted from the primary storage, the backup would still maintain a copy.",
+      "incorrectExplanations": {
+        "A": "seven years old The requirement is to maintain data for at least seven years, but there’s no requirement to remove that data after that time frame. For example, some financial information may need to be retained well beyond the seven year mandate.",
+        "B": "Paper has its place, but creating physical output of tax records and storing them for seven years would include a significant cost in time, materials, and inventory space. The requirement to store data for seven years doesn’t require the information to be stored in a physical form.",
+        "C": "Including a feature to allow access to their records is useful for the user community, but it doesn’t provide any data protection for the seven year retention period."
+      }
+    },
+    {
+      "id": "C7",
+      "examId": "C",
+      "number": 7,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Encryption Technologies",
+      "videoUrl": "https://professormesser.link/701010404",
+      "prompt": "A system administrator is designing a data center for an insurance company’s new public cloud and would like to automatically rotate encryption keys on a regular basis. Which of the following would provide this functionality?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "TPM"
+        },
+        {
+          "letter": "B",
+          "text": "Key management system"
+        },
+        {
+          "letter": "C",
+          "text": "Secure enclave"
+        },
+        {
+          "letter": "D",
+          "text": "XDR"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A key management system is used to manage large security key implementations from a central console. This includes creating keys, associating keys with individuals, rotating keys on regular intervals, and logging all key use.",
+      "incorrectExplanations": {
+        "A": "A TPM (Trusted Platform Module) provides cryptographic features on a hardware device. TPMs are often integrated onto the motherboard or system board of an individual device or component.",
+        "C": "A secure enclave is usually implemented as a cryptographic hardware processor and provides extensive security features for a device.",
+        "D": "XDR (Extended Detection and Response) clients are often installed onto user devices to correlate endpoint, network, and cloud data to identify malicious software and attacks."
+      }
+    },
+    {
+      "id": "C8",
+      "examId": "C",
+      "number": 8,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.4 - Security Monitoring",
+      "videoUrl": "https://professormesser.link/701040401",
+      "prompt": "A newly installed IPS is flagging a legitimate corporate application as malicious network traffic. Which of the following would be the BEST way to resolve this issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Disable the IPS signature"
+        },
+        {
+          "letter": "B",
+          "text": "Block the application"
+        },
+        {
+          "letter": "C",
+          "text": "Log all IPS events"
+        },
+        {
+          "letter": "D",
+          "text": "Tune the IPS alerts"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Each signature of an IPS can commonly be tuned to properly alert on a legitimate issue. Tuning the IPS can properly identify and block attacks and allow all legitimate traffic.",
+      "incorrectExplanations": {
+        "A": "Disabling the IPS signature would certainly remove the alerts, but it also would prevent the IPS from blocking an actual attack.",
+        "B": "Blocking the corporate application would be an unusual response, especially when the application is legitimate and does not pose a security concern.",
+        "C": "It's useful to log all security events, but simply logging the events doesn't correct the false positive report."
+      }
+    },
+    {
+      "id": "C9",
+      "examId": "C",
+      "number": 9,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Application Security",
+      "videoUrl": "https://professormesser.link/701040105",
+      "prompt": "A security administrator has identified an internally developed application which allows modification of SQL queries through the web-based front- end. Which of the following changes would resolve this vulnerability?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Store all credentials as salted hashes"
+        },
+        {
+          "letter": "B",
+          "text": "Verify the application's digital signature"
+        },
+        {
+          "letter": "C",
+          "text": "Validate all application input"
+        },
+        {
+          "letter": "D",
+          "text": "Obfuscate the application's source code"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Input validation would examine the input from the client and make sure that the input is expected and not malicious. In this example, validating the input would prevent any SQL (Structured Query Language) injection through the web front-end.",
+      "incorrectExplanations": {
+        "A": "Although credential storage should commonly be salted and hashed, changing the process for storing passwords would not resolve any issues related to application input.",
+        "B": "Code that has been digitally signed by the application developer can be evaluated to ensure that nothing has changed with the application code since it was published, but it would not prevent any type of code injection.",
+        "D": "Obfuscation makes something normally understandable very difficult to understand. Obfuscating the source code of the application would make it much more difficult to read, but it wouldn't prevent a SQL injection."
+      }
+    },
+    {
+      "id": "C10",
+      "examId": "C",
+      "number": 10,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Multi-factor Authentication",
+      "videoUrl": "https://professormesser.link/701040603",
+      "prompt": "A system administrator is implementing a fingerprint scanner to provide access to the data center. Which of the following authentication technologies would be associated with this access?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Digital signature"
+        },
+        {
+          "letter": "B",
+          "text": "Hard authentication token"
+        },
+        {
+          "letter": "C",
+          "text": "Security key"
+        },
+        {
+          "letter": "D",
+          "text": "Something you are"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "An authentication factor of \"something you are\" often refers to a physical characteristic. This factor commonly uses fingerprints, facial recognition, or some other biometric characteristic to match a user to an authentication attempt.",
+      "incorrectExplanations": {
+        "A": "A digital signature is a cryptographic method used to verify the source and contents of data. Adding a fingerprint scanner would not provide a digital signature.",
+        "B": "Many software-based authentication tokens are available for our mobile phones and tablets, but there are also stand-alone hard authentication tokens that are often attached to a keyring or lanyard.",
+        "C": "A USB (Universal Serial Bus) security key commonly stores a digital signature for authentication or user verification. A USB key is not commonly part of a fingerprint scanner."
+      }
+    },
+    {
+      "id": "C11",
+      "examId": "C",
+      "number": 11,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.2 - Business Impact Analysis",
+      "videoUrl": "https://professormesser.link/701050204",
+      "prompt": "The IT department of a transportation company maintains an on-site inventory of chassis-based network switch interface cards. If a failure occurs, the on-site technician can replace the interface card and have the system running again in sixty minutes. Which of the following BEST describes this recovery metric?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MTBF"
+        },
+        {
+          "letter": "B",
+          "text": "MTTR"
+        },
+        {
+          "letter": "C",
+          "text": "RPO"
+        },
+        {
+          "letter": "D",
+          "text": "RTO"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "MTTR (Mean Time To Restore) is the amount of time required to get back up and running. This is sometimes called Mean Time To Repair.",
+      "incorrectExplanations": {
+        "A": "MTBF (Mean Time Between Failures) is a prediction of how long the system will be operational before a failure occurs.",
+        "C": "An RPO (Recovery Point Objective) is a qualifier that determines when the system is recovered. A recovered system may not be completely repaired, but it will be running well enough to maintain a certain level of operation.",
+        "D": "An RTO (Recovery Time Objective) is the service level goal to work towards when recovering a system and getting back up and running."
+      }
+    },
+    {
+      "id": "C12",
+      "examId": "C",
+      "number": 12,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.1 - Threat Actors",
+      "videoUrl": "https://professormesser.link/701020101",
+      "prompt": "A company maintains a server farm in a large data center. These servers are used internally and are not accessible from outside of the data center. The security team has discovered a group of servers was breached before the latest security patches were applied. Breach attempts were not logged on any other servers. Which of these threat actors would be MOST likely involved in this breach?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Organized crime"
+        },
+        {
+          "letter": "B",
+          "text": "Insider"
+        },
+        {
+          "letter": "C",
+          "text": "Nation state"
+        },
+        {
+          "letter": "D",
+          "text": "Unskilled attacker"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "None of these servers are accessible from the outside, and the only servers with any logged connections were also susceptible to the latest vulnerabilities. To complete this attack, there would need a very specific knowledge of the vulnerable systems and a way to communicate with those servers.",
+      "incorrectExplanations": {
+        "A": "Organized crime can be very effective at hacking systems and companies, but they can only affect systems where they have access. Internal servers would not be accessible to anyone on the outside of the organization.",
+        "C": "A nation state would have the resources needed to attack a network, gain access to the internal systems, and then somehow monitor the update processes for each server. However, the scope and breadth of such an attack would be complex, and this would make the nation state a very speculative option and not the most likely choice from the available list.",
+        "D": "Unskilled attackers don’t usually have access to an internal network, and they generally aren’t knowledgeable enough to track the status of which systems may have been recently updated."
+      }
+    },
+    {
+      "id": "C13",
+      "examId": "C",
+      "number": 13,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.3 - Analyzing Vulnerabilities",
+      "videoUrl": "https://professormesser.link/701040304",
+      "prompt": "An organization has received a vulnerability scan report of their Internet- facing web servers. The report shows the servers have multiple Sun Java Runtime Environment ( JRE) vulnerabilities, but the server administrator has verified that JRE is not installed. Which of the following would be the BEST way to handle this report?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Install the latest version of JRE on the server"
+        },
+        {
+          "letter": "B",
+          "text": "Quarantine the server and scan for malware"
+        },
+        {
+          "letter": "C",
+          "text": "Harden the operating system of the web server"
+        },
+        {
+          "letter": "D",
+          "text": "Ignore the JRE vulnerability alert"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "It’s relatively common for vulnerability scans to show vulnerabilities that don’t actually exist, especially if the scans are not credentialed. An issue that is identified but does not actually exist is a false positive, and it can be dismissed once the alert has been properly researched.",
+      "incorrectExplanations": {
+        "A": "The system administrator verified that JRE was not currently installed on the server, so it would not be possible for that vulnerability to actually exist. Installing an unneeded version of JRE on the server could potentially open the server to actual vulnerabilities.",
+        "B": "The JRE false positive isn’t an indication of malware, and there's no mention of any additional vulnerabilities or reports of malware.",
+        "C": "Although it’s always a good best practice to harden the operating system of an externally-facing server, this vulnerability scan report doesn’t indicate any particular vulnerability with the operating system itself. If the scan identified specific OS vulnerabilities, then additional hardening may be required."
+      }
+    },
+    {
+      "id": "C14",
+      "examId": "C",
+      "number": 14,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - An Overview of Malware",
+      "videoUrl": "https://professormesser.link/701020401",
+      "prompt": "A user downloaded and installed a utility for compressing and decompressing files. Immediately after installing the utility, the user’s overall workstation performance degraded and it now takes twice as much time to perform any tasks on the computer. Which of the following is the BEST description of this malware infection?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ransomware"
+        },
+        {
+          "letter": "B",
+          "text": "Bloatware"
+        },
+        {
+          "letter": "C",
+          "text": "Logic bomb"
+        },
+        {
+          "letter": "D",
+          "text": "Trojan"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A Trojan horse is malicious software that pretends to be something benign. The user will install the software with the expectation that it will perform a particular function, but in reality it is installing malware on the computer.",
+      "incorrectExplanations": {
+        "A": "Ransomware will lock a system and present a message to the user with instructions on how to unlock the system. This usually involves sending the attacker money in exchange for the unlock key.",
+        "B": "Bloatware is delivered as numerous and often unnecessary applications which have been pre-installed to a system.",
+        "C": "A logic bomb will execute when a certain event occurs, such as a specific date and time."
+      }
+    },
+    {
+      "id": "C15",
+      "examId": "C",
+      "number": 15,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Protecting Data",
+      "videoUrl": "https://professormesser.link/701030303",
+      "prompt": "Which of the following is the process for replacing sensitive data with a non-sensitive and functional placeholder?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Steganography"
+        },
+        {
+          "letter": "B",
+          "text": "Tokenization"
+        },
+        {
+          "letter": "C",
+          "text": "Retention"
+        },
+        {
+          "letter": "D",
+          "text": "Masking"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Tokenization replaces sensitive data with a token, and this token can be used as a functional placeholder for the original data. Tokenization is commonly used with credit card processing and mobile devices.",
+      "incorrectExplanations": {
+        "A": "Steganography is a method of hiding data within another media type. For example, one common type of steganography is hiding information within a digital image.",
+        "C": "Data retention specifies the amount of time that data should be stored or saved. Retention policies do not commonly replace sensitive data.",
+        "D": "Data masking hides some of the original data to protect it from view. While hidden, this data cannot be used for any functional purpose."
+      }
+    },
+    {
+      "id": "C16",
+      "examId": "C",
+      "number": 16,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Firewalls",
+      "videoUrl": "https://professormesser.link/701040501",
+      "prompt": "A security administrator has installed a new firewall to protect a web server VLAN. The application owner requires all web server sessions communicate over an encrypted channel. Which rule should the security administrator add to the firewall rulebase?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Source: ANY, Destination: ANY, Protocol: TCP, Port: 23, Deny"
+        },
+        {
+          "letter": "B",
+          "text": "Source: ANY, Destination: ANY, Protocol: TCP, Port: 22, Allow"
+        },
+        {
+          "letter": "C",
+          "text": "Source: ANY, Destination: ANY, Protocol: TCP, Port: 80, Allow"
+        },
+        {
+          "letter": "D",
+          "text": "Source: ANY, Destination: ANY, Protocol: TCP, Port: 443, Allow"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Most web servers use tcp/443 for HTTPS (Hypertext Transfer Protocol Secure) for encrypted web server communication This rule allows HTTPS encrypted traffic to be forwarded to the web server over tcp/443.",
+      "incorrectExplanations": {
+        "A": "The insecure Telnet protocol commonly uses tcp/23, but most web servers would not be listening on tcp/23. An explicit tcp/23 deny rule would not provide any additional web server security.",
+        "B": "The SSH (Secure Shell) protocol uses tcp/22 to provide encrypted terminal communication, but the web server does not use SSH when communicating with client web browsers.",
+        "C": "Unencrypted web communication commonly uses tcp/80. Since the application owner requires encrypted communication, allowing HTTP over tcp/80 should not be allowed through the firewall."
+      }
+    },
+    {
+      "id": "C17",
+      "examId": "C",
+      "number": 17,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Multi-Factor Authentication",
+      "videoUrl": "https://professormesser.link/701040603",
+      "prompt": "Which of these would be used to provide multi-factor authentication?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "USB-connected storage drive with FDE"
+        },
+        {
+          "letter": "B",
+          "text": "Employee policy manual"
+        },
+        {
+          "letter": "C",
+          "text": "Just-in-time permissions"
+        },
+        {
+          "letter": "D",
+          "text": "Smart card with picture ID"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A smart card commonly includes a certificate that can be used as a multifactor authentication of something you have. These smart cards are commonly combined with an employee identification card, and often require a separate PIN (Personal Identification Number) as an additional authentication factor.",
+      "incorrectExplanations": {
+        "A": "FDE (Full Disk Encryption) will protect the data on a drive, but it doesn’t provide a factor of authentication.",
+        "B": "Employee policy manuals aren’t commonly associated with a specific individual, so they are not a good factor of authentication.",
+        "C": "Just-in-time permissions provide a method of distributing login credentials on a temporary or as-needed basis. Just-in-time permissions may or may not include any type of multi-factor authentication."
+      }
+    },
+    {
+      "id": "C18",
+      "examId": "C",
+      "number": 18,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Common Threat Vectors",
+      "videoUrl": "https://professormesser.link/701020201",
+      "prompt": "A company's network team has been asked to build an IPsec tunnel to a new business partner. Which of the following security risks would be the MOST important to consider?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Supply chain attack"
+        },
+        {
+          "letter": "B",
+          "text": "Unsupported systems"
+        },
+        {
+          "letter": "C",
+          "text": "Business email compromise"
+        },
+        {
+          "letter": "D",
+          "text": "Typosquatting"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A direct connection to a third-party creates potential access for an attacker. Most organizations will include a firewall to help monitor and protect against any supply chain attacks.",
+      "incorrectExplanations": {
+        "B": "Although unsupported systems can be a significant security concern, this question did not document any issues with outdated or legacy devices.",
+        "C": "Business email compromise uses an organization's existing email addresses as an attack destination. A business email compromise does not require an IPsec tunnel to a partner location.",
+        "D": "Typosquatting uses misspelled domain names in an effort to mislead a victim. This often takes the form of phishing emails or unauthorized website links. There are no domain name spelling issues associated with this new IPsec connection."
+      }
+    },
+    {
+      "id": "C19",
+      "examId": "C",
+      "number": 19,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Data Roles and Responsibilities",
+      "videoUrl": "https://professormesser.link/701050105",
+      "prompt": "A company's human resources team maintains a list of all employees participating in the corporate savings plan. A third-party financial company uses this information to manage stock investments for the employees. Which of the following would describe this financial company?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Processor"
+        },
+        {
+          "letter": "B",
+          "text": "Owner"
+        },
+        {
+          "letter": "C",
+          "text": "Controller"
+        },
+        {
+          "letter": "D",
+          "text": "Custodian"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A data processor performs some type of action to the data, and this is often a different group within the organization or a third-party company. In this example, the third-party financial organization is the data processor of the employee's financial data.",
+      "incorrectExplanations": {
+        "B": "The data owner is often an executive of the company and is ultimately responsible for the use and security of this data.",
+        "C": "A data controller manages the data. In this example, the human resources team would control the access and use of the employee data.",
+        "D": "A data custodian is responsible for the accuracy, privacy, and security of the data. Many organizations will hire data custodians to ensure all data is properly protected and maintained."
+      }
+    },
+    {
+      "id": "C20",
+      "examId": "C",
+      "number": 20,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Other Infrastructure Concepts",
+      "videoUrl": "https://professormesser.link/701030103",
+      "prompt": "A technology company is manufacturing a military-grade radar tracking system designed to identify any nearby unmanned aerial vehicles (UAVs). The UAV detector must be able to instantly identify and react to a vehicle without delay. Which of the following would BEST describe this tracking system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "RTOS"
+        },
+        {
+          "letter": "B",
+          "text": "IoT"
+        },
+        {
+          "letter": "C",
+          "text": "ICS"
+        },
+        {
+          "letter": "D",
+          "text": "SDN"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "This tracking system requires an RTOS (Real-Time Operating System) to instantly react to input without any significant delays or queuing in the operating system. Operating systems used by the military, automobile manufacturers, and industrial equipment companies often use RTOS to process certain transactions without any significant delays.",
+      "incorrectExplanations": {
+        "B": "IoT (Internet of Things) devices are generally associated with home automation and do not have a requirement for real-time operation.",
+        "C": "An ICS (Industrial Control System) is often a dedicated network used exclusively to manage and control manufacturing equipment, power generation equipment, water management systems, and other industrial machines. Although some industrial control systems may use an RTOS, using a real-time operating system is not a requirement of an ICS.",
+        "D": "An SDN (Software Defined Network) splits the functions of a network device into separate planes of operation. These logical units extend the functionality and management of a single device and provide a method of easily deploying devices in the cloud."
+      }
+    },
+    {
+      "id": "C21",
+      "examId": "C",
+      "number": 21,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.7 - Scripting and Automation",
+      "videoUrl": "https://professormesser.link/701040701",
+      "prompt": "An administrator is writing a script to convert an email message to a help desk ticket and assign the ticket to the correct department. Which of the following should be administrator use to complete this script?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Role-based access controls"
+        },
+        {
+          "letter": "B",
+          "text": "Federation"
+        },
+        {
+          "letter": "C",
+          "text": "Due diligence"
+        },
+        {
+          "letter": "D",
+          "text": "Orchestration"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Orchestration describes the process of automation, and is commonly associated with large scale automation or automating processes between different systems.",
+      "incorrectExplanations": {
+        "A": "Role-based access control is used to associate a job function with a set of rights and permissions. The scripting described in this question does not specifically require any role-based access controls.",
+        "B": "Federation commonly describes the process of authenticating to one system using the credentials associated with another system. The scripting process in this question would not require federation.",
+        "C": "Due diligence usually involves the investigation performed on a third party prior to doing business. An internal help desk script would not require any due diligence."
+      }
+    },
+    {
+      "id": "C22",
+      "examId": "C",
+      "number": 22,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.9 - Log Data",
+      "videoUrl": "https://professormesser.link/701040901",
+      "prompt": "A security administrator would like a report showing how many attackers are attempting to use a known vulnerability to gain access to a corporate web server. Which of the following should be used to gather this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Application log"
+        },
+        {
+          "letter": "B",
+          "text": "Metadata"
+        },
+        {
+          "letter": "C",
+          "text": "IPS log"
+        },
+        {
+          "letter": "D",
+          "text": "Windows log"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "An IPS (Intrusion Prevention System) commonly uses a database of known vulnerabilities to identify and block malicious network traffic. This log of attempted exploits would provide the required report information.",
+      "incorrectExplanations": {
+        "A": "An application log provides a summary of internal application functions and procedures. An application log would not commonly identify and log security events.",
+        "B": "Metadata is a summary of information attached to a file or document. Metadata does not commonly store security events and would not be a valid source for this reporting data.",
+        "D": "The Windows Event Viewer shows the logs for the applications, security, and other aspects of the Windows operating system. An operating system log would not commonly gather information on network-based attacks."
+      }
+    },
+    {
+      "id": "C23",
+      "examId": "C",
+      "number": 23,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Response",
+      "videoUrl": "https://professormesser.link/701040801",
+      "prompt": "During a ransomware outbreak, an organization was forced to rebuild database servers from known good backup systems. In which of the following incident response phases were these database servers brought back online?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recovery"
+        },
+        {
+          "letter": "B",
+          "text": "Lessons learned"
+        },
+        {
+          "letter": "C",
+          "text": "Containment"
+        },
+        {
+          "letter": "D",
+          "text": "Detection"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The recovery phase focuses on getting things back to normal after an attack. This is the phase that removes malware, fixes vulnerabilities, and recovers the damaged systems.",
+      "incorrectExplanations": {
+        "B": "Once an event is over, it’s useful to have a post-incident meeting to discuss the things that worked and things that didn’t.",
+        "C": "When an event occurs, it’s important to minimize the impact. Isolation and containment can help to limit the spread and effect of an event.",
+        "D": "Detecting and identifying the event is an important step that initiates the rest of the incident response processes."
+      }
+    },
+    {
+      "id": "C24",
+      "examId": "C",
+      "number": 24,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Hardening Techniques",
+      "videoUrl": "https://professormesser.link/701020503",
+      "prompt": "A security administrator is installing a web server with a newly built operating system. Which of the following would be the best way to harden this OS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a backup schedule"
+        },
+        {
+          "letter": "B",
+          "text": "Install a device certificate"
+        },
+        {
+          "letter": "C",
+          "text": "Remove unnecessary software"
+        },
+        {
+          "letter": "D",
+          "text": "Disable power management features"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The process of hardening an operating system makes it more difficult to attack. In this example, the only step that would limit the attack surface is to remove any unnecessary or unused software.",
+      "incorrectExplanations": {
+        "A": "Although a backup schedule is an important security task, the process of performing backups doesn't make the system any more resistant to a potential attack.",
+        "B": "A device certificate can be used to verify the ownership of a remote system. However, installing a device certificate does not make the remote system more resistant to an attack.",
+        "D": "Disabling the power management features of an operating system does not generally have any impact on the overall security of the system."
+      }
+    },
+    {
+      "id": "C25",
+      "examId": "C",
+      "number": 25,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - SQL Injection",
+      "videoUrl": "https://professormesser.link/701020306",
+      "prompt": "A network IPS has created this log entry:\n\nWhich of the following would describe this log entry?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Phishing"
+        },
+        {
+          "letter": "B",
+          "text": "Brute force"
+        },
+        {
+          "letter": "C",
+          "text": "SQL injection"
+        },
+        {
+          "letter": "D",
+          "text": "Cross-site scripting"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The SQL injection is contained in the application data. The attacker was attempting to circumvent the authentication through the use of equivalent SQL statements ('x'='x').",
+      "incorrectExplanations": {
+        "A": "Phishing attempts use social engineering to gain access to private or sensitive information. This example does not appear to contain any private information.",
+        "B": "A brute force attempt would include many failed attempts at a password. This log does not appear to have any repeated password attempts.",
+        "D": "Cross-site scripting takes advantage of the trust a user has for a site. This example does not appear to take advantage of any previous authentication or trust."
+      },
+      "exhibit": "Frame 4: 937 bytes on wire (7496 bits), 937 bytes captured\nEthernet II, Src: HewlettP_82:d8:31, Dst: Cisco_a1:b0:d1\nInternet Protocol Version 4, Src: 172.16.22.7, Dst: 10.8.122.244\nTransmission Control Protocol, Src Port: 3863, Dst Port: 1433\nApplication Data: SELECT * FROM users WHERE username='x'\n     or 'x'='x' AND password='x' or 'x'='x'"
+    },
+    {
+      "id": "C26",
+      "examId": "C",
+      "number": 26,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Recovery Testing",
+      "videoUrl": "https://professormesser.link/701030403",
+      "prompt": "An incident response team would like to validate their disaster recovery plans without making any changes to the infrastructure. Which of the following would be the best course of action?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tabletop exercise"
+        },
+        {
+          "letter": "B",
+          "text": "Hot site fail-over"
+        },
+        {
+          "letter": "C",
+          "text": "Simulation"
+        },
+        {
+          "letter": "D",
+          "text": "Penetration test"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A tabletop exercise is a walk-through exercise where the disaster recovery process can be discussed in a conference room without making any changes to the existing systems.",
+      "incorrectExplanations": {
+        "B": "A fail-over to a hot site would involve significant changes to the infrastructure, services, and operations teams.",
+        "C": "A simulation is a useful test of disaster recovery processes, but it often requires a change to the existing systems to properly test the simulated disaster.",
+        "D": "A penetration test will identify vulnerabilities, but it will not provide any evaluation of the disaster recovery process or policies."
+      }
+    },
+    {
+      "id": "C27",
+      "examId": "C",
+      "number": 27,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Firewalls",
+      "videoUrl": "https://professormesser.link/701040501",
+      "prompt": "A system administrator has installed a new firewall between the corporate user network and the data center network. When the firewall is turned on with the default settings, users complain the application in the data center is no longer working. Which of the following would be the BEST way to correct this application issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Create a single firewall rule with an explicit deny"
+        },
+        {
+          "letter": "B",
+          "text": "Build a separate VLAN for the application"
+        },
+        {
+          "letter": "C",
+          "text": "Create firewall rules that match the application traffic flow"
+        },
+        {
+          "letter": "D",
+          "text": "Enable firewall threat blocking"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "By default, most firewalls implicitly deny all traffic. Firewall rules must be built to match the traffic flows, and only then will traffic pass through the firewall.",
+      "incorrectExplanations": {
+        "A": "By default, most firewalls have an implicit deny as the last policy in the firewall rules. If traffic does not match any other firewall rule, then the implicit deny drops the traffic. Manually configuring an explicit deny doesn’t provide any additional traffic control because of the already- existing implicit deny, and it doesn’t allow any traffic to pass through the firewall because the rule itself denies all traffic.",
+        "B": "VLAN (Virtual Local Area Network) separation can be used to manage traffic flows or provide additional security options, but creating a VLAN won’t bypass an existing firewall deny rule.",
+        "D": "Many next-generation firewalls can identify and block malicious network traffic in real-time. However, enabling this feature would not resolve any existing communication issues between the user network and the data center network."
+      }
+    },
+    {
+      "id": "C28",
+      "examId": "C",
+      "number": 28,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Power Resiliency",
+      "videoUrl": "https://professormesser.link/701030405",
+      "prompt": "Which of these would be used to provide HA for a web-based database application?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SIEM"
+        },
+        {
+          "letter": "B",
+          "text": "UPS"
+        },
+        {
+          "letter": "C",
+          "text": "DLP"
+        },
+        {
+          "letter": "D",
+          "text": "VPN concentrator"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "HA (High Availability) means the service should always be on and available. The only device on this list providing HA is the UPS (Uninterruptible Power Supply). If power is lost, the UPS will provide electricity using battery power or a gas-powered generator.",
+      "incorrectExplanations": {
+        "A": "A SIEM (Security Information and Event Management) system consolidates data from devices on the network and provides log searching and reporting features. A SIEM does not provide any HA functionality.",
+        "C": "DLP (Data Loss Prevention) is a method of identifying and preventing the transfer of personal or confidential information through the network. DLP does not provide any HA functionality.",
+        "D": "A VPN (Virtual Private Network) concentrator is used as an endpoint to an endpoint VPN solution. VPN concentrators do not provide any HA functionality."
+      }
+    },
+    {
+      "id": "C29",
+      "examId": "C",
+      "number": 29,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.2 - Risk Analysis",
+      "videoUrl": "https://professormesser.link/701050202",
+      "prompt": "Each year, a certain number of laptops are lost or stolen and must be replaced by the company. Which of the following would describe the total cost the company spends each year on laptop replacements?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SLE"
+        },
+        {
+          "letter": "B",
+          "text": "SLA"
+        },
+        {
+          "letter": "C",
+          "text": "ALE"
+        },
+        {
+          "letter": "D",
+          "text": "ARO"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The ALE (Annual Loss Expectancy) is the total amount of the financial loss over an entire year.",
+      "incorrectExplanations": {
+        "A": "SLE (Single Loss Expectancy) describes the loss for a single incident.",
+        "B": "SLA (Service Level Agreement) is a contractual agreement that specifies a minimum service level.",
+        "D": "An ARO (Annualized Rate of Occurrence) is the number of times an event is expected to occur in a year."
+      }
+    },
+    {
+      "id": "C30",
+      "examId": "C",
+      "number": 30,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Application Security",
+      "videoUrl": "https://professormesser.link/701040105",
+      "prompt": "A network administrator is viewing a log file from a web server:\n\nhttps://www.example.com/?s=/Index/think/ app/invokefunction&function=call_user_func_ array&vars[0]=md5&vars[1][0]=__HelloThinkPHP\n\nWhich of the following would be the BEST way to prevent this attack?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Static code analyzer"
+        },
+        {
+          "letter": "B",
+          "text": "Input validation"
+        },
+        {
+          "letter": "C",
+          "text": "Allow list"
+        },
+        {
+          "letter": "D",
+          "text": "Secure cookies"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "In this example, the attacker is attempting to use a remote code execution exploit. Input validation can be used to create a very specific filter of allowed input, and a strict validation process would have prevented the web server from processing this attack information.",
+      "incorrectExplanations": {
+        "A": "A static code analyzer is useful when evaluating the security of existing source code. In this example, the input is dynamic and is initiated by the attacker.",
+        "C": "An allow list would limit user access to an application, but it would not limit the type of input from the users.",
+        "D": "Secure cookies ensure the information contained in the browser cookie is encrypted and only viewable by the end user. Secure cookies would not prevent a remote code execution attack."
+      }
+    },
+    {
+      "id": "C31",
+      "examId": "C",
+      "number": 31,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Hashing and Digital Signatures",
+      "videoUrl": "https://professormesser.link/701010406",
+      "prompt": "Sam would like to send an email to Jack and have Jack verify that Sam was the sender of the email. Which of these should Sam use to provide this verification?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Digitally sign with Sam’s private key"
+        },
+        {
+          "letter": "B",
+          "text": "Digitally sign with Sam’s public key"
+        },
+        {
+          "letter": "C",
+          "text": "Digitally sign with Jack’s private key"
+        },
+        {
+          "letter": "D",
+          "text": "Digitally sign with Jack’s public key"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The sender of a message digitally signs with their own private key to ensure integrity, authentication, and non-repudiation of the signed contents. The digital signature is validated with the sender’s public key.",
+      "incorrectExplanations": {
+        "B": "Since everyone effectively has access to all public keys, adding a digital signature with a publicly available key doesn’t provide any security features.",
+        "C": "Jack’s private key would only be available to Jack, so Sam could not possibly use Jack’s private key when performing any cryptographic functions.",
+        "D": "Since Jack's public key would be available to anyone, using Jack’s public key for a digital signature would not provide any security features."
+      }
+    },
+    {
+      "id": "C32",
+      "examId": "C",
+      "number": 32,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Security Procedures",
+      "videoUrl": "https://professormesser.link/701050103",
+      "prompt": "The contract of a long-term temporary employee is ending. Which of these would be the MOST important part of the off-boarding process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Perform an on-demand audit of the user’s privileges"
+        },
+        {
+          "letter": "B",
+          "text": "Archive the decryption keys associated with the user account"
+        },
+        {
+          "letter": "C",
+          "text": "Document the user’s outstanding tasks"
+        },
+        {
+          "letter": "D",
+          "text": "Obtain a signed copy of the Acceptable Use Policies"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Without the decryption keys, it will be impossible to access any of the user’s protected files once they leave the company. Given the other possible answers, this one is the only one that would result in unrecoverable data loss if not properly followed.",
+      "incorrectExplanations": {
+        "A": "The user’s account will be disabled once they leave the organization, so an audit of their privileges would not be very useful.",
+        "C": "Creating documentation is important, but it’s not as important as retaining the user’s data with the decryption keys.",
+        "D": "Acceptable Use Policies (AUPs) are usually signed during the on-boarding process. You won’t need an AUP if the user is no longer accessing the network."
+      }
+    },
+    {
+      "id": "C33",
+      "examId": "C",
+      "number": 33,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Digital Forensics",
+      "videoUrl": "https://professormesser.link/701040803",
+      "prompt": "A cybersecurity analyst has been asked to respond to a denial of service attack against a web server, and the analyst has collected the log files and data from the server. Which of the following would allow a future analyst to verify the data as original and unaltered?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "E-discovery"
+        },
+        {
+          "letter": "B",
+          "text": "Root cause analysis"
+        },
+        {
+          "letter": "C",
+          "text": "Legal hold"
+        },
+        {
+          "letter": "D",
+          "text": "Data hashing"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Data hashing creates a unique message digest based on stored data. If the data is tampered with, a hash taken after the change will differ from the original value. This allows the forensic engineer to identify if information has been changed. .",
+      "incorrectExplanations": {
+        "A": "E-Discovery (Electronic Discovery) describes the collection, preparation, review, interpretation, and production of electronic documents. Collecting information through e-discovery does not guarantee the integrity of the data.",
+        "B": "A root cause analysis examines the evidence and determines the reason for the breach or attack. Performing a root cause analysis can help prevent future attacks, but it would not ensure the integrity of the collected data.",
+        "C": "A legal hold is a legal technique to preserve relevant information. This legal hold will ensure the data remains accessible for any legal preparation that needs to occur prior to litigation."
+      }
+    },
+    {
+      "id": "C34",
+      "examId": "C",
+      "number": 34,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Password Attacks",
+      "videoUrl": "https://professormesser.link/701020414",
+      "prompt": "A security administrator is reviewing authentication logs. The logs show a large number of accounts with at least three failed authentication attempts during the previous week. Which of the following would BEST explain this report data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Downgrade attack"
+        },
+        {
+          "letter": "B",
+          "text": "Phishing"
+        },
+        {
+          "letter": "C",
+          "text": "Injection"
+        },
+        {
+          "letter": "D",
+          "text": "Spraying"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A spraying attack attempts to discover login credentials using a small number of authentication attempts. If the password isn't discovered in those few attempts, the brute force process stops before any account lockouts occur. An attacker could potentially perform a spraying attack across many accounts without any noticeable alerts or alarms.",
+      "incorrectExplanations": {
+        "A": "A downgrade attack takes advantage of a cryptographic weakness or vulnerability to gain access. This weakness is often due to an unpatched application or a poorly implemented cryptographic process. In this example, the attack is focused on a small number of brute force attempts and not on a cryptographic issue.",
+        "B": "Phishing is a useful attack for gathering information. Since a phishing attack often gathers valid authentication details, it's not necessary for the phishing process to also perform a brute force attack.",
+        "C": "An injection attack adds additional information to a data stream in an attempt to access systems or data which would normally not be accessible. An injection attack does not generally perform a brute force attack."
+      }
+    },
+    {
+      "id": "C35",
+      "examId": "C",
+      "number": 35,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.5 - Web Filtering",
+      "videoUrl": "https://professormesser.link/701040502",
+      "prompt": "A security administrator has been asked to block all browsing to casino gaming websites. Which of the following would be the BEST way to implement this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Tune the IPS signatures"
+        },
+        {
+          "letter": "B",
+          "text": "Block port tcp/443 on the firewall"
+        },
+        {
+          "letter": "C",
+          "text": "Configure 802.1X for web browsing"
+        },
+        {
+          "letter": "D",
+          "text": "Add a content filter rule"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Web filters contain a large database of categorized website addresses, and this allows an administrator to create rules to block browsing attempts to specific content. For example, a content filter may allow browsing to news and business sites, but block browsing attempts to gaming and shopping sites.",
+      "incorrectExplanations": {
+        "A": "An IPS (Intrusion Prevention System) can identify and block known exploits within network traffic. An IPS does not maintain a categorized list of websites, and tuning the IPS signatures would not block specific website categories.",
+        "B": "Blocking a single port would not provide filtering on a specific website category. In this example, blocking all tcp/443 traffic would effectively block all web browsing traffic to secure sites.",
+        "C": "802.1X is an authentication protocol often used with network access control. The 802.1X protocol does not provide any filtering or categorization of website traffic."
+      }
+    },
+    {
+      "id": "C36",
+      "examId": "C",
+      "number": 36,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.3 - Change Management Process",
+      "videoUrl": "https://professormesser.link/701010301",
+      "prompt": "A company is experiencing downtime and outages when application patches and updates are deployed during the week. Which of the following would help to resolve these issues?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Onboarding considerations"
+        },
+        {
+          "letter": "B",
+          "text": "Incident response policies"
+        },
+        {
+          "letter": "C",
+          "text": "Change management procedures"
+        },
+        {
+          "letter": "D",
+          "text": "Decentralized governance"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Change management defines a series of best practices for implementing changes in a complex technical environment. The goals of change management are to implement updates and changes while also maintaining the uptime and availability of critical business systems.",
+      "incorrectExplanations": {
+        "A": "The onboarding process occurs when new employees join the organization. A change to the onboarding process would not correct the outages created by patches and updates.",
+        "B": "An operating system update or application patch is not categorized as a security incident, so updating or modifying an incident response process would not have any effect on system availability.",
+        "D": "In this example, the governance of a system does not appear to be effective in managing changes, and decentralizing the governance would not commonly provide any resolution for unmanaged changes."
+      }
+    },
+    {
+      "id": "C37",
+      "examId": "C",
+      "number": 37,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Security Procedures",
+      "videoUrl": "https://professormesser.link/701050103",
+      "prompt": "A company is implementing a series of steps to follow when responding to a security event. Which of the following would provide this set of processes and procedures?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "MDM"
+        },
+        {
+          "letter": "B",
+          "text": "DLP"
+        },
+        {
+          "letter": "C",
+          "text": "Playbook"
+        },
+        {
+          "letter": "D",
+          "text": "Zero trust"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A playbook provides a conditional set of steps to follow when addressing a specific event. An organization might have separate playbooks for investigating a data breach, responding to a virus infection, or recovering from a ransomware attack.",
+      "incorrectExplanations": {
+        "A": "An MDM (Mobile Device Management) service provides configuration and control of remote devices. An MDM does not provide a checklist for handling security events.",
+        "B": "DLP (Data Loss Prevention) is a security solution for identifying and blocking the transfer of sensitive information across the network. A DLP would not provide steps to follow during a security event.",
+        "D": "Zero trust is a security philosophy which considers all devices to be untrusted. Inherent trust and trusted connections between devices are not part of a zero trust model. Zero trust does not provide checklists for security tasks."
+      }
+    },
+    {
+      "id": "C38",
+      "examId": "C",
+      "number": 38,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Backups",
+      "videoUrl": "https://professormesser.link/701030404",
+      "prompt": "A transportation company maintains a scheduling application and a database in a virtualized cloud-based environment. Which of the following would be the BEST way to backup these services?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Journaling"
+        },
+        {
+          "letter": "B",
+          "text": "Snapshot"
+        },
+        {
+          "letter": "C",
+          "text": "RTOS"
+        },
+        {
+          "letter": "D",
+          "text": "Containerization"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Virtual machines (VMs) have a snapshot feature to capture both a full backup of the virtual system and incremental changes that occur over time. It’s common to take a snapshot of a VM for backup purposes or before making any significant changes to the VM. If the changes need to be rolled back, a previous snapshot can be selected and instantly applied to the VM.",
+      "incorrectExplanations": {
+        "A": "Journaling protects the integrity of a file system or database by writing information to a journal before making any changes to the primary data source. This allows the system to recover from a potential fault and prevent file corruption.",
+        "C": "An RTOS (Real-Time Operating System) has a deterministic processing schedule and is often associated with time-sensitive applications. An RTOS is not a backup mechanism.",
+        "D": "Containerization describes an application deployment strategy where a single file or container includes everything required to run an application. Containerization itself is not a backup mechanism."
+      }
+    },
+    {
+      "id": "C39",
+      "examId": "C",
+      "number": 39,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Access Controls",
+      "videoUrl": "https://professormesser.link/701040602",
+      "prompt": "In an environment using discretionary access controls, which of these would control the rights and permissions associated with a file or directory?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Administrator"
+        },
+        {
+          "letter": "B",
+          "text": "Owner"
+        },
+        {
+          "letter": "C",
+          "text": "Group"
+        },
+        {
+          "letter": "D",
+          "text": "System"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "The owner of an object controls access in a discretionary access control model. The object and type of access is at the discretion of the owner, and they can determine who can access the file and the type of access they would have.",
+      "incorrectExplanations": {
+        "A": "Administrators generally label objects when using mandatory access control, but they are not involved with discretionary access control.",
+        "C": "Assigning rights and permissions to a group and then assigning users to the group are common when using role-based access control.",
+        "D": "The system does not determine individual user rights and permissions when using discretionary access control."
+      }
+    },
+    {
+      "id": "C40",
+      "examId": "C",
+      "number": 40,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - States of Data",
+      "videoUrl": "https://professormesser.link/701030302",
+      "prompt": "A security administrator has installed a network-based DLP solution to determine if file transfers contain PII. Which of the following describes the data during the file transfer?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "In-use"
+        },
+        {
+          "letter": "B",
+          "text": "In-transit"
+        },
+        {
+          "letter": "C",
+          "text": "Highly available"
+        },
+        {
+          "letter": "D",
+          "text": "At-rest"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Data in-transit describes information actively moving across the network. As the information passes through switches and routers, it is considered to be in-transit.",
+      "incorrectExplanations": {
+        "A": "Data in-use is in the memory of a system and is accessible to an application.",
+        "C": "High availability (HA) is usually associated with redundancy or fault- tolerance. Data moving through the network would not be considered highly available.",
+        "D": "Data at-rest resides on a storage device."
+      }
+    },
+    {
+      "id": "C41",
+      "examId": "C",
+      "number": 41,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.3 - Agreement Types",
+      "videoUrl": "https://professormesser.link/701050302",
+      "prompt": "A medical imaging company would like to connect all remote locations together with high speed network links. The network connections must maintain high throughput rates and must always be available during working hours. In which of the following should these requirements be enforced with the network provider?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Service level agreement"
+        },
+        {
+          "letter": "B",
+          "text": "Memorandum of understanding"
+        },
+        {
+          "letter": "C",
+          "text": "Non-disclosure agreement"
+        },
+        {
+          "letter": "D",
+          "text": "Acceptable use policy"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A service level agreement (SLA) is used to contractually define the minimum terms for services. In this example, the medical imaging company would require an SLA from the network provider for the necessary throughput and uptime metrics.",
+      "incorrectExplanations": {
+        "B": "A memorandum of understanding (MOU) is an informal letter of intent. The MOU is not a signed contract, and there are no contractual obligations associated with the content of an MOU.",
+        "C": "A non-disclosure agreement (NDA) is used between entities to prevent the use and dissemination of confidential information.",
+        "D": "An acceptable use policy (AUP) commonly details the rules of behavior for employees using an organization’s network and computing resources."
+      }
+    },
+    {
+      "id": "C42",
+      "examId": "C",
+      "number": 42,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - User Training",
+      "videoUrl": "https://professormesser.link/701050602",
+      "prompt": "A company is implementing a security awareness program for their user community. Which of the following should be included for additional user guidance and training?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Daily firewall exception reporting"
+        },
+        {
+          "letter": "B",
+          "text": "Information on proper password management"
+        },
+        {
+          "letter": "C",
+          "text": "Periodic vulnerability scanning of external services"
+        },
+        {
+          "letter": "D",
+          "text": "Adjustments to annualized loss expectancy"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "User awareness programs focus on security fundamentals that everyone in the organization can use during their normal work day. Protecting and managing passwords is an important security consideration for all users in the company.",
+      "incorrectExplanations": {
+        "A": "Daily security reports can provide important insight into the organization's security posture, but it doesn't provide security guidance for the user community.",
+        "C": "Periodic audits and security scans can provide validation and identify potential issues, but the vulnerability scan results don't provide any help to the user community with their ongoing security responsibilities.",
+        "D": "Annualized loss expectancy estimates can be important for budgeting and security planning, but those expenses aren't related to user community guidance and training."
+      }
+    },
+    {
+      "id": "C43",
+      "examId": "C",
+      "number": 43,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - Security Awareness",
+      "videoUrl": "https://professormesser.link/701050601",
+      "prompt": "A security administrator is preparing a phishing email as part of a periodic employee security awareness campaign. The email is spoofed to appear as an unknown third-party and asks employees to immediately click a link or their state licensing will be revoked. Which of the following should be the expected response from the users?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Delete the message"
+        },
+        {
+          "letter": "B",
+          "text": "Click the link and make a note of the URL"
+        },
+        {
+          "letter": "C",
+          "text": "Forward the message to others in the department"
+        },
+        {
+          "letter": "D",
+          "text": "Report the suspicious link to the help desk"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The users should be trained to report anything suspicious, and unusual links in an email message would certainly be an important security concern.",
+      "incorrectExplanations": {
+        "A": "Deleting the email would avoid any interaction with the malicious link, but it wouldn't provide any additional security for others in the organization. The contents of the email might also provide important information for removing similar messages and blocking future emails.",
+        "B": "The links inside of email messages are inherently insecure, and a best practice is to never click unknown or unexpected links or attachments inside of email messages.",
+        "C": "Forwarding a message with potentially malicious links would be a significant security concern, and it would be more secure to forward a copy to the IT security team."
+      }
+    },
+    {
+      "id": "C44",
+      "examId": "C",
+      "number": 44,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Certificates",
+      "videoUrl": "https://professormesser.link/701010408",
+      "prompt": "A security administrator would like to minimize the number of certificate status checks made by web site clients to the certificate authority. Which of the following would be the BEST option for this requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "OCSP stapling"
+        },
+        {
+          "letter": "B",
+          "text": "Self-signed certificates"
+        },
+        {
+          "letter": "C",
+          "text": "CRL"
+        },
+        {
+          "letter": "D",
+          "text": "Wildcards"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "OCSP (Online Certificate Status Protocol) stapling allows the certificate holder verify their own certificate status. The OCSP status is commonly “stapled” into the SSL/TLS handshake process. Instead of contacting the certificate authority to verify the certificate, the verification is included with the initial network connection to the server.",
+      "incorrectExplanations": {
+        "B": "Self-signed certificates could be created for internal company use, but this would not change the process for validating the status of a certificate.",
+        "C": "A CRL (Certificate Revocation List) is a list of revoked certificates maintained by the certificate authority. To view the CRL, an end-user client would directly access the CA.",
+        "D": "Wildcards are added to certificates for use across multiple devices. Wildcards would not decrease the number of certificate status checks for a particular service."
+      }
+    },
+    {
+      "id": "C45",
+      "examId": "C",
+      "number": 45,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.1 - Security Controls",
+      "videoUrl": "https://professormesser.link/701010101",
+      "prompt": "A company is concerned their EDR solution will not be able to stop more advanced ransomware variants. Technicians have created a backup and restore utility to get most systems up and running less than an hour after an attack. What type of security control is associated with this restore process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Directive"
+        },
+        {
+          "letter": "B",
+          "text": "Compensating"
+        },
+        {
+          "letter": "C",
+          "text": "Preventive"
+        },
+        {
+          "letter": "D",
+          "text": "Detective"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Instead of preventing an attack, a compensating control is used to restore systems using other means. A streamlined backup and restore process compensates for the limited security features of the EDR (Endpoint Detection and Response) software.",
+      "incorrectExplanations": {
+        "A": "Directive controls define policies and processes, but directive controls won't provide a method for recovering from a ransomware infection.",
+        "C": "A preventive control will block access. The EDR software on a workstation is an example of a preventive control.",
+        "D": "A detective control may not be able to block an attack, but it can identify and alert if an attack is underway."
+      }
+    },
+    {
+      "id": "C46",
+      "examId": "C",
+      "number": 46,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.3 - Change Management Process",
+      "videoUrl": "https://professormesser.link/701010301",
+      "prompt": "To upgrade an internal application, the development team provides the operations team with instructions for backing up, patching the application, and reverting the patch if needed. The operations team schedules a date for the upgrade, informs the business divisions, and tests the upgrade process after completion. Which of the following describes this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Code signing"
+        },
+        {
+          "letter": "B",
+          "text": "Continuity planning"
+        },
+        {
+          "letter": "C",
+          "text": "Usage auditing"
+        },
+        {
+          "letter": "D",
+          "text": "Change management"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Change management is the process for making any type of change, such as a software upgrade, a hardware replacement, or any other type of modification to the existing environment. Having a formal change management process minimizes the risk of a change and makes everyone aware of the changes as they occur.",
+      "incorrectExplanations": {
+        "A": "Application developers often digitally sign their software to ensure no modifications are made before the software is installed. The code signing process does not provide any guidance for an organization's internal processes associated with installing updated software.",
+        "B": "Continuity planning focuses on keeping the business running when a disruption occurs. Disaster recovery planning is a type of continuity plan.",
+        "C": "Usage auditing determines how resources are used. For example, a system administrator may perform a usage audit to determine which resources are used with a particular application or service."
+      }
+    },
+    {
+      "id": "C47",
+      "examId": "C",
+      "number": 47,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Identity and Access Management",
+      "videoUrl": "https://professormesser.link/701040601",
+      "prompt": "A company is implementing a public file-storage and cloud-based sharing service, and would like users to authenticate with an existing account on a trusted third-party web site. Which of the following should the company implement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SSO"
+        },
+        {
+          "letter": "B",
+          "text": "Federation"
+        },
+        {
+          "letter": "C",
+          "text": "Least privilege"
+        },
+        {
+          "letter": "D",
+          "text": "Discretionary access controls"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Federation provides authentication and authorization between two entities using a separate trusted authentication platform. For example, a web site could allow authentication using an existing account on a third-party social media site.",
+      "incorrectExplanations": {
+        "A": "SSO (Single Sign-On) does not inherently require authentication to be processed by a third-party. SSO allows a user to authenticate one time to gain access to all assigned resources. No additional authentication is required after the initial SSO login process is complete.",
+        "C": "Least privilege ensures users only receive the permissions necessary to perform their assigned functions. Least privilege is not used to authenticate users to a third-party site.",
+        "D": "Discretionary access controls are used by a data owner to allow or prevent access to the data. Discretionary access controls are not used to authenticate users to a third-party database."
+      }
+    },
+    {
+      "id": "C48",
+      "examId": "C",
+      "number": 48,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Other Malware Types",
+      "videoUrl": "https://professormesser.link/701020404",
+      "prompt": "A system administrator is viewing this output from a file integrity monitoring report:\n\nWhich of the following malware types is the MOST likely cause of this output?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ransomware"
+        },
+        {
+          "letter": "B",
+          "text": "Logic bomb"
+        },
+        {
+          "letter": "C",
+          "text": "Rootkit"
+        },
+        {
+          "letter": "D",
+          "text": "Keylogger"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A rootkit modifies operating system files to become part of the core OS. The kernel, user, and networking libraries in Windows are core operating system files.",
+      "incorrectExplanations": {
+        "A": "Ransomware commonly presents itself as a warning message on the user's screen, and most aspects of the operating system would be disabled. Ransomware also encrypts user documents and would not easily be repaired by replacing system files.",
+        "B": "A logic bomb waits for a predefined event to begin operation. Logic bombs do not commonly modify core operating system files.",
+        "D": "A keylogger does not commonly embed itself in core operating system files. Keyloggers often run as an independent process and compile logs and keystrokes to send across the network to the attacker."
+      },
+      "exhibit": "15:43:01 - Repairing corrupted file C:\\Windows\\System32\\kernel32.dll\n15:43:03 - Repairing corrupted file C:\\Windows\\System32\\netapi32.dll\n15:43:07 - Repairing corrupted file C:\\Windows\\System32\\user32.dll\n15:43:43 - Repair complete"
+    },
+    {
+      "id": "C49",
+      "examId": "C",
+      "number": 49,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Application Attacks",
+      "videoUrl": "https://professormesser.link/701020412",
+      "prompt": "What type of vulnerability would be associated with this log information? GET http://example.com/show.asp?view=../../Windows/ system.ini HTTP/1.1",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Buffer overflow"
+        },
+        {
+          "letter": "B",
+          "text": "Directory traversal"
+        },
+        {
+          "letter": "C",
+          "text": "DoS"
+        },
+        {
+          "letter": "D",
+          "text": "Cross-site scripting"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Directory traversal attempts to read or access files outside the scope of the web server's file directory. The pair of dots in a file path (..) refers to the parent directory, so this example is attempt to move back two parent directories before proceeding into the /Windows directory. In a properly configured web server, this traversal should not be possible.",
+      "incorrectExplanations": {
+        "A": "A buffer overflow would attempt to store information into an area of memory that overflows the boundary of the buffer. The information in the log does not show any overflow attempt.",
+        "C": "A DoS (Denial of Service) is designed to make a system or service unavailable. Although running any unknown command can be unpredictable, it would be unusual for these commands to cause any downtime.",
+        "D": "A cross-site scripting attack would normally include a script referencing another site trusted by the browser. In this example, the commands appear to be related to the existing URL and not a third-party site."
+      }
+    },
+    {
+      "id": "C50",
+      "examId": "C",
+      "number": 50,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.3 - Protecting Data",
+      "videoUrl": "https://professormesser.link/701030303",
+      "prompt": "A developer has created an application to store password information in a database. Which of the following BEST describes a way of protecting these credentials by adding random data to the password?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Hashing"
+        },
+        {
+          "letter": "B",
+          "text": "Data masking"
+        },
+        {
+          "letter": "C",
+          "text": "Salting"
+        },
+        {
+          "letter": "D",
+          "text": "Asymmetric encryption"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Passwords are often stored as hashes, but the hashes themselves are often subject to brute force or rainbow table attacks. It’s common to add some additional random data (a salt) to a password before the hashing process. This ensures that each password is truly random when stored, and it makes it more difficult for an attacker to discover all of the stored passwords.",
+      "incorrectExplanations": {
+        "A": "Hashing is a one-way cryptographic function which takes an input, such as a password, and creates a fixed size string of random information. The process of adding additional information to the original data before the hashing process is called salting.",
+        "B": "Data masking hides data from human eyes. For example, instead of showing a credit card number, the data mask will show asterisks in all but the last four digits.",
+        "D": "Asymmetric encryption is an encryption method which uses one key for encryption and a different key for decryption. Asymmetric encryption does not add additional random information to a hash."
+      }
+    },
+    {
+      "id": "C51",
+      "examId": "C",
+      "number": 51,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.7 - Scripting and Automation",
+      "videoUrl": "https://professormesser.link/701040701",
+      "prompt": "Which of the following processes provides ongoing building and testing of newly written code?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Continuous integration"
+        },
+        {
+          "letter": "B",
+          "text": "Continuity of operations"
+        },
+        {
+          "letter": "C",
+          "text": "Version control"
+        },
+        {
+          "letter": "D",
+          "text": "Race condition"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "With continuous integration, code can be constantly written and merged into the central repository many times each day.",
+      "incorrectExplanations": {
+        "B": "Continuity of operations is used during disaster recovery or incident recovery. This process provides options for keeping the business processes available during or after the incident.",
+        "C": "Version control is used to track changes to a file or configuration information over time. This allows changes to be applied and, if necessary, easily reverted to a previous version.",
+        "D": "A race condition is caused when two related processes occur simultaneously without knowledge of each other. A race condition is not related the process of building or testing code."
+      }
+    },
+    {
+      "id": "C52",
+      "examId": "C",
+      "number": 52,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Cloud Infrastructures",
+      "videoUrl": "https://professormesser.link/701030101",
+      "prompt": "Which of the following BEST describes a responsibility matrix?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "A visual summary of cloud provider accountability"
+        },
+        {
+          "letter": "B",
+          "text": "Identification of tasks at each step of a project plan"
+        },
+        {
+          "letter": "C",
+          "text": "A list of cybersecurity requirements based on the identified risks"
+        },
+        {
+          "letter": "D",
+          "text": "Ongoing group discussions regarding cybersecurity"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A cloud provider commonly creates a responsibility matrix to document the service coverage between the cloud provider and the customer. For example, a cloud responsibility matrix may show the cloud provider responsible for network controls and the customer responsible for all stored data.",
+      "incorrectExplanations": {
+        "B": "A project plan will include many tasks, and the list of tasks is often shown as part of the overall project plan or in a summarized chart.",
+        "C": "Risk assessment provides a security administrator with the information needed to build proper security controls for the documented risks.",
+        "D": "Risk assessment can involve constant monitoring and analysis of current trends, risks, and response options. This information can be gathered from group discussions, expert presentations, and security conferences and programs."
+      }
+    },
+    {
+      "id": "C53",
+      "examId": "C",
+      "number": 53,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Identity and Access Management",
+      "videoUrl": "https://professormesser.link/701040601",
+      "prompt": "A security administrator is implementing an authentication system for the company. Which of the following would be the best choice for validating login credentials for all usernames and passwords in the authentication system?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CA"
+        },
+        {
+          "letter": "B",
+          "text": "SIEM"
+        },
+        {
+          "letter": "C",
+          "text": "LDAP"
+        },
+        {
+          "letter": "D",
+          "text": "WAF"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "LDAP (Lightweight Directory Access Protocol) is a common standard for authentication. LDAP is an open standard and is available across many different operating systems and devices.",
+      "incorrectExplanations": {
+        "A": "A CA (Certificate Authority) is a trusted service for certificate creation and management. The CA itself is not responsible for validating login credentials.",
+        "B": "A SIEM (Security and Information Management) service consolidates log files from diverse systems and can create reports based on the correlation of this data. A SIEM is not part of the authentication process.",
+        "D": "A WAF (Web Application Firewall) is used to protect a web-based application from exploits and other attacks. A WAF is not used to validate login credentials."
+      }
+    },
+    {
+      "id": "C54",
+      "examId": "C",
+      "number": 54,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.9 - Log Data",
+      "videoUrl": "https://professormesser.link/701040901",
+      "prompt": "A technician is reviewing this information from an IPS log:\n\nWhich of the following can be associated with this log information? (Select TWO)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "The attacker sent a non-authenticated BGP packet to trigger the IPS"
+        },
+        {
+          "letter": "B",
+          "text": "The source of the attack is 192.168.11.1"
+        },
+        {
+          "letter": "C",
+          "text": "The event was logged but no packets were dropped"
+        },
+        {
+          "letter": "D",
+          "text": "The source of the attack is 10.1.111.7"
+        },
+        {
+          "letter": "E",
+          "text": "The attacker sent an unusual HTTP packet to trigger the IPS"
+        }
+      ],
+      "selectCount": 2,
+      "correctAnswers": [
+        "D",
+        "E"
+      ],
+      "correctExplanation": "The second line of the IPS log shows the type of alert, and this record indicates a suspicious HTTP packet was sent. The last line of the IPS log shows the protocol, destination, and source IP address information. The source IP address is 10.1.111.7.",
+      "incorrectExplanations": {
+        "A": "The alert for this IPS log does not indicate any non-authenticated packets or BGP packets.",
+        "B": "The last line of the log identifies the protocol and IP addresses. The “src” address is the source of the packet and is identified as 10.1.111.7.",
+        "C": "The first line of the log shows the name of the IPS which identified the issue, the date and time, and disposition. In this log entry, the packet was rejected from IP address 10.1.111.7."
+      },
+      "exhibit": "MAIN_IPS: 22June2023 09:02:50 reject 10.1.111.7\nAlert: HTTP Suspicious Webdav OPTIONS Method Request; Host: Server\nSeverity: medium; Performance Impact:3;\nCategory: info-leak; Packet capture; disable\nProto:tcp; dst:192.168.11.1; src:10.1.111.7"
+    },
+    {
+      "id": "C55",
+      "examId": "C",
+      "number": 55,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.5 - Penetration Tests",
+      "videoUrl": "https://professormesser.link/701050502",
+      "prompt": "A company has contracted with a third-party to provide penetration testing services. The service includes a port scan of each externally-facing device. This is an example of:",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Initial exploitation"
+        },
+        {
+          "letter": "B",
+          "text": "Privilege escalation"
+        },
+        {
+          "letter": "C",
+          "text": "Known environment"
+        },
+        {
+          "letter": "D",
+          "text": "Active reconnaissance"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Active reconnaissance sends traffic across the network, and this traffic can be viewed and logged. Performing a port scan will send network traffic to a server, and most port scan attempts can be identified and logged by an IPS (Intrusion Prevention System).",
+      "incorrectExplanations": {
+        "A": "An exploit attempt is common when performing a penetration test, but a port scan is not exploiting any vulnerabilities.",
+        "B": "If a penetration test is able to exploit a system and obtain a higher level of rights and permissions, then the test is successful at escalating the access privileges. A port scan does not gain access to a system, and it will not provide any privilege escalation.",
+        "C": "A known environment fully documents the network and systems within the scope of a penetration test. In this example, there's no mention of testing environment documentation provided to the penetration testers."
+      }
+    },
+    {
+      "id": "C56",
+      "examId": "C",
+      "number": 56,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.2 - Common Threat Vectors",
+      "videoUrl": "https://professormesser.link/701020201",
+      "prompt": "An access point in a corporate headquarters office has the following configuration: IP address: 10.1.10.1 Subnet mask: 255.255.255.0 DHCPv4 Server: Enabled SSID: Wireless Wireless Mode: 802.11n Security Mode: WEP-PSK Frequency band: 2.4 GHz Software revision: 2.1 MAC Address: 60:3D:26:71:FF:AA IPv4 Firewall: Enabled\n\nWhich of the following would apply to this configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Invalid frequency band"
+        },
+        {
+          "letter": "B",
+          "text": "Weak encryption"
+        },
+        {
+          "letter": "C",
+          "text": "Incorrect IP address and subnet mask"
+        },
+        {
+          "letter": "D",
+          "text": "Invalid software version"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A common issue is weak or outdated security configurations. Older encryptions such as DES and WEP should be updated to use newer and stronger encryption technologies.",
+      "incorrectExplanations": {
+        "A": "The 2.4 GHz frequency band is a valid frequency range for 802.11n networks.",
+        "C": "None of the listed configuration settings show any issues with the IP address or subnet mask.",
+        "D": "The software version of the access point does not have any configuration options and would not be considered invalid."
+      }
+    },
+    {
+      "id": "C57",
+      "examId": "C",
+      "number": 57,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Replay Attacks",
+      "videoUrl": "https://professormesser.link/701020410",
+      "prompt": "An attacker has gained access to an application through the use of packet captures. Which of the following would be MOST likely used by the attacker?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Overflow"
+        },
+        {
+          "letter": "B",
+          "text": "Forgery"
+        },
+        {
+          "letter": "C",
+          "text": "Replay"
+        },
+        {
+          "letter": "D",
+          "text": "Injection"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A replay attack uses previously transmitted information to gain access to an application or service. This information is commonly captured in network packets and replayed to the service.",
+      "incorrectExplanations": {
+        "A": "A buffer overflow attack attempts to store a large number into a smaller sized memory space. This can sometimes improperly change the value of memory areas that are outside of the smaller space.",
+        "B": "A cross-site request forgery commonly uses malicious links to take advantage of the trust a site might have for a user's browser. Packet captures are not necessary to perform a forgery attack.",
+        "D": "The unwanted injection of data into a database, library, or any other data flow is an injection attack. The information contained in a packet capture is not commonly used during an injection attack."
+      }
+    },
+    {
+      "id": "C58",
+      "examId": "C",
+      "number": 58,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Denial of Service",
+      "videoUrl": "https://professormesser.link/701020406",
+      "prompt": "A company is receiving complaints of slowness and disconnections to their Internet-facing web server. A network administrator monitors the Internet link and finds excessive bandwidth utilization from thousands of different IP addresses. Which of the following would be the MOST likely reason for these performance issues?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DDoS"
+        },
+        {
+          "letter": "B",
+          "text": "DNS spoofing"
+        },
+        {
+          "letter": "C",
+          "text": "RFID cloning"
+        },
+        {
+          "letter": "D",
+          "text": "Wireless jamming"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A DDoS (Distributed Denial of Service) is the failure of a service caused by many different remote devices. In this example, the DDoS is related to a bandwidth utilization exhaustion caused by excessive server requests.",
+      "incorrectExplanations": {
+        "B": "DNS (Domain Name System) spoofing modifies DNS information on a DNS server or a client to direct users to an unauthorized site. DNS spoofing would not be the cause for these performance issues.",
+        "C": "RFID (Radio Frequency Identification) cloning is used to duplicate an existing RFID device. These devices are not commonly associated with network communication to a public web server.",
+        "D": "Wireless jamming disrupts wireless networks and prevents any type of communication. The communication issues to a public web server would not be associated with wireless networking."
+      }
+    },
+    {
+      "id": "C59",
+      "examId": "C",
+      "number": 59,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.3 - Agreement Types",
+      "videoUrl": "https://professormesser.link/701050302",
+      "prompt": "A company has created an itemized list of tasks to be completed by a third-party service provider. After the services are complete, this document will be used to validate the completion of the services. Which of the following would describe this agreement type?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SLA"
+        },
+        {
+          "letter": "B",
+          "text": "SOW"
+        },
+        {
+          "letter": "C",
+          "text": "NDA"
+        },
+        {
+          "letter": "D",
+          "text": "BPA"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A SOW (Statement of Work) is a detailed list of tasks, items, or processes to be completed by a third-party. The SOW lists the job scope, location, deliverables, and any other specifics associated with the agreement. The SOW is also used as a checklist to verify the job was completed properly by the service provider.",
+      "incorrectExplanations": {
+        "A": "An SLA (Service Level Agreement) sets the minimum terms of service between a customer and a service provider. This agreement often contains terms for expected uptime, response time requirements, and other minimum service levels required by the customer.",
+        "C": "An NDA (Non-Disclosure Agreement) is a confidentiality agreement between parties. The agreement is designed to protect information such as trade secrets, business activities, or anything else included in the NDA. An NDA does not generally contain an itemized list of service requests.",
+        "D": "A BPA (Business Partners Agreement) is used between entities going into business together. A list of itemized service requests would not be part of a BPA."
+      }
+    },
+    {
+      "id": "C60",
+      "examId": "C",
+      "number": 60,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Secure Communication",
+      "videoUrl": "https://professormesser.link/701030207",
+      "prompt": "A company is deploying a series of internal applications to different cloud providers. Which of the following connection types should be deployed for this configuration?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Air-gapped"
+        },
+        {
+          "letter": "B",
+          "text": "802.1X"
+        },
+        {
+          "letter": "C",
+          "text": "Site-to-site IPsec VPN"
+        },
+        {
+          "letter": "D",
+          "text": "Jump server"
+        },
+        {
+          "letter": "E",
+          "text": "SD-WAN"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "E"
+      ],
+      "correctExplanation": "An SD-WAN (Software Defined Networking in a Wide Area Network) network allows users to efficiently communicate directly to cloud-based applications.",
+      "incorrectExplanations": {
+        "A": "An air-gapped network would be physically isolated from other networks. In this question, connectivity is required between the users and the various cloud providers.",
+        "B": "802.1X is a standard for port-based network access control and would most likely be used when a user first connects to the network and before a user would connect to the Internet.",
+        "C": "Although it's physically possible to connect every site to every other site (or to cloud providers), it's difficult to scale this design to larger environments. This connectivity also becomes difficult to manage as applications move from one cloud provider site to another.",
+        "D": "A jump server is often used to allow external access to internal devices, commonly for maintenance or administrative tasks. A jump server is not a router and does not forward traffic between users and cloud-based applications."
+      }
+    },
+    {
+      "id": "C61",
+      "examId": "C",
+      "number": 61,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Zero Trust",
+      "videoUrl": "https://professormesser.link/701010205",
+      "prompt": "A company is updating components within the control plane of their zero-trust implementation. Which of the following would be part of this update?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Policy engine"
+        },
+        {
+          "letter": "B",
+          "text": "Subjects"
+        },
+        {
+          "letter": "C",
+          "text": "Policy enforcement point"
+        },
+        {
+          "letter": "D",
+          "text": "Zone configurations"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The policy engine is located in the control plane and evaluates each access decision based on security policy and other information sources. The policy engine determines if access should be granted, denied, or revoked.",
+      "incorrectExplanations": {
+        "B": "Subjects use the zero-trust data plane, and are often end-users, applications, or other non-human entities.",
+        "C": "A policy enforcement point resides in the data plane and is the gatekeeper for allowing, monitoring, and terminating connections.",
+        "D": "Zero-trust uses security zones to easily apply access policies, and these zones operate in the data plane."
+      }
+    },
+    {
+      "id": "C62",
+      "examId": "C",
+      "number": 62,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - Denial of Service",
+      "videoUrl": "https://professormesser.link/701020406",
+      "prompt": "Which of the following malware types would cause a workstation to participate in a DDoS?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bot"
+        },
+        {
+          "letter": "B",
+          "text": "Logic bomb"
+        },
+        {
+          "letter": "C",
+          "text": "Ransomware"
+        },
+        {
+          "letter": "D",
+          "text": "Keylogger"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A bot (robot) is malware that installs itself on a system and then waits for instructions. It’s common for botnets to use thousands of bots to perform DDoS (Distributed Denial of Service) attacks.",
+      "incorrectExplanations": {
+        "B": "A logic bomb waits for a predefined event to occur. The scope of devices infected with a logic bomb are relatively small and localized as compared to a botnet.",
+        "C": "Ransomware locks a system and prevents it from operating. The locked device does not commonly participate in a DDoS.",
+        "D": "A keylogger will silently capture keystrokes and transmit an archive of those keystrokes to a third-party. A keylogger does not commonly participate in a DDoS."
+      }
+    },
+    {
+      "id": "C63",
+      "examId": "C",
+      "number": 63,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Digital Forensics",
+      "videoUrl": "https://professormesser.link/701040803",
+      "prompt": "Which of these are used to force the preservation of data for later use in court?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Chain of custody"
+        },
+        {
+          "letter": "B",
+          "text": "Data loss prevention"
+        },
+        {
+          "letter": "C",
+          "text": "Legal hold"
+        },
+        {
+          "letter": "D",
+          "text": "E-discovery"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A legal hold is a legal technique to preserve relevant information. This process will ensure the data remains accessible for any legal preparation prior to litigation.",
+      "incorrectExplanations": {
+        "A": "Chain of custody ensures the integrity of evidence is maintained. The contents of the evidence are documented, and each person who contacts the evidence is required to document their activity.",
+        "B": "Data loss prevention (DLP) is a technique for identifying sensitive information transmitted across the network, such as Social Security numbers, credit card numbers, and other PII (Personally Identifiable Information). DLP is not a legal technique.",
+        "D": "E-discovery describes the process of identifying and collecting electronic documents and media. The e-discovery process itself does not force the preservation of data."
+      }
+    },
+    {
+      "id": "C64",
+      "examId": "C",
+      "number": 64,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Physical Security",
+      "videoUrl": "https://professormesser.link/701010206",
+      "prompt": "A company would like to automatically monitor and report on any movement occurring in an open field at the data center. Which of the following would be the BEST choice for this task?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Bollard"
+        },
+        {
+          "letter": "B",
+          "text": "Microwave sensor"
+        },
+        {
+          "letter": "C",
+          "text": "Access control vestibule"
+        },
+        {
+          "letter": "D",
+          "text": "Fencing"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Microwave sensors can detect movement across large areas such as open fields.",
+      "incorrectExplanations": {
+        "A": "A bollard is a barricade used to prevent access. Bollards often allow people to pass through a specific access point, but limit access for cars and other vehicles.",
+        "C": "An access control vestibule is a room designed to manage the flow of people through the area. It's common to see access control vestibules used as an entry point to a data center or secure facility.",
+        "D": "Fencing can create a perimeter to prevent access to a large open field, but it wouldn't detect or alert on any type of movement."
+      }
+    },
+    {
+      "id": "C65",
+      "examId": "C",
+      "number": 65,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.4 - Capacity Planning",
+      "videoUrl": "https://professormesser.link/701030402",
+      "prompt": "A company is releasing a new product, and part of the release includes the installation of load balancers to the public web site. Which of the following would best describe this process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Platform diversity"
+        },
+        {
+          "letter": "B",
+          "text": "Capacity planning"
+        },
+        {
+          "letter": "C",
+          "text": "Multi-cloud systems"
+        },
+        {
+          "letter": "D",
+          "text": "Permission restrictions"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "Capacity planning describes the process of matching the supply of a resource to the demand. In this example, the company is planning for an increased interest in their products and are increasing the overall capacity of their web server resources.",
+      "incorrectExplanations": {
+        "A": "Platform diversity describes the use of different platforms to provide a similar service. For example, a company may decide to use both Linux and Windows platforms for their web services. In this question, the platform used by the web services is not mentioned.",
+        "C": "Multi-cloud systems will use more than a single cloud provider to provide a service. In this question, there were no specific references to cloud providers.",
+        "D": "Permission restrictions would limit access to data or resources, and the addition of multiple identical servers would not indicate a change to the existing permissions."
+      }
+    },
+    {
+      "id": "C66",
+      "examId": "C",
+      "number": 66,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Non-repudiation",
+      "videoUrl": "https://professormesser.link/701010202",
+      "prompt": "A system administrator would like to prove an email message was sent by a specific person. Which of the following describes the verification of this message source?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Non-repudiation"
+        },
+        {
+          "letter": "B",
+          "text": "Key escrow"
+        },
+        {
+          "letter": "C",
+          "text": "Asymmetric encryption"
+        },
+        {
+          "letter": "D",
+          "text": "Steganography"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Non-repudiation is used to verify the source of data or a message. Digital signatures are commonly used for non-repudiation.",
+      "incorrectExplanations": {
+        "B": "Key escrow describes a third-party responsible for holding or managing keys or certificates. Key escrow does not provide verification of a data source.",
+        "C": "Asymmetric encryption describes data encryption using one key and the decryption of this data with a different key. The use of asymmetric encryption by itself does not provide proof of origin.",
+        "D": "Steganography describes hiding one type of data within another media type. For example, hiding encrypted data within an image is a form of steganography. Steganography does not provide proof of origin."
+      }
+    },
+    {
+      "id": "C67",
+      "examId": "C",
+      "number": 67,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - Security Awareness",
+      "videoUrl": "https://professormesser.link/701050601",
+      "prompt": "A security administrator has created a policy to alert if a user modifies the hosts file on their system. Which of the following behaviors does this policy address?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Unexpected"
+        },
+        {
+          "letter": "B",
+          "text": "Self-assessment"
+        },
+        {
+          "letter": "C",
+          "text": "Unintentional"
+        },
+        {
+          "letter": "D",
+          "text": "Risky"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Making a change to the hosts file can be a security concern, and many systems will prevent this change without elevated permissions. Modifying the hosts file would be categorized as risky behavior.",
+      "incorrectExplanations": {
+        "A": "Editing a hosts file is a specific task with an intentional result. The user modification of the hosts file would not generally be considered an unexpected event.",
+        "B": "A self-assessment is often used in internal audits to informally gather information about potential security risks. A self-assessment is not part of a user's intentional file edits.",
+        "C": "A user editing a file is an active process and is often associated with performing a specific configuration change or task."
+      }
+    },
+    {
+      "id": "C68",
+      "examId": "C",
+      "number": 68,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Mitigation Techniques",
+      "videoUrl": "https://professormesser.link/701020502",
+      "prompt": "A company has identified a web server data breach resulting in the theft of financial records from 150 million customers. A security update to the company’s web server software was available for two months prior to the breach. Which of the following would have prevented this breach from occurring?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Patch management"
+        },
+        {
+          "letter": "B",
+          "text": "Full disk encryption"
+        },
+        {
+          "letter": "C",
+          "text": "Disabling unnecessary services"
+        },
+        {
+          "letter": "D",
+          "text": "Application allow lists"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "This question describes an actual breach which occurred in 2017 to web servers at a large credit bureau. This breach resulted in the release of almost 150 million customer names, Social Security numbers, addresses, and birth dates. A web server vulnerability announced in March of 2017 was left unpatched, and attackers exploited the vulnerability two months later. The attackers were in the credit bureau network for 76 days before they were discovered. A formal patch management process would have clearly identified this vulnerability and would have given the credit bureau the opportunity to mitigate or patch the vulnerability well before it would have been exploited.",
+      "incorrectExplanations": {
+        "B": "Full disk encryption (FDE) would prevent unauthenticated access to the data, but the web server would be an authorized user and would have normal access to the areas of the operating system necessary for normal operation. Enabling FDE would not provide any additional security against a data breach.",
+        "C": "It’s always a good best practice to disable unnecessary services, but this breach attacked a very necessary web service.",
+        "D": "Application allow lists would prevent unauthorized applications from running, but it would not prevent an attack to the web service application."
+      }
+    },
+    {
+      "id": "C69",
+      "examId": "C",
+      "number": 69,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.1 - Security Standards",
+      "videoUrl": "https://professormesser.link/701050102",
+      "prompt": "During the onboarding process, the IT department requires a list of software applications associated with the new employee's job functions. Which of the following would describe the use of this information?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Access control configuration"
+        },
+        {
+          "letter": "B",
+          "text": "Encryption settings"
+        },
+        {
+          "letter": "C",
+          "text": "Physical security requirements"
+        },
+        {
+          "letter": "D",
+          "text": "Change management"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The onboarding team needs to assign the proper access controls to new employees, and the list of applications provides additional details regarding application and data access.",
+      "incorrectExplanations": {
+        "B": "A list of applications required by a new employee does not generally have any impact on the encryption settings used by these applications.",
+        "C": "Physical security requirements would not generally be based on the list of required applications for a new employee. Most physical security requirements are determined by the organization's IT security team.",
+        "D": "Adding rights and permissions for a new user would be a normal procedure and would not require a formal change management process."
+      }
+    },
+    {
+      "id": "C70",
+      "examId": "C",
+      "number": 70,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.8 - Incident Response",
+      "videoUrl": "https://professormesser.link/701040801",
+      "prompt": "A system administrator has identified an unexpected username on a database server, and the user has been transferring database files to an external server over the company’s Internet connection. The administrator then performed these tasks: • Physically disconnected the Ethernet cable on the database server • Disabled the unknown account • Configured a firewall rule to prevent file transfers from the server Which of the following would BEST describe this part of the incident response process?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Eradication"
+        },
+        {
+          "letter": "B",
+          "text": "Containment"
+        },
+        {
+          "letter": "C",
+          "text": "Lessons learned"
+        },
+        {
+          "letter": "D",
+          "text": "Preparation"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "The containment phase isolates events which can quickly spread and get out of hand. A file transfer from a database server can quickly be contained by disabling any ability to continue the file transfer.",
+      "incorrectExplanations": {
+        "A": "Eradication focuses on removing the cause of the event and restoring the systems back to their non-compromised state.",
+        "C": "After the event is over, the lessons learned phase helps everyone learn and improve the process for the next event.",
+        "D": "Before an event occurs, it’s important to have the contact numbers, tools, and processes ready to go."
+      }
+    },
+    {
+      "id": "C71",
+      "examId": "C",
+      "number": 71,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Key Exchange",
+      "videoUrl": "https://professormesser.link/701010403",
+      "prompt": "Which of the following would be the MOST effective use of asymmetric encryption?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Real-time video encryption"
+        },
+        {
+          "letter": "B",
+          "text": "Securely store passwords"
+        },
+        {
+          "letter": "C",
+          "text": "Protect data on mobile devices"
+        },
+        {
+          "letter": "D",
+          "text": "Create a shared session key"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "The Diffie-Hellman algorithm can combine public and private keys to derive the same session key. This allows two devices to create and use this shared session key without sending the key across the network.",
+      "incorrectExplanations": {
+        "A": "The high speeds required for real-time video encryption and decryption would not be an efficient use case for asymmetric encryption. High-speed or large-scale encryption commonly uses a faster method of encryption and decryption.",
+        "B": "The best practice for password storage is to use hashes instead of encryption. Hashes ensure a stored password can't be reverse engineered to produce the original password.",
+        "C": "The limited CPU and power available on a mobile device requires a more efficient form of confidentiality than asymmetric encryption. For example, it's common for mobile devices to use elliptic curve cryptography (ECC)."
+      }
+    },
+    {
+      "id": "C72",
+      "examId": "C",
+      "number": 72,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Encrypting Data",
+      "videoUrl": "https://professormesser.link/701010402",
+      "prompt": "Each salesperson in a company receives a laptop with applications and data to support their sales efforts. The IT manager would like to prevent third-parties from gaining access to this information if the laptop is stolen. Which of the following would be the BEST way to protect this data?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Remote wipe"
+        },
+        {
+          "letter": "B",
+          "text": "Full disk encryption"
+        },
+        {
+          "letter": "C",
+          "text": "Biometrics"
+        },
+        {
+          "letter": "D",
+          "text": "VPN"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "With full disk encryption, everything written to the laptop’s local drive is stored as encrypted data. If the laptop was stolen, the thief would not have the credentials to decrypt the drive data.",
+      "incorrectExplanations": {
+        "A": "Although a remote wipe function is useful, it’s a reactive response and does not provide any data protection prior to erasing the data.",
+        "C": "Biometric authentication can limit access to the operating system, but the laptop’s storage drive can still be removed and accessed from another computer.",
+        "D": "A VPN (Virtual Private Network) would encrypt all data transferred over the network, but it would not protect any stored data if the laptop was stolen."
+      }
+    },
+    {
+      "id": "C73",
+      "examId": "C",
+      "number": 73,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.4 - Privacy",
+      "videoUrl": "https://professormesser.link/701050402",
+      "prompt": "A security administrator has compiled a list of all information stored and managed by an organization. Which of the following would best describe this list?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Sanitization"
+        },
+        {
+          "letter": "B",
+          "text": "Metadata"
+        },
+        {
+          "letter": "C",
+          "text": "Known environment"
+        },
+        {
+          "letter": "D",
+          "text": "Data inventory"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "A data inventory describes a list of all data managed by an organization. This inventory includes the owner, update frequency, and format of the data.",
+      "incorrectExplanations": {
+        "A": "Data sanitization involves the complete removal of data without any method of recovery. Data sanitization is often used when clearing storage media for reuse or disposal.",
+        "B": "Metadata is data which describes other data sources. Email header information, network headers, and file characteristics are common examples of metadata.",
+        "C": "A known environment commonly describes the information provided to a penetration tester. A known environment provides a complete overview of the in-scope devices associated with a penetration test."
+      }
+    },
+    {
+      "id": "C74",
+      "examId": "C",
+      "number": 74,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Network Appliances",
+      "videoUrl": "https://professormesser.link/701030203",
+      "prompt": "A security administrator would like to monitor all outbound Internet connections for malicious software. Which of the following would provide this functionality?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Jump server"
+        },
+        {
+          "letter": "B",
+          "text": "IPsec tunnel"
+        },
+        {
+          "letter": "C",
+          "text": "Forward proxy"
+        },
+        {
+          "letter": "D",
+          "text": "Load balancer"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A proxy server can be used to monitor incoming and outgoing network communication. Proxy servers can be used to identify malicious software, filter content, or increase performance through file caching.",
+      "incorrectExplanations": {
+        "A": "A jump server is commonly used to provide administrative access to a secure network connection. Jump servers are not used to monitor or filter Internet connections.",
+        "B": "An IPsec tunnel is associated with an encrypted connection between devices or sites. An IPsec tunnel would not be used to monitor or manage network content or Internet connections.",
+        "D": "Load balancers are used to increase capacity by separating the processing load between multiple servers. Load balancers are not used for network monitoring or security filtering."
+      }
+    },
+    {
+      "id": "C75",
+      "examId": "C",
+      "number": 75,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.1 - Security Controls",
+      "videoUrl": "https://professormesser.link/701010101",
+      "prompt": "What type of security control would be associated with corporate security policies?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Technical"
+        },
+        {
+          "letter": "B",
+          "text": "Operational"
+        },
+        {
+          "letter": "C",
+          "text": "Managerial"
+        },
+        {
+          "letter": "D",
+          "text": "Physical"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A managerial control type is associated with security design and implementation. Security policies and standard operating procedures are common examples of a managerial control type.",
+      "incorrectExplanations": {
+        "A": "Technical security controls are implemented using systems, such as operating system controls, firewalls, or anti-virus software.",
+        "B": "Operational controls are implemented by people instead of systems. An example of an operational security control type would be security guards or awareness programs.",
+        "D": "A physical control type would limit physical access. For example, a door lock or badge reader would be a physical control."
+      }
+    },
+    {
+      "id": "C76",
+      "examId": "C",
+      "number": 76,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.1 - Threat Actors",
+      "videoUrl": "https://professormesser.link/701020101",
+      "prompt": "Which of the following would be the MOST significant security concern when protecting against organized crime?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Prevent users from posting passwords near their workstations"
+        },
+        {
+          "letter": "B",
+          "text": "Require identification cards for all employees and guests"
+        },
+        {
+          "letter": "C",
+          "text": "Maintain reliable backup data"
+        },
+        {
+          "letter": "D",
+          "text": "Use access control vestibules at all data center locations"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "A common objective for organized crime is an organization's data, and attacks from organized crime can sometimes encrypt or delete data. A good set of backups can often resolve these issues quickly and without any ransomware payments to an organized crime syndicate.",
+      "incorrectExplanations": {
+        "A": "Organized crime members usually access systems remotely. Although it’s important for users to protect their passwords, the organized crime members aren’t generally in a position to view information on a person's desk.",
+        "B": "Since the criminal syndicate members rarely visit a site, having identification for employees and visitors isn’t the most significant concern associated with this threat actor.",
+        "D": "Access control vestibules control the flow of people through an area. Organized crime members aren’t usually visiting a company's data center."
+      }
+    },
+    {
+      "id": "C77",
+      "examId": "C",
+      "number": 77,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.5 - Hardening Techniques",
+      "videoUrl": "https://professormesser.link/701020503",
+      "prompt": "An application team has been provided with a hardened version of Linux to use with a new application installation, and this includes installing a web service and the application code on the server. Which of the following would BEST protect the application from attacks?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Build a backup server for the application"
+        },
+        {
+          "letter": "B",
+          "text": "Run the application in a cloud-based environment"
+        },
+        {
+          "letter": "C",
+          "text": "Implement a secure configuration of the web service"
+        },
+        {
+          "letter": "D",
+          "text": "Send application logs to the SIEM via syslog"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "The tech support resources for many services will include a list of hardening recommendations. This hardening may include account restrictions, file permission settings, internal service configuration options, and other settings to ensure that the service is as secure as possible.",
+      "incorrectExplanations": {
+        "A": "Of course, you should always have a backup. Although the backup may help recover quickly from an attack, the backup itself won’t protect the application from attacks.",
+        "B": "The location of the application service won’t provide any significant protection against attacks. Given the options available, running the application in the cloud would not be the best option available.",
+        "D": "It’s always useful to have a consolidated set of logs, but the logs on the SIEM (Security Information and Event Management) server won’t protect the application from attacks."
+      }
+    },
+    {
+      "id": "C78",
+      "examId": "C",
+      "number": 78,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Wireless Security Settings",
+      "videoUrl": "https://professormesser.link/701040104",
+      "prompt": "A system administrator has configured MAC filtering on their corporate access point, but access logs show unauthorized users accessing the network. Which of the following should the administrator configure to prevent future unauthorized use?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Enable WPA3 encryption"
+        },
+        {
+          "letter": "B",
+          "text": "Remove unauthorized MAC addresses from the filter"
+        },
+        {
+          "letter": "C",
+          "text": "Modify the SSID name"
+        },
+        {
+          "letter": "D",
+          "text": "Modify the channel frequencies"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "A MAC (Media Access Control) address can be spoofed on a remote device, which means anyone within the vicinity of the access point can view and use legitimate MAC addresses. To ensure proper authentication, the system administrator can enable WPA3 (Wi-Fi Protected Access version 3) with a pre-shared key or 802.1X can be used to integrate with an existing authentication database.",
+      "incorrectExplanations": {
+        "B": "Since MAC addresses are visible when capturing packets, any unauthorized users affected by the removal of a MAC address would simply view the remaining MAC addresses in use and spoof those addresses to gain access.",
+        "C": "The SSID (Service Set Identifier) is the name associated with the wireless network. The name of the access point is not a security feature, so changing the name would not provide any additional access control.",
+        "D": "The frequencies used by the access point are chosen to minimize interference with other nearby wireless devices. These wireless channels are not security features and changing the frequency would not limit unauthorized access."
+      }
+    },
+    {
+      "id": "C79",
+      "examId": "C",
+      "number": 79,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.3 - Technical Change Management",
+      "videoUrl": "https://professormesser.link/701010302",
+      "prompt": "A system administrator has been tasked with performing an application upgrade, but the upgrade has been delayed due to a different scheduled installation of an outdated device driver. Which of the following issues would best describe this change management delay?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Deny list"
+        },
+        {
+          "letter": "B",
+          "text": "Legacy application"
+        },
+        {
+          "letter": "C",
+          "text": "Dependency"
+        },
+        {
+          "letter": "D",
+          "text": "Restricted activity"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "Modifying one part of a system may first require changes to other components. In this example, the application upgrade is dependent on an updated version of a device driver.",
+      "incorrectExplanations": {
+        "A": "A deny list would prevent an application from executing. In this question, an older version of the application is currently working, and there's no mention of preventing a newer version of the application from also working properly.",
+        "B": "A legacy application is usually not supported by the developer, and it would be unusual for a legacy application to release an updated version of software.",
+        "D": "Most change control processes have a limited scope, and a technician would be restricted from making changes outside of that scope. In this example, the device driver and the application are both part of the change control process, but one of the changes must occur before the other change can be made."
+      }
+    },
+    {
+      "id": "C80",
+      "examId": "C",
+      "number": 80,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.2 - Port Security",
+      "videoUrl": "https://professormesser.link/701030204",
+      "prompt": "During an initial network connection, a supplicant communicates to an authenticator, which then sends an authentication request to an Active Directory database. Which of the following would BEST describe this authentication technology?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Federation"
+        },
+        {
+          "letter": "B",
+          "text": "UTM"
+        },
+        {
+          "letter": "C",
+          "text": "802.1X"
+        },
+        {
+          "letter": "D",
+          "text": "PKI"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "IEEE 802.1X is a standard for port-based network access control (NAC). When 802.1X is enabled, devices connecting to the network do not gain access until they provide the correct authentication credentials. This 802.1X standard refers to the client as the supplicant, the switch is commonly configured as the authenticator, and the back-end authentication server is often a centralized user database.",
+      "incorrectExplanations": {
+        "A": "Federation would allow members of one organization to authenticate to the network of another organization using their normal credentials.",
+        "B": "A UTM (Unified Threat Management) system is a legacy all-in-one security device which combines a firewall, anti-virus, content filtering, and other security features into a single system.",
+        "D": "PKI (Public Key Infrastructure) is a method of describing the public-key encryption technologies and its supporting policies and procedures. PKI does not require the use of supplicants, authenticators, or authentication servers."
+      }
+    },
+    {
+      "id": "C81",
+      "examId": "C",
+      "number": 81,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - Hardware Vulnerabilities",
+      "videoUrl": "https://professormesser.link/701020308",
+      "prompt": "A security researcher has been notified of a potential hardware vulnerability. Which of the following should the researcher evaluate as a potential security issue?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Firmware versions"
+        },
+        {
+          "letter": "B",
+          "text": "Firewall configuration"
+        },
+        {
+          "letter": "C",
+          "text": "SQL requests"
+        },
+        {
+          "letter": "D",
+          "text": "XSS attachments"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Firmware describes the software inside of a hardware device and is often used as the operating system of the hardware. Issues with hardware vulnerabilities are usually resolved by updating firmware in the vulnerable system.",
+      "incorrectExplanations": {
+        "B": "Misconfigured firewall software could certainly be a security issue, but the problem reported in this question is specific to a hardware vulnerability.",
+        "C": "A SQL (Structured Query Language) request is commonly associated with a database-related process. SQL requests are software-related and are not related to a hardware vulnerability.",
+        "D": "XSS (Cross-site Scripting) is an exploit which uses the trust in a browser to gain access to a web site. An XSS attachment describes a malicious script included in an email or similar delivery mechanism. Cross-site scripting is a software exploit and is not associated with a hardware vulnerability."
+      }
+    },
+    {
+      "id": "C82",
+      "examId": "C",
+      "number": 82,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.2 - Physical Security",
+      "videoUrl": "https://professormesser.link/701010206",
+      "prompt": "Visitors to a corporate data center must enter through the main doors of the building. Which of the following security controls would be the BEST choice to successfully guide people to the front door? (Select TWO)",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Infrared sensors"
+        },
+        {
+          "letter": "B",
+          "text": "Bollards"
+        },
+        {
+          "letter": "C",
+          "text": "Biometrics"
+        },
+        {
+          "letter": "D",
+          "text": "Fencing"
+        },
+        {
+          "letter": "E",
+          "text": "Access badges"
+        },
+        {
+          "letter": "F",
+          "text": "Video surveillance"
+        }
+      ],
+      "selectCount": 2,
+      "correctAnswers": [
+        "B",
+        "D"
+      ],
+      "correctExplanation": "Both bollards and fencing provide physical security controls to direct people to an area by limiting their access to other areas.",
+      "incorrectExplanations": {
+        "A": "Infrared sensors are able to detect infrared radiation in both dark and light environments. Infrared sensors are often included with surveillance video systems, but they wouldn't be used to direct individuals to the main doors of a building.",
+        "C": "Biometrics provide a unique authentication factor, but they aren't commonly used to direct people to a particular building entrance.",
+        "E": "Access badges are often used as both identification and access cards to secure areas of a facility. An access badge would not direct individuals to the main doors of a building.",
+        "F": "Video surveillance would make it easy to monitor and view visitors approaching the building, but it would not provide any directions to the front doors."
+      }
+    },
+    {
+      "id": "C83",
+      "examId": "C",
+      "number": 83,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.6 - Identity and Access Management",
+      "videoUrl": "https://professormesser.link/701040601",
+      "prompt": "A company's employees are required to authenticate each time a file share, printer, or SAN imaging system is accessed. Which of the following should be used to minimize the number of employee authentication requests?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "SSO"
+        },
+        {
+          "letter": "B",
+          "text": "OSINT"
+        },
+        {
+          "letter": "C",
+          "text": "MFA"
+        },
+        {
+          "letter": "D",
+          "text": "SCAP"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "SSO (Single Sign-On) accepts valid authentication requests and allows users to access multiple resources without requiring additional user authentications.",
+      "incorrectExplanations": {
+        "B": "OSINT (Open Source Intelligence) is information gathered from publicly available sources such as social media sites, online forums, and other data sources. OSINT is not associated with user authentication.",
+        "C": "MFA (Multi-factor authentication) is used to provide additional proof of a user's identity during the authentication process. MFA is not used to minimize the number of authentication requests required by a system.",
+        "D": "SCAP (Security Content Automation Protocol) is a standard method used by security tools to identify and act on the same criteria. SCAP is not used to minimize the number of required authentications."
+      }
+    },
+    {
+      "id": "C84",
+      "examId": "C",
+      "number": 84,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.5 - Audits and Assessments",
+      "videoUrl": "https://professormesser.link/701050501",
+      "prompt": "A company has recently moved from one accounting system to another, and the new system includes integration with many other divisions of the organization. Which of the following would ensure that the correct access has been provided to the proper employees in each division?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Geolocation"
+        },
+        {
+          "letter": "B",
+          "text": "Onboarding process"
+        },
+        {
+          "letter": "C",
+          "text": "Account de-provisioning"
+        },
+        {
+          "letter": "D",
+          "text": "Internal self-assessment"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "An internal self-assessment with audit can verify users have the correct permissions and all users meet the practice of least privilege.",
+      "incorrectExplanations": {
+        "A": "Geolocation would allow the system to assign rights and permissions based on physical location. In this question, there's no documentation on where users are located and how those locations could be used for access control.",
+        "B": "The onboarding process is used when a new person is hired or transferred into the organization. In this example, none of the users were identified as new employees.",
+        "C": "Account de-provisioning is the disabling of an account and archiving of user information. This process usually occurs when an employee has left the organization."
+      }
+    },
+    {
+      "id": "C85",
+      "examId": "C",
+      "number": 85,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.3 - SQL Injection",
+      "videoUrl": "https://professormesser.link/701020306",
+      "prompt": "An attacker has circumvented a web-based application to send commands directly to a database. Which of the following would describe this attack type?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Downgrade"
+        },
+        {
+          "letter": "B",
+          "text": "SQL injection"
+        },
+        {
+          "letter": "C",
+          "text": "Cross-site scripting"
+        },
+        {
+          "letter": "D",
+          "text": "On-path"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "B"
+      ],
+      "correctExplanation": "A SQL (Structured Query Language) injection takes advantage of poorly written web applications. These web applications do not properly restrict the user input, and the resulting attack bypasses the application and “injects” SQL commands directly into the database itself.",
+      "incorrectExplanations": {
+        "A": "A downgrade attack commonly takes advantage of a poorly implemented cryptographic functions to force an application to use sub-optimal or non- existent security features.",
+        "C": "A cross-site scripting attack commonly uses scripts to execute commands on a third-party website. These types of attacks take advantage of the trust of a local browser, but they don’t commonly have direct access to a database.",
+        "D": "An on-path attack is often used to capture, monitor, or inject information into an existing data flow. An on-path attack is not commonly used for SQL injection attacks."
+      }
+    },
+    {
+      "id": "C86",
+      "examId": "C",
+      "number": 86,
+      "kind": "mcq",
+      "domain": 1,
+      "objective": "SY0-701, Objective 1.4 - Blockchain Technology",
+      "videoUrl": "https://professormesser.link/701010407",
+      "prompt": "A group of business partners is using blockchain technology to monitor and track raw materials and parts as they are transferred between companies. Where would a partner find these tracking details?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Ledger"
+        },
+        {
+          "letter": "B",
+          "text": "HSM"
+        },
+        {
+          "letter": "C",
+          "text": "SIEM"
+        },
+        {
+          "letter": "D",
+          "text": "HIPS"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "The ledger is a shared document with a list of all blockchain transactions. The ledger is shared among everyone in the blockchain, and all transactions are available to view on this central ledger.",
+      "incorrectExplanations": {
+        "B": "An HSM (Hardware Security Module) provides secure key storage and cryptographic functions for servers and applications. An HSM does not provide tracking services.",
+        "C": "A SIEM (Security Information and Event Manager) is commonly used to consolidate log files and create reports. A SIEM is not used to monitor blockchain transactions.",
+        "D": "A HIPS (Host-based Intrusion Prevention System) is used to identify exploit attempts on a device. A host-based IPS is not used to monitor data in a blockchain."
+      }
+    },
+    {
+      "id": "C87",
+      "examId": "C",
+      "number": 87,
+      "kind": "mcq",
+      "domain": 2,
+      "objective": "SY0-701, Objective 2.4 - DNS Attacks",
+      "videoUrl": "https://professormesser.link/701020407",
+      "prompt": "A network technician at a bank has noticed a significant decrease in traffic to the bank's public website. After additional investigation, the technician finds that users are being directed to a web site which looks similar to the bank's site but is not under the bank's control. Flushing the local DNS cache and changing the DNS entry does not have any effect. Which of the following has most likely occurred?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "DDoS"
+        },
+        {
+          "letter": "B",
+          "text": "Disassociation attack"
+        },
+        {
+          "letter": "C",
+          "text": "Buffer overflow"
+        },
+        {
+          "letter": "D",
+          "text": "Domain hijacking"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "D"
+      ],
+      "correctExplanation": "Domain hijacking will modify the primary DNS (Domain Name System) settings for a domain and allow an attacker to direct users to an IP address controlled by the attacker.",
+      "incorrectExplanations": {
+        "A": "A DDoS (Distributed Denial of Service) would prevent users from accessing a service. In this example, users were accessing an unauthorized service.",
+        "B": "A disassociation attack is a wireless vulnerability which can remove devices from a wireless network.",
+        "C": "A buffer overflow is an application attack where an input of data can overwrite a buffer of memory space. A buffer overflow would not be used to redirect users to a different web page."
+      }
+    },
+    {
+      "id": "C88",
+      "examId": "C",
+      "number": 88,
+      "kind": "mcq",
+      "domain": 3,
+      "objective": "SY0-701, Objective 3.1 - Network Infrastructure Concepts",
+      "videoUrl": "https://professormesser.link/701030102",
+      "prompt": "A company runs two separate applications in their data center. The security administrator has been tasked with preventing all communication between these applications. Which of the following would be the BEST way to implement this security requirement?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Firewall"
+        },
+        {
+          "letter": "B",
+          "text": "SDN"
+        },
+        {
+          "letter": "C",
+          "text": "Air gap"
+        },
+        {
+          "letter": "D",
+          "text": "VLANs"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "An air gap is a physical separation between networks. Air gapped networks are commonly used to separate networks that must never communicate to each other.",
+      "incorrectExplanations": {
+        "A": "A firewall would provide a method of filtering traffic between networks, but firewalls can often be misconfigured and inadvertently allow some traffic to pass. Although this is one option, it’s not the best option given the option of an air gap.",
+        "B": "SDN (Software Defined Networking) splits the functions of a networking device into separate logical units. SDN does not describe a security filter or firewall between applications in a data center.",
+        "D": "A VLAN (Virtual Local Area Network) is a logical method of segmenting traffic within network switches. Although this segmentation is effective, it’s not as secure as an air gap."
+      }
+    },
+    {
+      "id": "C89",
+      "examId": "C",
+      "number": 89,
+      "kind": "mcq",
+      "domain": 5,
+      "objective": "SY0-701, Objective 5.6 - User Training",
+      "videoUrl": "https://professormesser.link/701050602",
+      "prompt": "A receptionist at a manufacturing company recently received an email from the CEO asking for a copy of the internal corporate employee directory. It was later determined that the email address was not sent from the CEO and the domain associated with the email address was not a corporate domain name. What type of training could help identify this type of attack in the future?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Recognizing social engineering"
+        },
+        {
+          "letter": "B",
+          "text": "Proper password management"
+        },
+        {
+          "letter": "C",
+          "text": "Securing remote work environments"
+        },
+        {
+          "letter": "D",
+          "text": "Understanding insider threats"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "A"
+      ],
+      "correctExplanation": "Impersonating the CEO is a common social engineering technique. There are many ways to recognize a social engineering attack, and it’s important to train everyone to spot these situations when they are occurring.",
+      "incorrectExplanations": {
+        "B": "Proper password management focuses on protecting passwords through the use of standard policies. These policies focus on topics such as password length, complexity, or password reuse.",
+        "C": "A remote work environment is very different to secure than a traditional work environment, but those concerns would not help to identify this type of social engineering attack.",
+        "D": "Although the attacker wasn’t identified, we could assume that an employee would already have access to the internal corporate employee directory."
+      }
+    },
+    {
+      "id": "C90",
+      "examId": "C",
+      "number": 90,
+      "kind": "mcq",
+      "domain": 4,
+      "objective": "SY0-701, Objective 4.1 - Securing Wireless and Mobile",
+      "videoUrl": "https://professormesser.link/701040103",
+      "prompt": "Which of the following deployment models would a company follow if they require individuals to use their personal phones for work purposes?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "CYOD"
+        },
+        {
+          "letter": "B",
+          "text": "MDM"
+        },
+        {
+          "letter": "C",
+          "text": "BYOD"
+        },
+        {
+          "letter": "D",
+          "text": "COPE"
+        }
+      ],
+      "selectCount": 1,
+      "correctAnswers": [
+        "C"
+      ],
+      "correctExplanation": "BYOD (Bring Your Own Device) is a model where the employee owns the mobile device but can also use the same device for work.",
+      "incorrectExplanations": {
+        "A": "The CYOD (Choose Your Own Device) model requires the corporation to purchase and own the device, but the user can select the device they would prefer to use.",
+        "B": "An MDM (Mobile Device Manager) is used to manage company-owned and user-owned mobile devices.",
+        "D": "COPE (Corporately Owned, Personally Enabled) devices are purchased by the company and deployed to the users. The organization keeps full control of the device and may allow the recipient to use the device for both business and personal use."
+      }
+    }
+  ]
+}
